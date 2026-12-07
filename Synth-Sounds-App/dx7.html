@@ -5,7 +5,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="DX7"><meta name="theme-color" content="#1a1512"><link rel="manifest" href="manifest-dx7.json"><link rel="apple-touch-icon" href="icons/dx7-180.png"><script src="shim.js"></script>
 <style id="pwa">.homebtn{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(34px + env(safe-area-inset-bottom));box-shadow:0 4px 14px rgba(0,0,0,.5);z-index:50;font:700 12px/1 Archivo,Helvetica,sans-serif;letter-spacing:.08em;color:#ddd;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:10px 16px;text-decoration:none;backdrop-filter:blur(6px)}
 .bankbar{grid-template-columns:repeat(3,minmax(0,1fr))!important}.bankbar .mini:nth-child(4){display:none!important}
-body{padding-bottom:calc(80px + env(safe-area-inset-bottom))}</style>
+body{padding-bottom:env(safe-area-inset-bottom)}</style>
 
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>DX7 Sounds</title>
@@ -306,7 +306,7 @@ function key(label,sub,on,fn,txt,aria){const w=mk("div","kw");const l=mk("div","
   const b=mk("button","k",txt||"");b.type="button";b.setAttribute("aria-label",aria||label);if(on)b.setAttribute("aria-pressed","true");b.onclick=fn;w.appendChild(b);if(sub!=null)w.appendChild(mk("span","sub",sub));return w;}
 function showDisp(){const b=bank();$("dig").textContent=sel!=null?pad(sel):"--";const s=sel!=null?slot(b,sel):null;
   $("dnt").textContent=b?(b.name+(b.desc?" · "+b.desc:"")):"DX7 Sound Library";
-  $("dnm").textContent=sel!=null?(pad(sel)+" "+(s?s.name:"-- leer --")):(b?"Voice wählen":"Bank wählen");
+  $("dnm").textContent=sel!=null?((s?s.name:"-- leer --")):(b?"Voice wählen":"Bank wählen");
   $("tu").classList.toggle("on",sel!=null&&sel<SLOTS-1);$("td").classList.toggle("on",sel!=null&&sel>0);}
 function pick(n){sel=n;grp=Math.floor(n/GS);editing=false;mode=null;draw();}
 function cell(b,n){const s=slot(b,n);const c=mk("button","cell"+(s?"":" free")+(sel===n&&b.id===cur?" sel":""));c.type="button";
@@ -482,6 +482,18 @@ html,body{overflow-x:hidden!important}
 #banks{height:178px!important;max-height:178px!important}
 }
 </style>
-<a class="homebtn" href="index.html">‹ Synths</a>
+<style id="logo-home">
+.logo{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.logo:active{opacity:.7}
+</style>
+<script>document.querySelectorAll(".logo").forEach(el=>{el.setAttribute("role","link");el.setAttribute("title","Zurück zu Synths");el.addEventListener("click",()=>{location.href="index.html";});});</script>
+<style id="dx7-mobile2">
+@media (max-width:600px){
+.logo{flex-direction:column!important;align-items:flex-start!important;gap:4px!important}
+.logo .dxlogo{margin:0 0 0 -4px!important;align-self:flex-start!important;order:0!important}.logo .ymh{order:-1!important;margin:0!important}
+.nameplate .lcd #dnm{font-size:19px!important;letter-spacing:.05em!important}
+.nameplate .lcd #dnt{font-size:14px!important;letter-spacing:.06em!important}
+}
+</style>
 </body>
 </html>
