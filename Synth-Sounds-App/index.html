@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -29,17 +29,17 @@ h1{font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:#9a9a9a;ma
 <body>
 <h1>Synth Sound Library</h1>
 <div class="apps">
-<a href="prophet.html" aria-label="Prophet-6 öffnen" data-k="prophet"></a>
-<a href="dx7.html" aria-label="DX7 öffnen" data-k="dx7"></a>
-<a href="bs2.html" aria-label="Bass Station II öffnen" data-k="bs2"></a>
+<a href="prophet.html" aria-label="Open Prophet-6" data-k="prophet"></a>
+<a href="dx7.html" aria-label="Open DX7" data-k="dx7"></a>
+<a href="bs2.html" aria-label="Open Bass Station II" data-k="bs2"></a>
 </div>
 <div class="how" id="how">
-<b>Einmal auf den Home-Bildschirm legen</b>
+<b>Add to your Home Screen once</b>
 <ol>
-<li>In Safari unten auf <b>Teilen</b> tippen (Viereck mit Pfeil).</li>
-<li><b>Zum Home-Bildschirm</b> wählen, dann <b>Hinzufügen</b>.</li>
+<li>In Safari, tap <b>Share</b> at the bottom (square with arrow).</li>
+<li>Choose <b>Add to Home Screen</b>, then <b>Add</b>.</li>
 </ol>
-Dann hast du eine App „Synths“, aus der du alle drei öffnest. Läuft auch ohne Internet.
+You then have one “Synths” app that opens all three. Works offline too.
 <div id="off" class="ok" style="margin-top:10px"></div>
 </div>
 <script>
@@ -108,7 +108,7 @@ return c;}
 (async()=>{try{await Promise.race([Promise.all(["50px \"Uncial Antiqua\"","500 34px Orbitron","italic 900 78px Archivo","800 15px Archivo"].map(f=>document.fonts.load(f).catch(()=>{}))),new Promise(r=>setTimeout(r,2500))]);}catch(e){}
 document.querySelectorAll(".apps a").forEach(a=>{a.textContent="";a.appendChild(drawSynth(a.dataset.k));});})();
 if(navigator.standalone||matchMedia("(display-mode: standalone)").matches){document.getElementById("how").style.display="none";}
-if("serviceWorker" in navigator){navigator.serviceWorker.ready.then(()=>{document.getElementById("off").textContent="✓ Offline bereit";}).catch(()=>{});}
+if("serviceWorker" in navigator){navigator.serviceWorker.ready.then(()=>{document.getElementById("off").textContent="✓ Ready offline";}).catch(()=>{});}
 </script>
 </body>
 </html>

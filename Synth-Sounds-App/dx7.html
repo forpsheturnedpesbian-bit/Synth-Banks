@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html data-app="dx7" lang="de">
+<html data-app="dx7" lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="DX7"><meta name="theme-color" content="#1a1512"><link rel="manifest" href="manifest-dx7.json"><link rel="apple-touch-icon" href="icons/dx7-180.png"><script src="shim.js"></script>
@@ -69,8 +69,8 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-o
 <div class="top">
 <div class="logo"><span class="ymh">YAMAHA</span><svg class="dxlogo" viewBox="0 0 236 84" role="img" aria-label="DX7"><g font-family="Archivo,Arial Black,sans-serif" font-weight="900" font-style="italic" font-size="78" letter-spacing="3" stroke-linejoin="round"><text x="6" y="72" fill="none" stroke="#d9d2c8" stroke-width="10">DX7</text><text x="6" y="72" fill="none" stroke="#1a1817" stroke-width="6.5">DX7</text><text x="6" y="72" fill="#1a1817" stroke="#d9d2c8" stroke-width="2.2">DX7</text></g></svg><span class="dpa">Digital Programmable Algorithm Synthesizer</span><span class="sublib">Sound Library</span></div>
 <div class="dispwrap">
-<div class="dxwin"><div class="ledbox"><span class="seg" id="dig">--</span><span class="tri" style="display:none"><i class="u" id="tu"></i><i class="d" id="td"></i></span></div><div class="nameplate" aria-live="polite"><div class="lcd"><small id="dnt">DX7 Sound Library</small><span id="dnm">Bank wählen</span></div></div></div>
-<div class="dgrp" hidden style="display:none"><div class="arrows"><div class="pair"><div class="mb"><button class="k blue" type="button" id="prev" aria-label="Vorherige Voice"><span class="ar l"></span></button></div><div class="mb"><button class="k blue" type="button" id="next" aria-label="Nächste Voice"><span class="ar r"></span></button></div></div></div></div>
+<div class="dxwin"><div class="ledbox"><span class="seg" id="dig">--</span><span class="tri" style="display:none"><i class="u" id="tu"></i><i class="d" id="td"></i></span></div><div class="nameplate" aria-live="polite"><div class="lcd"><small id="dnt">DX7 Sound Library</small><span id="dnm">Pick a bank</span></div></div></div>
+<div class="dgrp" hidden style="display:none"><div class="arrows"><div class="pair"><div class="mb"><button class="k blue" type="button" id="prev" aria-label="Previous voice"><span class="ar l"></span></button></div><div class="mb"><button class="k blue" type="button" id="next" aria-label="Next voice"><span class="ar r"></span></button></div></div></div></div>
 </div>
 </div>
 <style>
@@ -143,8 +143,8 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-o
 @media(max-width:700px){.wstrip{grid-template-columns:1fr 1fr}.wstrip .fld{grid-column:1/-1}}
 </style>
 <div class="sec"><div class="bar">Save</div><div class="inner" id="edit"></div></div>
-<div class="sec"><div class="bar">Search</div><div class="inner"><div class="fld"><span class="sk">Name, Notiz, Nummer oder Bank</span><input id="q" class="inp" type="search" aria-label="Voices durchsuchen"></div></div></div>
-<div class="status" id="st">Lade deine Bänke …</div>
+<div class="sec"><div class="bar">Search</div><div class="inner"><div class="fld"><span class="sk">Name, note, number or bank</span><input id="q" class="inp" type="search" aria-label="Search voices"></div></div></div>
+<div class="status" id="st">Loading your banks …</div>
 </div></div></div>
 
 <style>
@@ -306,7 +306,7 @@ function key(label,sub,on,fn,txt,aria){const w=mk("div","kw");const l=mk("div","
   const b=mk("button","k",txt||"");b.type="button";b.setAttribute("aria-label",aria||label);if(on)b.setAttribute("aria-pressed","true");b.onclick=fn;w.appendChild(b);if(sub!=null)w.appendChild(mk("span","sub",sub));return w;}
 function showDisp(){const b=bank();$("dig").textContent=sel!=null?pad(sel):"--";const s=sel!=null?slot(b,sel):null;
   $("dnt").textContent=b?(b.name+(b.desc?" · "+b.desc:"")):"DX7 Sound Library";
-  $("dnm").textContent=sel!=null?((s?s.name:"-- leer --")):(b?"Voice wählen":"Bank wählen");
+  $("dnm").textContent=sel!=null?((s?s.name:"-- empty --")):(b?"Pick a voice":"Pick a bank");
   $("tu").classList.toggle("on",sel!=null&&sel<SLOTS-1);$("td").classList.toggle("on",sel!=null&&sel>0);}
 function pick(n){sel=n;grp=Math.floor(n/GS);editing=false;mode=null;draw();}
 function cell(b,n){const s=slot(b,n);const c=mk("button","cell"+(s?"":" free")+(sel===n&&b.id===cur?" sel":""));c.type="button";
@@ -324,46 +324,46 @@ let keepTop=0;function fitRows(){const p=$("prog");if(!p)return;const st=keepTop
 addEventListener("resize",()=>{keepTop=$("prog").scrollTop;requestAnimationFrame(fitRows);});
 function fillGroup(){const ob=$("ovbanks");ob.textContent="";$("ovt").textContent=curGroup;
   banks.filter(b=>b.group===curGroup).forEach(b=>{const used=Object.keys(b.slots||{}).length;ob.appendChild(key(b.name,used+"/32",b.id===cur,()=>{cur=b.id;sel=null;editing=false;mode=null;$("q").value="";keepTop=0;$("prog").scrollTop=0;draw();keepTop=0;},"Select","Bank "+b.name+(b.desc?" – "+b.desc:"")));});
-  if(canWrite&&col){const g=key("New Bank","0/32",false,()=>{mode="new";drawEdit();},"Select","Neue Bank anlegen");g.classList.add("ghost");ob.appendChild(g);}}
+  if(canWrite&&col){const g=key("New Bank","0/32",false,()=>{mode="new";drawEdit();},"Select","Create new bank");g.classList.add("ghost");ob.appendChild(g);}}
 function fitOv(){const ob=$("ovbanks");ob.style.maxHeight="none";const ks=[...ob.children];const tops=[...new Set(ks.map(k=>k.offsetTop))].sort((a,b)=>a-b);if(tops.length>2){const row2=ks.filter(k=>k.offsetTop===tops[1]);const bottom=Math.max(...row2.map(k=>k.offsetTop+k.offsetHeight));ob.style.maxHeight=(bottom+12)+"px";}}
 function openGroup(g){if(curGroup===g&&!$("catwrap").hidden){closeGroup();return;}curGroup=g;$("catwrap").hidden=false;draw();setTimeout(()=>{const f=$("ovbanks").querySelector("button");if(f)f.focus();},0);}
 function closeGroup(){$("catwrap").hidden=true;openCat=null;draw();}
-const DESC={"bristow": "David Bristow Selection", "bristowyeat": "David Bristow (Yeat Ed.)", "leuenberger": "Gary Leuenberger Selection", "synth1": "Synthesizer", "synth2": "Synthesizer", "orchestra": "Orchestral & Percussive", "voices": "Sustain · Chor & Orgel", "winds": "Wind Instrument", "fx1": "Synth, Complex & Effects", "fx2": "Synth, Complex & Effects", "fx3": "Sound Effect", "fx4": "Sound Effect", "bank0009": "Mixed Voices", "dexed01": "Mixed Voices", "synprez01": "Mixed Voices", "singles": "Einzel-Voices"};
+const DESC={"bristow": "David Bristow Selection", "bristowyeat": "David Bristow (Yeat Ed.)", "leuenberger": "Gary Leuenberger Selection", "synth1": "Synthesizer", "synth2": "Synthesizer", "orchestra": "Orchestral & Percussive", "voices": "Sustain · Chor & Orgel", "winds": "Wind Instrument", "fx1": "Synth, Complex & Effects", "fx2": "Synth, Complex & Effects", "fx3": "Sound Effect", "fx4": "Sound Effect", "bank0009": "Mixed Voices", "dexed01": "Mixed Voices", "synprez01": "Mixed Voices", "singles": "Single voices"};
 function fitBanks(){return;const ob=$("banks");ob.style.maxHeight="none";const ks=[...ob.children].filter(k=>k.classList.contains("kw"));const tops=[...new Set(ks.map(k=>k.offsetTop))].sort((a,b)=>a-b);if(tops.length>2){const r2=ks.filter(k=>k.offsetTop===tops[1]);ob.style.maxHeight=(Math.max(...r2.map(k=>k.offsetTop+k.offsetHeight))+8)+"px";}}
 function draw(){keepTop=$("prog").scrollTop;
   const bs=$("banks");bs.textContent="";
-  const groups=["Meine Library","Factory ROM","VRC","GreyMatter"].filter(g=>banks.some(b=>b.group===g));banks.forEach(b=>{if(!groups.includes(b.group))groups.push(b.group);});
-  const cb=bank();const GC={"Meine Library":"c-green","Factory ROM":"c-blue","VRC":"c-violet","GreyMatter":"c-tan"};
+  const groups=["My Library","Factory ROM","VRC","GreyMatter"].filter(g=>banks.some(b=>b.group===g));banks.forEach(b=>{if(!groups.includes(b.group))groups.push(b.group);});
+  const cb=bank();const GC={"My Library":"c-green","Factory ROM":"c-blue","VRC":"c-violet","GreyMatter":"c-tan"};
   const PAL=["c-red","c-blue","c-violet","c-tan","c-teal"];const hc=id=>{let h=0;for(const ch of id)h=(h*31+ch.charCodeAt(0))>>>0;return PAL[h%PAL.length];};
   $("bmainbar").textContent=openCat?("Bank · "+openCat):"Bank";
   if(openCat&&groups.includes(openCat)){
-    const back=key("Zurück","Alle Kategorien",false,()=>{openCat=null;$("banks").scrollTop=0;draw();},"◀ Back","Zurück zu den Kategorien");back.classList.add("cat","c-back");bs.appendChild(back);
+    const back=key("Back","All categories",false,()=>{openCat=null;$("banks").scrollTop=0;draw();},"◀ Back","Back to categories");back.classList.add("cat","c-back");bs.appendChild(back);
     banks.filter(b=>b.group===openCat).forEach(b=>{const kk=key(b.name,b.desc||DESC[b.id]||"",b.id===cur,()=>{cur=b.id;sel=null;editing=false;mode=null;$("q").value="";keepTop=0;$("prog").scrollTop=0;draw();keepTop=0;},"Select","Bank "+b.name);kk.classList.add("cat",GC[openCat]||"c-teal");bs.appendChild(kk);});
-    if(canWrite&&col){const g=key("New Bank","Neue Bank",false,()=>{curGroup=openCat;mode="new";drawEdit();},"Select","Neue Bank anlegen");g.classList.add("ghost");bs.appendChild(g);}
+    if(canWrite&&col){const g=key("New Bank","New bank",false,()=>{curGroup=openCat;mode="new";drawEdit();},"Select","Create new bank");g.classList.add("ghost");bs.appendChild(g);}
   }else{
-    groups.forEach(g=>{const n=banks.filter(b=>b.group===g).length;const kk=key(g,n+(n===1?" Bank":" Bänke"),cb&&cb.group===g,()=>{openCat=g;curGroup=g;$("banks").scrollTop=0;draw();},"Open","Kategorie "+g);kk.classList.add("cat",GC[g]||"c-teal");bs.appendChild(kk);});
-    if(!groups.length&&canWrite&&col){const gk=key("New Bank","0/32",false,()=>{mode="new";drawEdit();},"Select","Neue Bank anlegen");gk.classList.add("ghost");bs.appendChild(gk);}
+    groups.forEach(g=>{const n=banks.filter(b=>b.group===g).length;const kk=key(g,n+(n===1?" bank":" banks"),cb&&cb.group===g,()=>{openCat=g;curGroup=g;$("banks").scrollTop=0;draw();},"Open","Category "+g);kk.classList.add("cat",GC[g]||"c-teal");bs.appendChild(kk);});
+    if(!groups.length&&canWrite&&col){const gk=key("New Bank","0/32",false,()=>{mode="new";drawEdit();},"Select","Create new bank");gk.classList.add("ghost");bs.appendChild(gk);}
   }
   requestAnimationFrame(fitBanks);
   const bb=$("bankbar");bb.textContent="";const b=bank();
   if(canWrite&&col){const ib=(cls,svg,lab,fn,dis)=>{const x=mk("button","mini ico"+cls);x.type="button";x.innerHTML=svg;x.title=lab;x.setAttribute("aria-label",lab);x.disabled=!!dis;x.onclick=fn;bb.appendChild(x);};
-    ib("",ICO.plus,"Neue Bank",()=>{mode="new";drawEdit();});
+    ib("",ICO.plus,"New bank",()=>{mode="new";drawEdit();});
     ib("",ICO.pen,"Bank umbenennen",()=>{mode="rename";drawEdit();},!b);
-    ib(" danger",ICO.bin,"Bank löschen",()=>{mode="delete";drawEdit();},!b);}
-  {const x=mk("button","mini ico");x.type="button";x.innerHTML=ICO.send;const lab=b&&SYX[b.id]?"Bank an den DX7 senden":"Für diese Bank gibt es keine Patch-Daten";x.title=lab;x.setAttribute("aria-label",lab);x.disabled=!(b&&SYX[b.id]);x.onclick=()=>{mode="send";drawEdit();};bb.appendChild(x);}
+    ib(" danger",ICO.bin,"Delete bank",()=>{mode="delete";drawEdit();},!b);}
+  {const x=mk("button","mini ico");x.type="button";x.innerHTML=ICO.send;const lab=b&&SYX[b.id]?"Send bank to the DX7":"There is no patch data for this bank";x.title=lab;x.setAttribute("aria-label",lab);x.disabled=!(b&&SYX[b.id]);x.onclick=()=>{mode="send";drawEdit();};bb.appendChild(x);}
   const p=$("prog");p.textContent="";const q=$("q").value.trim().toLowerCase();
-  if(q){$("proglab").textContent="Suche";
+  if(q){$("proglab").textContent="Search";
     let any=false;banks.forEach(bk=>{const hits=Object.keys(bk.slots||{}).filter(k=>(k+" "+bk.slots[k].name+" "+(bk.slots[k].note||"")+" "+bk.name).toLowerCase().includes(q)).sort();
       if(!hits.length)return;any=true;p.appendChild(mk("div","sk",bk.name)).style.margin="6px 0 8px";const gr=mk("div","prog");hits.forEach(k=>gr.appendChild(cell(bk,+k)));p.appendChild(gr);});
-    if(!any)p.appendChild(mk("div","empty","Keine Treffer."));drawEdit();showDisp();fitRows();return;}
-  if(!b){$("proglab").textContent="Voices";p.appendChild(mk("div","empty",banks.length?"Wähl oben eine Bank.":"Noch keine Bank. Leg oben mit „+“ deine erste Bank an."));drawEdit();showDisp();return;}
+    if(!any)p.appendChild(mk("div","empty","No matches."));drawEdit();showDisp();fitRows();return;}
+  if(!b){$("proglab").textContent="Voices";p.appendChild(mk("div","empty",banks.length?"Pick a bank above.":"No banks yet. Create your first bank with “+” above."));drawEdit();showDisp();return;}
   $("proglab").textContent=b.name+(b.desc?" – "+b.desc:"")+" · 01–32";
   const gr=mk("div","prog");for(let n=0;n<SLOTS;n++)gr.appendChild(cell(b,n));p.appendChild(gr);
   if(sel!=null){const c=gr.children[sel];if(c)requestAnimationFrame(()=>{const r=c.offsetTop,h=p.clientHeight;if(r<p.scrollTop||r+c.offsetHeight>p.scrollTop+h)p.scrollTop=r-h/2+c.offsetHeight/2;});}
   showDisp();drawEdit();fitRows();
 }
 
-async function putBank(b,ch){const d={name:b.name,order:b.order,slots:b.slots,desc:b.desc||"",group:b.group||"Meine Library"};Object.assign(d,ch);await col.doc(b.id).set(d);}
+async function putBank(b,ch){const d={name:b.name,order:b.order,slots:b.slots,desc:b.desc||"",group:b.group||"My Library"};Object.assign(d,ch);await col.doc(b.id).set(d);}
 const BS_DIR="~/Dropbox/Mac (2)/Documents/Synth Patches/";
 const SYX_FILE={"bristow": "~/Dropbox/Mac (2)/Documents/Synth Patches/Designer/David Bristow Selection.syx", "bristowyeat": "~/Dropbox/Mac (2)/Documents/Synth Patches/Designer/David Bristow Selection (Yeat Edition).syx", "leuenberger": "~/Dropbox/Mac (2)/Documents/Synth Patches/Designer/Gary Leuenberger Selection (kinda trash bis auf ein sound).syx", "synth1": "~/Dropbox/Mac (2)/Documents/Synth Patches/Synths/Synth Sounds.syx", "synth2": "~/Dropbox/Mac (2)/Documents/Synth Patches/Synths/Synth Sounds 2 (lil trashy=.syx", "orchestra": "~/Dropbox/Mac (2)/Documents/Synth Patches/Orchestra/Orchestra.syx", "voices": "~/Dropbox/Mac (2)/Documents/Synth Patches/Orchestra/Voices and Organs.syx", "winds": "~/Dropbox/Mac (2)/Documents/Synth Patches/Orchestra/Winds.syx", "fx1": "~/Dropbox/Mac (2)/Documents/Synth Patches/FX/FX 1.syx", "fx2": "~/Dropbox/Mac (2)/Documents/Synth Patches/FX/FX 2.syx", "fx3": "~/Dropbox/Mac (2)/Documents/Synth Patches/FX/FX 3 (bubbles).syx", "fx4": "~/Dropbox/Mac (2)/Documents/Synth Patches/FX/FX 4 (Birds and Risers).syx", "bank0009": "~/Dropbox/Mac (2)/Documents/Synth Patches/Bank0009.syx", "dexed01": "~/Dropbox/Mac (2)/Documents/Synth Patches/Dexed_01.syx", "synprez01": "~/Dropbox/Mac (2)/Documents/Synth Patches/SynprezFM_01.syx", "rom1a": "~/Dropbox/Mac (2)/Desktop/Music/19 Presets/Analog Synths/DX7/rom1a.syx", "rom1b": "~/Dropbox/Mac (2)/Desktop/Music/19 Presets/Analog Synths/DX7/Rom 1B.syx", "rom2a": "~/Dropbox/Mac (2)/Desktop/Music/19 Presets/Analog Synths/DX7/rom2a.syx", "rom2b": "~/Dropbox/Mac (2)/Desktop/Music/19 Presets/Analog Synths/DX7/rom2b.syx", "rom3a": "~/Dropbox/Mac (2)/Desktop/Music/19 Presets/Analog Synths/DX7/rom3a.syx", "rom3b": "~/Dropbox/Mac (2)/Desktop/Music/19 Presets/Analog Synths/DX7/rom3b.syx", "rom4a": "~/Dropbox/Mac (2)/Desktop/Music/19 Presets/Analog Synths/DX7/rom4a.syx", "rom4b": "~/Dropbox/Mac (2)/Desktop/Music/19 Presets/Analog Synths/DX7/rom4b.syx", "vrc101a": "~/Dropbox/Mac (2)/Desktop/Music/19 Presets/Analog Synths/DX7/vrc101a.syx", "vrc101b": "~/Dropbox/Mac (2)/Desktop/Music/19 Presets/Analog Synths/DX7/vrc101b.syx", "vrc102a": "~/Dropbox/Mac (2)/Desktop/Music/19 Presets/Analog Synths/DX7/vrc102a.syx", "vrc102b": "~/Dropbox/Mac (2)/Desktop/Music/19 Presets/Analog Synths/DX7/vrc102b.syx", "vrc103a": "~/Dropbox/Mac (2)/Desktop/Music/19 Presets/Analog Synths/DX7/vrc103a.syx", "vrc103b": "~/Dropbox/Mac (2)/Desktop/Music/19 Presets/Analog Synths/DX7/vrc103b.syx", "vrc104a": "~/Dropbox/Mac (2)/Desktop/Music/19 Presets/Analog Synths/DX7/vrc104a.syx", "vrc104b": "~/Dropbox/Mac (2)/Desktop/Music/19 Presets/Analog Synths/DX7/vrc104b.syx", "vrc105a": "~/Dropbox/Mac (2)/Desktop/Music/19 Presets/Analog Synths/DX7/vrc105a.syx", "vrc105b": "~/Dropbox/Mac (2)/Desktop/Music/19 Presets/Analog Synths/DX7/vrc105b.syx", "vrc106a": "~/Dropbox/Mac (2)/Desktop/Music/19 Presets/Analog Synths/DX7/vrc106a.syx", "vrc106b": "~/Dropbox/Mac (2)/Desktop/Music/19 Presets/Analog Synths/DX7/vrc106b.syx", "vrc107a": "~/Dropbox/Mac (2)/Desktop/Music/19 Presets/Analog Synths/DX7/vrc107a.syx", "vrc107b": "~/Dropbox/Mac (2)/Desktop/Music/19 Presets/Analog Synths/DX7/vrc107b.syx", "vrc108a": "~/Dropbox/Mac (2)/Desktop/Music/19 Presets/Analog Synths/DX7/vrc108a.syx", "vrc108b": "~/Dropbox/Mac (2)/Desktop/Music/19 Presets/Analog Synths/DX7/vrc108b.syx", "vrc109a": "~/Dropbox/Mac (2)/Desktop/Music/19 Presets/Analog Synths/DX7/vrc109a.syx", "vrc109b": "~/Dropbox/Mac (2)/Desktop/Music/19 Presets/Analog Synths/DX7/vrc109b.syx", "vrc110a": "~/Dropbox/Mac (2)/Desktop/Music/19 Presets/Analog Synths/DX7/vrc110a.syx", "vrc110b": "~/Dropbox/Mac (2)/Desktop/Music/19 Presets/Analog Synths/DX7/vrc110b.syx", "vrc111a": "~/Dropbox/Mac (2)/Desktop/Music/19 Presets/Analog Synths/DX7/vrc111a.syx", "vrc111b": "~/Dropbox/Mac (2)/Desktop/Music/19 Presets/Analog Synths/DX7/vrc111b.syx", "vrc112a": "~/Dropbox/Mac (2)/Desktop/Music/19 Presets/Analog Synths/DX7/vrc112a.syx", "vrc112b": "~/Dropbox/Mac (2)/Desktop/Music/19 Presets/Analog Synths/DX7/vrc112b.syx", "gm2": "~/Dropbox/Mac (2)/Desktop/Music/19 Presets/Analog Synths/DX7/2.syx", "gm5": "~/Dropbox/Mac (2)/Desktop/Music/19 Presets/Analog Synths/DX7/5.syx", "gm7": "~/Dropbox/Mac (2)/Desktop/Music/19 Presets/Analog Synths/DX7/7.syx"};
 async function loadSyx(b){const t=(await (await fetch(SYX[b.id])).text()).trim();const bin=atob(t);const buf=new Uint8Array(bin.length);for(let q=0;q<bin.length;q++)buf[q]=bin.charCodeAt(q);return buf;}
@@ -375,38 +375,38 @@ async function sendBank(b,say){
       if(!(await desktop.fs.exists(path))){const tmp=(await desktop.os.tmpdir()).replace(/\/$/,"");path=tmp+"/"+name;await desktop.fs.writeFile(path,await loadSyx(b));}
       const home=(await desktop.os.homedir()).replace(/\/$/,"");const full=path.replace(/^~/,home);
       const r=await desktop.childProcess.exec('open -a "SysEx Librarian" '+JSON.stringify(full));
-      if(r.code===0){say("„"+name+"“ ist in SysEx Librarian geöffnet. Dort den DX7 als Ziel wählen und „Play“ drücken.");return;}
+      if(r.code===0){say("“"+name+"” is open in SysEx Librarian. Choose the DX7 as destination and press “Play”.");return;}
       if(desktop.shell)await desktop.shell.showItemInFolder(path);
-      say("SysEx Librarian hab ich nicht gefunden. „"+name+"“ ist im Finder markiert – zieh sie in dein SysEx-Programm und schick sie an den DX7.");return;}
+      say("SysEx Librarian wasn't found. “"+name+"” is selected in Finder. Drag it into your SysEx app and send it to the DX7.");return;}
     catch(e){if(!/EPERM/.test(e.message||""))throw new Error("Das hat nicht geklappt: "+e.message);}
   }
-  say("Hier geht das Senden nicht. Die Datei liegt in "+rel.replace(/\//g," › ")+". Öffne sie in SysEx Librarian und drück „Play“ – oder nutz die installierte Desktop-App.");}
+  say("Sending doesn't work here. The file is in "+rel.replace(/\//g," › ")+". Open it in SysEx Librarian and press “Play”, or use the installed desktop app.");}
 function drawEdit(){
   const e=$("edit");e.textContent="";const b=bank();
-  if(mode==="new"||mode==="rename"){const f=mk("form","dlg");const fl=mk("label","fld");fl.appendChild(mk("span","sk",mode==="new"?"Name der neuen Bank":"Neuer Name"));const i=mk("input","inp");i.value=mode==="rename"&&b?b.name:"";i.placeholder="z. B. Memphis Bässe";fl.appendChild(i);f.appendChild(fl);
-    const ok=mk("button","k",mode==="new"?"Anlegen":"Umbenennen");ok.type="submit";const cc=mk("button","mini","Abbrechen");cc.type="button";cc.onclick=()=>{mode=null;drawEdit();};f.appendChild(ok);f.appendChild(cc);
+  if(mode==="new"||mode==="rename"){const f=mk("form","dlg");const fl=mk("label","fld");fl.appendChild(mk("span","sk",mode==="new"?"Name of the new bank":"New name"));const i=mk("input","inp");i.value=mode==="rename"&&b?b.name:"";i.placeholder="e.g. Memphis Basses";fl.appendChild(i);f.appendChild(fl);
+    const ok=mk("button","k",mode==="new"?"Create":"Umbenennen");ok.type="submit";const cc=mk("button","mini","Cancel");cc.type="button";cc.onclick=()=>{mode=null;drawEdit();};f.appendChild(ok);f.appendChild(cc);
     f.onsubmit=async ev=>{ev.preventDefault();const name=i.value.trim();if(!name){i.focus();return;}ok.disabled=true;
-      try{if(mode==="new"){const id="b"+Date.now().toString(36);await col.doc(id).set({name,order:Date.now(),slots:{},group:curGroup||"Meine Library",desc:""});cur=id;grp=0;sel=null;}else{await putBank(b,{name});}mode=null;draw();}catch(err){status("Das hat nicht geklappt, bitte nochmal.");ok.disabled=false;}};
+      try{if(mode==="new"){const id="b"+Date.now().toString(36);await col.doc(id).set({name,order:Date.now(),slots:{},group:curGroup||"My Library",desc:""});cur=id;grp=0;sel=null;}else{await putBank(b,{name});}mode=null;draw();}catch(err){status("That didn't work, please try again.");ok.disabled=false;}};
     e.appendChild(f);setTimeout(()=>i.focus(),0);return;}
-  if(mode==="send"&&b&&SYX[b.id]){const d=mk("div","dlg");const h=mk("div","hint","Bank „"+b.name+"“ an den DX7 schicken? Ich öffne die .syx-Datei in SysEx Librarian. Achtung: Das überschreibt alle 32 Voices im internen Speicher. Am DX7 vorher Memory Protect auf OFF stellen.");d.appendChild(h);
-    const y=mk("button","k","In SysEx Librarian öffnen");y.type="button";const n=mk("button","mini","Abbrechen");n.type="button";n.onclick=()=>{mode=null;drawEdit();};
+  if(mode==="send"&&b&&SYX[b.id]){const d=mk("div","dlg");const h=mk("div","hint","Send bank “"+b.name+"” to the DX7? The .syx file will open in SysEx Librarian. Careful: this overwrites all 32 voices in internal memory. Set Memory Protect to OFF on the DX7 first.");d.appendChild(h);
+    const y=mk("button","k","Open in SysEx Librarian");y.type="button";const n=mk("button","mini","Cancel");n.type="button";n.onclick=()=>{mode=null;drawEdit();};
     y.onclick=async()=>{y.disabled=true;n.disabled=true;try{await sendBank(b,t=>{h.textContent=t;});y.remove();n.disabled=false;n.textContent="Fertig";}catch(err){h.textContent=String(err&&err.message||err);y.disabled=false;n.disabled=false;}};
     d.appendChild(y);d.appendChild(n);e.appendChild(d);return;}
-  if(mode==="delete"&&b){const used=Object.keys(b.slots||{}).length;const d=mk("div","dlg");d.appendChild(mk("div","hint","Bank „"+b.name+"“ mit "+used+" Patches wirklich löschen? Das lässt sich nicht rückgängig machen."));
-    const y=mk("button","k","Löschen");y.type="button";y.style.color="#ff8f86";const n=mk("button","mini","Behalten");n.type="button";n.onclick=()=>{mode=null;drawEdit();};
-    y.onclick=async()=>{y.disabled=true;try{await col.doc(b.id).delete();cur=null;sel=null;mode=null;draw();}catch(err){status("Löschen hat nicht geklappt.");y.disabled=false;}};d.appendChild(y);d.appendChild(n);e.appendChild(d);return;}
-  if(sel==null||!b){e.appendChild(mk("div","hint","Wähl oben eine Voice. Hier siehst du ihre Notiz und kannst sie benennen."));return;}
+  if(mode==="delete"&&b){const used=Object.keys(b.slots||{}).length;const d=mk("div","dlg");d.appendChild(mk("div","hint","Really delete bank “"+b.name+"” with "+used+" patches? This can't be undone."));
+    const y=mk("button","k","Delete");y.type="button";y.style.color="#ff8f86";const n=mk("button","mini","Behalten");n.type="button";n.onclick=()=>{mode=null;drawEdit();};
+    y.onclick=async()=>{y.disabled=true;try{await col.doc(b.id).delete();cur=null;sel=null;mode=null;draw();}catch(err){status("Deleting failed.");y.disabled=false;}};d.appendChild(y);d.appendChild(n);e.appendChild(d);return;}
+  if(sel==null||!b){e.appendChild(mk("div","hint","Pick a voice above to see its note and name it."));return;}
   const s=slot(b,sel);
-  if(!col||!canWrite){const r=mk("div","hint",(s&&s.note)?s.note:"Keine Notiz");e.appendChild(r);return;}
+  if(!col||!canWrite){const r=mk("div","hint",(s&&s.note)?s.note:"No note");e.appendChild(r);return;}
   const f=mk("form","wstrip");
   const f1=mk("label","fld");f1.appendChild(mk("span","sk","Name · "+b.name+" "+pad(sel)));const a=mk("input","inp");a.value=s?s.name:"";a.placeholder="z. B. Memphis Sub";f1.appendChild(a);
-  const f2=mk("label","fld");f2.appendChild(mk("span","sk","Notiz"));const nt=mk("input","inp");nt.value=s?(s.note||""):"";nt.placeholder="z. B. tiefer Sub mit Glide";f2.appendChild(nt);
+  const f2=mk("label","fld");f2.appendChild(mk("span","sk","Note"));const nt=mk("input","inp");nt.value=s?(s.note||""):"";nt.placeholder="z. B. tiefer Sub mit Glide";f2.appendChild(nt);
   const w=mk("div","kw");w.appendChild(mk("span","sk","Save"));const sv=mk("button","k","Save");sv.type="submit";w.appendChild(sv);
   const c=mk("div","kw");c.appendChild(mk("span","sk","Clear"));const cl=mk("button","k","Clear");cl.type="button";cl.disabled=!s;cl.style.opacity=s?1:.45;c.appendChild(cl);
   [f1,f2,w,c].forEach(x=>f.appendChild(x));a.oninput=nt.oninput=()=>{editing=true;};
-  cl.onclick=async()=>{if(!s)return;cl.disabled=true;try{const sl=Object.assign({},b.slots);delete sl[pad(sel)];await putBank(b,{slots:sl});editing=false;draw();}catch(err){status("Leeren hat nicht geklappt.");cl.disabled=false;}};
+  cl.onclick=async()=>{if(!s)return;cl.disabled=true;try{const sl=Object.assign({},b.slots);delete sl[pad(sel)];await putBank(b,{slots:sl});editing=false;draw();}catch(err){status("Clearing failed.");cl.disabled=false;}};
   f.onsubmit=async ev=>{ev.preventDefault();const name=a.value.trim();if(!name){a.focus();return;}sv.disabled=true;
-    try{const sl=Object.assign({},b.slots);sl[pad(sel)]={name,note:nt.value.trim()};await putBank(b,{slots:sl});editing=false;draw();}catch(err){status("Speichern hat nicht geklappt, bitte nochmal.");sv.disabled=false;}};
+    try{const sl=Object.assign({},b.slots);sl[pad(sel)]={name,note:nt.value.trim()};await putBank(b,{slots:sl});editing=false;draw();}catch(err){status("Saving failed, please try again.");sv.disabled=false;}};
   e.appendChild(f);
 }
 function step(d){const b=bank();if(!b)return;const n=sel==null?0:Math.min(SLOTS-1,Math.max(0,sel+d));pick(n);}
@@ -418,24 +418,24 @@ let metaIds=null,seeding=false;
 async function runSeeds(db){if(seeding||metaIds==null||!canWrite)return;seeding=true;
   try{for(const k of ["seed","seed2"]){if(metaIds.includes(k))continue;
     if(k==="seed"&&banks.some(b=>b.id==="bristow")){await db.collection("dx7meta").doc(k).set({at:Date.now()});continue;}
-    status("Lege Bänke an …");const seed=await (await fetch(k+".json")).json();
-    for(const b of seed){await col.doc(b.id).set({name:b.name,order:b.order,slots:b.slots,desc:b.desc||"",group:b.group||"Meine Library"});}
-    await db.collection("dx7meta").doc(k).set({at:Date.now()});}}catch(e){status("Die Bänke konnten nicht angelegt werden.");}
+    status("Creating banks …");const seed=await (await fetch(k+".json")).json();
+    for(const b of seed){await col.doc(b.id).set({name:b.name,order:b.order,slots:b.slots,desc:b.desc||"",group:b.group||"My Library"});}
+    await db.collection("dx7meta").doc(k).set({at:Date.now()});}}catch(e){status("The banks couldn't be created.");}
   seeding=false;}
 (async()=>{
   const db=await claude.use("db");
-  if(!db){status("Speichern ist hier nicht verfügbar.");return;}
+  if(!db){status("Saving isn't available here.");return;}
   try{const u=await claude.use("user");const w=u&&u.can?await u.can("data.write"):null;canWrite=w!==false;}catch(e){canWrite=true;}
   col=db.collection("dx7banks");
   db.collection("dx7meta").onSnapshot(ms=>{if(ms.metadata&&ms.metadata.fromCache)return;metaIds=ms.docs.map(d=>d.id);if(window.__banksReady)runSeeds(db);},()=>{});
-  const t=setTimeout(()=>status("Deine Bänke sind gerade nicht erreichbar. Es wird weiter versucht."),10000);
+  const t=setTimeout(()=>status("Your banks can't be reached right now. Still trying."),10000);
   col.onSnapshot(snap=>{banks=snap.docs.map(d=>{const x=d.data()||{};const sl={};const raw=x.slots&&typeof x.slots==="object"?x.slots:{};
       Object.keys(raw).forEach(k=>{const v=raw[k];if(v&&v.name)sl[k]={name:String(v.name),note:v.note?String(v.note):""};});
-      return {id:d.id,name:String(x.name||"Bank"),order:+x.order||0,slots:sl,desc:x.desc?String(x.desc):"",group:x.group?String(x.group):"Meine Library"};}).sort((a,b)=>a.order-b.order);
+      return {id:d.id,name:String(x.name||"Bank"),order:+x.order||0,slots:sl,desc:x.desc?String(x.desc):"",group:x.group?(String(x.group)==="Meine Library"?"My Library":String(x.group)):"My Library"};}).sort((a,b)=>a.order-b.order);
     if(cur&&!banks.find(b=>b.id===cur))cur=null;if(!cur&&banks.length)cur=banks[0].id;
     if(!snap.metadata.fromCache){window.__banksReady=true;runSeeds(db);}
-    if(!snap.metadata.fromCache){clearTimeout(t);status(canWrite?"":"nur lesen");}
-    if(!editing&&mode==null)draw();},()=>{clearTimeout(t);status("Deine Bänke konnten nicht geladen werden.");});
+    if(!snap.metadata.fromCache){clearTimeout(t);status(canWrite?"":"read only");}
+    if(!editing&&mode==null)draw();},()=>{clearTimeout(t);status("Your banks couldn't be loaded.");});
 })();
 }
 
@@ -482,11 +482,16 @@ html,body{overflow-x:hidden!important}
 #banks{height:178px!important;max-height:178px!important}
 }
 </style>
+<style id="glowfix">
+#prog{padding:9px 14px 12px 9px!important;margin:-9px -9px -12px -9px!important}
+</style>
+<style id="dx7sel">.cell.sel{border-color:transparent!important;box-shadow:none!important;background:inherit}
+.cell.sel .win{box-shadow:0 0 0 2px #f1ede6,0 0 12px rgba(241,237,230,.55),inset 0 1px 0 rgba(255,255,255,.3)!important}</style>
 <style id="logo-home">
 .logo{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .logo:active{opacity:.7}
 </style>
-<script>document.querySelectorAll(".logo").forEach(el=>{el.setAttribute("role","link");el.setAttribute("title","Zurück zu Synths");el.addEventListener("click",()=>{location.href="index.html";});});</script>
+<script>document.querySelectorAll(".logo").forEach(el=>{el.setAttribute("role","link");el.setAttribute("title","Back to Synths");el.addEventListener("click",()=>{location.href="index.html";});});</script>
 <style id="dx7-mobile2">
 @media (max-width:600px){
 .logo{flex-direction:column!important;align-items:flex-start!important;gap:4px!important}
