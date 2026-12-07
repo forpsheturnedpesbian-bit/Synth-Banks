@@ -300,7 +300,7 @@ const FAVKEY="dx7";
 let FAV=new Set(),favCol=null,favView=false;
 claude.use("db").then(db=>{if(!db)return;favCol=db.collection("favs");favCol.onSnapshot(s=>{const d=s.docs.find(x=>x.id===FAVKEY);const v=d&&d.data();const l=v&&v.list;FAV=new Set(Array.isArray(l)?l.map(String):[]);if(!editing)draw();},()=>{});}).catch(()=>{});
 function favToggle(k){if(!favCol){status("Favorites can't be saved here.");return;}if(FAV.has(k))FAV.delete(k);else FAV.add(k);favCol.doc(FAVKEY).set({list:[...FAV]}).catch(()=>status("Saving the favorite failed."));draw();}
-function favDecor(c,k){if(FAV.has(k)){c.classList.add("fav");const h=mk("span","heart","♥");h.setAttribute("aria-hidden","true");c.appendChild(h);c.setAttribute("aria-label",(c.getAttribute("aria-label")||c.textContent)+" (favorite)");}
+function favDecor(c,k){if(FAV.has(k)){c.classList.add("fav");const h=mk("span","heart","♥");h.setAttribute("aria-hidden","true");const tt=c.querySelector(".t");const lt=c.querySelector(".lt");if(lt){lt.textContent="";lt.appendChild(h);}c.setAttribute("aria-label",(c.getAttribute("aria-label")||c.textContent)+" (favorite)");}
   let t=null,fired=false,x0=0,y0=0;const oc=c.onclick;
   c.addEventListener("pointerdown",e=>{if(e.button>0)return;fired=false;x0=e.clientX;y0=e.clientY;clearTimeout(t);c.classList.add("pressing");t=setTimeout(()=>{fired=true;c.classList.remove("pressing");try{navigator.vibrate&&navigator.vibrate(12);}catch(_){}favToggle(k);},450);});
   c.addEventListener("pointermove",e=>{if(Math.abs(e.clientX-x0)+Math.abs(e.clientY-y0)>10){clearTimeout(t);c.classList.remove("pressing");}});
@@ -352,11 +352,12 @@ function draw(){keepTop=$("prog").scrollTop;
     banks.filter(b=>b.group===openCat).forEach(b=>{const kk=key(b.name,b.desc||DESC[b.id]||"",b.id===cur,()=>{favView=false;cur=b.id;sel=null;editing=false;mode=null;$("q").value="";keepTop=0;$("prog").scrollTop=0;draw();keepTop=0;},"Select","Bank "+b.name);kk.classList.add("cat",GC[openCat]||"c-teal");bs.appendChild(kk);});
     if(canWrite&&col){const g=key("New Bank","New bank",false,()=>{curGroup=openCat;mode="new";drawEdit();},"Select","Create new bank");g.classList.add("ghost");bs.appendChild(g);}
   }else{
-    {const fk=key("Favorites",FAV.size+" ♥",favView,()=>{favView=true;openCat=null;sel=null;editing=false;mode=null;$("q").value="";keepTop=0;$("prog").scrollTop=0;draw();keepTop=0;},"Open","Favorites");fk.classList.add("cat","c-red","favkey");bs.appendChild(fk);}
-    groups.forEach(g=>{const n=banks.filter(b=>b.group===g).length;const kk=key(g,n+(n===1?" bank":" banks"),!favView&&cb&&cb.group===g,()=>{openCat=g;curGroup=g;$("banks").scrollTop=0;draw();},"Open","Category "+g);kk.classList.add("cat",GC[g]||"c-teal");bs.appendChild(kk);});
+    {const fk=key("Favorites",null,favView,()=>{favView=true;openCat=null;sel=null;editing=false;mode=null;$("q").value="";keepTop=0;$("prog").scrollTop=0;draw();keepTop=0;},"Open","Favorites");fk.classList.add("cat","c-red","favkey");bs.appendChild(fk);}
+    groups.forEach(g=>{const n=banks.filter(b=>b.group===g).length;const kk=key(g,null,!favView&&cb&&cb.group===g,()=>{openCat=g;curGroup=g;$("banks").scrollTop=0;draw();},"Open","Category "+g);kk.classList.add("cat",GC[g]||"c-teal");bs.appendChild(kk);});
+    {const n=bs.children.length,t=Math.max(8,Math.ceil(n/4)*4);for(let k=n;k<t;k++){const x=key("Empty",null,false,()=>{},"","Empty slot");x.classList.add("ghost","cat","filler");const bt=x.querySelector("button");bt.disabled=true;bt.tabIndex=-1;bs.appendChild(x);}}
     if(!groups.length&&canWrite&&col){const gk=key("New Bank","0/32",false,()=>{mode="new";drawEdit();},"Select","Create new bank");gk.classList.add("ghost");bs.appendChild(gk);}
   }
-  requestAnimationFrame(fitBanks);
+  bs.classList.toggle("catview",!(openCat&&groups.includes(openCat)));requestAnimationFrame(fitBanks);
   const bb=$("bankbar");bb.textContent="";const b=bank();
   if(canWrite&&col){const ib=(cls,svg,lab,fn,dis)=>{const x=mk("button","mini ico"+cls);x.type="button";x.innerHTML=svg;x.title=lab;x.setAttribute("aria-label",lab);x.disabled=!!dis;x.onclick=fn;bb.appendChild(x);};
     ib("",ICO.plus,"New bank",()=>{mode="new";drawEdit();});
@@ -503,10 +504,13 @@ html,body{overflow-x:hidden!important}
 .cell.sel .win{box-shadow:0 0 0 2px #f1ede6,0 0 12px rgba(241,237,230,.55),inset 0 1px 0 rgba(255,255,255,.3)!important}</style>
 <style id="fav-css">
 .cell{position:relative;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
-.cell .heart{position:absolute;top:4px;right:7px;font:700 13px/1 -apple-system,Arial,sans-serif;color:#ff4d6d;text-shadow:0 0 6px rgba(255,77,109,.75);pointer-events:none}
+.cell .heart{display:inline-block;margin-right:.35em;font:700 1em/1 -apple-system,Arial,sans-serif;color:#ff4d6d;text-shadow:0 0 6px rgba(255,77,109,.75);pointer-events:none;vertical-align:baseline}
+.cell .lt .heart{margin:0;font-size:13px}
 .cell.pressing{transform:scale(.97);transition:transform .45s ease}
 .kw.favkey .sub,.kw.favkey .sk{color:#ff6d86}
 </style>
+<style id="dx7-catview">#banks.catview{overflow:hidden!important;row-gap:16px!important;align-content:center!important}
+#banks .filler .k{cursor:default}</style>
 <style id="logo-home">
 .logo{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .logo:active{opacity:.7}
