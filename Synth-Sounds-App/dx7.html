@@ -514,6 +514,13 @@ html,body{overflow-x:hidden!important}
 <style id="dx7-nobar">#banks .kw .k[aria-pressed=true],#ovbanks .kw .k[aria-pressed=true]{box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 0 0 1px rgba(0,0,0,.55)!important}
 #banks .c-back .k svg{display:block;margin:0 auto}</style>
 <style id="dx7-align2">#banks{align-items:start!important}#banks .lbl .sk{white-space:normal!important}#banks>.kw>.lbl{display:flex;justify-content:center}#banks>.kw>.lbl .sk{overflow-wrap:normal!important;word-break:normal!important}</style>
+<style id="sbcenter">
+#prog{scrollbar-width:auto!important;scrollbar-color:auto!important;scrollbar-gutter:auto!important;padding-right:15px!important;margin-right:-3px!important}
+#banks{scrollbar-width:auto!important;scrollbar-color:auto!important;scrollbar-gutter:auto!important;padding-right:15px!important;margin-right:-3px!important;width:calc(100% + 3px)!important}
+#prog::-webkit-scrollbar,#banks::-webkit-scrollbar{width:8px}#prog::-webkit-scrollbar-track,#banks::-webkit-scrollbar-track{background:transparent}
+#prog::-webkit-scrollbar-thumb{background:var(--teal);border-radius:4px}#banks::-webkit-scrollbar-thumb{background:var(--tan);border-radius:4px}
+@media (max-width:600px){#prog{padding-right:12px!important;margin-right:0!important}#banks{padding-right:12px!important;margin-right:0!important;width:100%!important}}
+</style>
 <style id="logo-home">
 .logo{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .logo:active{opacity:.7}
