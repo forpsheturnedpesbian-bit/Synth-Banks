@@ -520,6 +520,7 @@ html,body{overflow-x:hidden!important}
 #prog::-webkit-scrollbar,#banks::-webkit-scrollbar{width:8px}#prog::-webkit-scrollbar-track,#banks::-webkit-scrollbar-track{background:transparent}
 #prog::-webkit-scrollbar-thumb{background:var(--teal);border-radius:4px}#banks::-webkit-scrollbar-thumb{background:var(--tan);border-radius:4px}
 @media (max-width:600px){#prog{padding-right:12px!important;margin-right:0!important}#banks{padding-right:12px!important;margin-right:0!important;width:100%!important}}
+@supports (-webkit-touch-callout:none){@media (max-width:600px){#prog{padding-right:16px!important;margin-right:-4px!important}#banks{padding-right:16px!important;margin-right:-4px!important;width:calc(100% + 4px)!important}}}
 </style>
 <style id="logo-home">
 .logo{cursor:pointer;-webkit-tap-highlight-color:transparent}

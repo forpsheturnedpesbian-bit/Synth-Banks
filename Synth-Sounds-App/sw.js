@@ -1,4 +1,4 @@
-const V="synths-v21";
+const V="synths-v22";
 const CORE=["./","index.html","prophet.html","dx7.html","bs2.html","shim.js","seed.json","seed2.json","manifest-prophet.json","manifest-dx7.json","manifest-bs2.json","manifest-synths.json",
 "icons/synths-180.png","icons/synths-192.png","icons/synths-512.png","icons/prophet-180.png","icons/prophet-192.png","icons/prophet-512.png","icons/dx7-180.png","icons/dx7-192.png","icons/dx7-512.png","icons/bs2-180.png","icons/bs2-192.png","icons/bs2-512.png"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(V).then(c=>Promise.all(CORE.map(u=>fetch(u,{cache:"reload"}).then(r=>r.ok?c.put(u,r):null).catch(()=>null)))).then(()=>self.skipWaiting()));});
