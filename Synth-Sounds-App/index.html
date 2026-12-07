@@ -16,9 +16,9 @@
 body{margin:0;min-height:100vh;background:#151515;color:#eee;font:15px/1.45 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;padding:calc(28px + env(safe-area-inset-top)) 20px calc(28px + env(safe-area-inset-bottom))}
 h1{font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:#9a9a9a;margin:0 0 22px;text-align:center;font-weight:700}
 .apps{display:flex;flex-direction:column;gap:16px;max-width:520px;margin:0 auto}
-.apps a{display:block;border-radius:16px;-webkit-tap-highlight-color:transparent;transition:transform .08s}
+.apps a{display:block;-webkit-tap-highlight-color:transparent;transition:transform .08s}
 .apps a:active{transform:scale(.97)}
-.apps canvas{display:block;width:100%;height:auto;aspect-ratio:1000/400;border-radius:16px;box-shadow:0 8px 22px rgba(0,0,0,.55)}
+.apps canvas{display:block;width:100%;height:auto;aspect-ratio:1000/400;filter:drop-shadow(0 8px 14px rgba(0,0,0,.55))}
 .how{max-width:420px;margin:34px auto 0;background:#1f1f1f;border:1px solid #2c2c2c;border-radius:14px;padding:16px 18px;color:#bdbdbd;font-size:14px}
 .how b{color:#eee}
 .how ol{margin:8px 0 0;padding-left:20px}
@@ -56,7 +56,7 @@ const kb=(x,y,w,h,whites,startIdx,white,black,line)=>{const ww=w/whites;rr(x,y,w
   const sh=g.createLinearGradient(0,y,0,y+12);sh.addColorStop(0,"rgba(0,0,0,.35)");sh.addColorStop(1,"rgba(0,0,0,0)");g.fillStyle=sh;g.fillRect(x,y,w,12);};
 const wheels=(x,y,h,slot,wheel)=>{for(let i=0;i<2;i++){const wx=x+i*38;rr(wx,y,28,h,5);g.fillStyle=slot;g.fill();rr(wx+5,y+8,18,h-16,4);const wg=g.createLinearGradient(0,y,0,y+h);wg.addColorStop(0,"#111");wg.addColorStop(.5,wheel);wg.addColorStop(1,"#111");g.fillStyle=wg;g.fill();g.strokeStyle="rgba(255,255,255,.12)";g.lineWidth=1;for(let k=y+14;k<y+h-12;k+=7){g.beginPath();g.moveTo(wx+6,k);g.lineTo(wx+22,k);g.stroke();}}};
 let R=30;const panel=(bg1,bg2)=>{const gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,bg1);gr.addColorStop(1,bg2);rr(4,4,W-8,H-8,R);g.fillStyle=gr;g.fill();g.__bg=bg1;};
-const border=acc=>{g.lineWidth=5;g.strokeStyle=acc;rr(4,4,W-8,H-8,R);g.stroke();};
+const border=acc=>{g.lineWidth=9;g.lineJoin="round";g.strokeStyle=acc;rr(4.5,4.5,W-9,H-9,R);g.stroke();};
 const keybed=(y,col)=>{g.fillStyle=col;g.fillRect(40,y,W-80,H-y-12);};
 
 if(kind==="prophet"){R=14;panel("#202123","#18191a");g.__bg="#202123";

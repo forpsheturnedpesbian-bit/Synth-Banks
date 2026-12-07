@@ -263,7 +263,7 @@ let keepTop=0;function fitRows(){const p=$("prog");if(!p)return;const st=keepTop
 addEventListener("resize",()=>{keepTop=$("prog").scrollTop;requestAnimationFrame(fitRows);});
 function draw(){keepTop=$("prog").scrollTop;
   const bs=$("banks");bs.textContent="";
-  banks.forEach(b=>{const used=Object.keys(b.slots||{}).length;bs.appendChild(key(b.name,used+"/128",b.id===cur,()=>{favView=false;cur=b.id;sel=null;grp=0;editing=false;mode=null;$("q").value="";keepTop=0;$("prog").scrollTop=0;draw();keepTop=0;},"Select","Bank "+b.name));});
+  banks.forEach(b=>{const used=Object.keys(b.slots||{}).length;bs.appendChild(key(b.name,used+"/128",!favView&&b.id===cur,()=>{favView=false;cur=b.id;sel=null;grp=0;editing=false;mode=null;$("q").value="";keepTop=0;$("prog").scrollTop=0;draw();keepTop=0;},"Select","Bank "+b.name));});
   {const fk=key("Favorites","",favView,()=>{favView=true;sel=null;editing=false;mode=null;$("q").value="";keepTop=0;$("prog").scrollTop=0;draw();keepTop=0;},"Select","Favorites");fk.classList.add("favkey");bs.appendChild(fk);}
   if(canWrite&&col){const g=key("New Bank","0/128",false,()=>{mode="new";drawEdit();},"Select","Create new bank");g.classList.add("ghost","new");bs.appendChild(g);}
   {const n=bs.children.length,t=Math.ceil(Math.max(n,1)/5)*5;for(let k=n;k<t;k++){const x=key("Empty","",false,()=>{},"Select","Empty slot");x.classList.add("ghost","filler");const bt=x.querySelector("button");bt.disabled=true;bt.tabIndex=-1;bs.appendChild(x);}}
