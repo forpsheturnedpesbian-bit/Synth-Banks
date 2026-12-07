@@ -296,6 +296,17 @@ html,body{background:radial-gradient(1200px 600px at 50% -10%,#3a2b20,#120c08)!i
 {
 const $=id=>document.getElementById(id);
 const pad=n=>String(n+1).padStart(2,"0");
+const FAVKEY="dx7";
+let FAV=new Set(),favCol=null,favView=false;
+claude.use("db").then(db=>{if(!db)return;favCol=db.collection("favs");favCol.onSnapshot(s=>{const d=s.docs.find(x=>x.id===FAVKEY);const v=d&&d.data();const l=v&&v.list;FAV=new Set(Array.isArray(l)?l.map(String):[]);if(!editing)draw();},()=>{});}).catch(()=>{});
+function favToggle(k){if(!favCol){status("Favorites can't be saved here.");return;}if(FAV.has(k))FAV.delete(k);else FAV.add(k);favCol.doc(FAVKEY).set({list:[...FAV]}).catch(()=>status("Saving the favorite failed."));draw();}
+function favDecor(c,k){if(FAV.has(k)){c.classList.add("fav");const h=mk("span","heart","♥");h.setAttribute("aria-hidden","true");c.appendChild(h);c.setAttribute("aria-label",(c.getAttribute("aria-label")||c.textContent)+" (favorite)");}
+  let t=null,fired=false,x0=0,y0=0;const oc=c.onclick;
+  c.addEventListener("pointerdown",e=>{if(e.button>0)return;fired=false;x0=e.clientX;y0=e.clientY;clearTimeout(t);c.classList.add("pressing");t=setTimeout(()=>{fired=true;c.classList.remove("pressing");try{navigator.vibrate&&navigator.vibrate(12);}catch(_){}favToggle(k);},450);});
+  c.addEventListener("pointermove",e=>{if(Math.abs(e.clientX-x0)+Math.abs(e.clientY-y0)>10){clearTimeout(t);c.classList.remove("pressing");}});
+  ["pointerup","pointercancel","pointerleave"].forEach(ev=>c.addEventListener(ev,()=>{clearTimeout(t);c.classList.remove("pressing");}));
+  c.addEventListener("contextmenu",e=>e.preventDefault());
+  c.onclick=e=>{if(fired){fired=false;return;}oc&&oc(e);};}
 const mk=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const SLOTS=32,GS=32,NG=Math.ceil(SLOTS/GS);const gEnd=a=>Math.min(a+GS,SLOTS)-1;
 let openCat=null;let _x=null,curGroup=null,banks=[],cur=null,grp=0,sel=null,editing=false,col=null,canWrite=false,mode=null;
@@ -311,7 +322,7 @@ function showDisp(){const b=bank();$("dig").textContent=sel!=null?pad(sel):"--";
 function pick(n){sel=n;grp=Math.floor(n/GS);editing=false;mode=null;draw();}
 function cell(b,n){const s=slot(b,n);const c=mk("button","cell"+(s?"":" free")+(sel===n&&b.id===cur?" sel":""));c.type="button";
   c.appendChild(mk("span","t",s?s.name:"—"));const w=mk("span","win");w.appendChild(mk("span","seg",String(n+1)));w.appendChild(mk("span","lt",n<26?String.fromCharCode(65+n):""));c.appendChild(w);
-  c.onclick=()=>{if(b.id!==cur){cur=b.id;$("q").value="";}pick(n);};return c;}
+  c.onclick=()=>{if(b.id!==cur){cur=b.id;$("q").value="";}pick(n);};favDecor(c,b.id+":"+n);return c;}
 
 const ICO={plus:'<svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true"><path d="M12 3.5v17M3.5 12h17" stroke="currentColor" stroke-width="4.2" stroke-linecap="round"/></svg>',
 pen:'<span class="penico" aria-hidden="true"></span>',
@@ -323,12 +334,12 @@ let keepTop=0;function fitRows(){const p=$("prog");if(!p)return;const st=keepTop
   if(tops.length>4){const last=[...cs].filter(c=>c.offsetTop===tops[3]);const bottom=Math.max(...last.map(c=>c.offsetTop+c.offsetHeight));p.style.maxHeight=(bottom+2)+"px";}else p.style.maxHeight="";p.scrollTop=st;}
 addEventListener("resize",()=>{keepTop=$("prog").scrollTop;requestAnimationFrame(fitRows);});
 function fillGroup(){const ob=$("ovbanks");ob.textContent="";$("ovt").textContent=curGroup;
-  banks.filter(b=>b.group===curGroup).forEach(b=>{const used=Object.keys(b.slots||{}).length;ob.appendChild(key(b.name,used+"/32",b.id===cur,()=>{cur=b.id;sel=null;editing=false;mode=null;$("q").value="";keepTop=0;$("prog").scrollTop=0;draw();keepTop=0;},"Select","Bank "+b.name+(b.desc?" – "+b.desc:"")));});
+  banks.filter(b=>b.group===curGroup).forEach(b=>{const used=Object.keys(b.slots||{}).length;ob.appendChild(key(b.name,used+"/32",b.id===cur,()=>{favView=false;cur=b.id;sel=null;editing=false;mode=null;$("q").value="";keepTop=0;$("prog").scrollTop=0;draw();keepTop=0;},"Select","Bank "+b.name+(b.desc?" – "+b.desc:"")));});
   if(canWrite&&col){const g=key("New Bank","0/32",false,()=>{mode="new";drawEdit();},"Select","Create new bank");g.classList.add("ghost");ob.appendChild(g);}}
 function fitOv(){const ob=$("ovbanks");ob.style.maxHeight="none";const ks=[...ob.children];const tops=[...new Set(ks.map(k=>k.offsetTop))].sort((a,b)=>a-b);if(tops.length>2){const row2=ks.filter(k=>k.offsetTop===tops[1]);const bottom=Math.max(...row2.map(k=>k.offsetTop+k.offsetHeight));ob.style.maxHeight=(bottom+12)+"px";}}
 function openGroup(g){if(curGroup===g&&!$("catwrap").hidden){closeGroup();return;}curGroup=g;$("catwrap").hidden=false;draw();setTimeout(()=>{const f=$("ovbanks").querySelector("button");if(f)f.focus();},0);}
 function closeGroup(){$("catwrap").hidden=true;openCat=null;draw();}
-const DESC={"bristow": "David Bristow Selection", "bristowyeat": "David Bristow (Yeat Ed.)", "leuenberger": "Gary Leuenberger Selection", "synth1": "Synthesizer", "synth2": "Synthesizer", "orchestra": "Orchestral & Percussive", "voices": "Sustain · Chor & Orgel", "winds": "Wind Instrument", "fx1": "Synth, Complex & Effects", "fx2": "Synth, Complex & Effects", "fx3": "Sound Effect", "fx4": "Sound Effect", "bank0009": "Mixed Voices", "dexed01": "Mixed Voices", "synprez01": "Mixed Voices", "singles": "Single voices"};
+const DESC={"bristow": "David Bristow Selection", "bristowyeat": "David Bristow (Yeat Ed.)", "leuenberger": "Gary Leuenberger Selection", "synth1": "Synthesizer", "synth2": "Synthesizer", "orchestra": "Orchestral & Percussive", "voices": "Sustain · Choir & Organ", "winds": "Wind Instrument", "fx1": "Synth, Complex & Effects", "fx2": "Synth, Complex & Effects", "fx3": "Sound Effect", "fx4": "Sound Effect", "bank0009": "Mixed Voices", "dexed01": "Mixed Voices", "synprez01": "Mixed Voices", "singles": "Single voices"};
 function fitBanks(){return;const ob=$("banks");ob.style.maxHeight="none";const ks=[...ob.children].filter(k=>k.classList.contains("kw"));const tops=[...new Set(ks.map(k=>k.offsetTop))].sort((a,b)=>a-b);if(tops.length>2){const r2=ks.filter(k=>k.offsetTop===tops[1]);ob.style.maxHeight=(Math.max(...r2.map(k=>k.offsetTop+k.offsetHeight))+8)+"px";}}
 function draw(){keepTop=$("prog").scrollTop;
   const bs=$("banks");bs.textContent="";
@@ -338,17 +349,18 @@ function draw(){keepTop=$("prog").scrollTop;
   $("bmainbar").textContent=openCat?("Bank · "+openCat):"Bank";
   if(openCat&&groups.includes(openCat)){
     const back=key("Back","All categories",false,()=>{openCat=null;$("banks").scrollTop=0;draw();},"◀ Back","Back to categories");back.classList.add("cat","c-back");bs.appendChild(back);
-    banks.filter(b=>b.group===openCat).forEach(b=>{const kk=key(b.name,b.desc||DESC[b.id]||"",b.id===cur,()=>{cur=b.id;sel=null;editing=false;mode=null;$("q").value="";keepTop=0;$("prog").scrollTop=0;draw();keepTop=0;},"Select","Bank "+b.name);kk.classList.add("cat",GC[openCat]||"c-teal");bs.appendChild(kk);});
+    banks.filter(b=>b.group===openCat).forEach(b=>{const kk=key(b.name,b.desc||DESC[b.id]||"",b.id===cur,()=>{favView=false;cur=b.id;sel=null;editing=false;mode=null;$("q").value="";keepTop=0;$("prog").scrollTop=0;draw();keepTop=0;},"Select","Bank "+b.name);kk.classList.add("cat",GC[openCat]||"c-teal");bs.appendChild(kk);});
     if(canWrite&&col){const g=key("New Bank","New bank",false,()=>{curGroup=openCat;mode="new";drawEdit();},"Select","Create new bank");g.classList.add("ghost");bs.appendChild(g);}
   }else{
-    groups.forEach(g=>{const n=banks.filter(b=>b.group===g).length;const kk=key(g,n+(n===1?" bank":" banks"),cb&&cb.group===g,()=>{openCat=g;curGroup=g;$("banks").scrollTop=0;draw();},"Open","Category "+g);kk.classList.add("cat",GC[g]||"c-teal");bs.appendChild(kk);});
+    {const fk=key("Favorites",FAV.size+" ♥",favView,()=>{favView=true;openCat=null;sel=null;editing=false;mode=null;$("q").value="";keepTop=0;$("prog").scrollTop=0;draw();keepTop=0;},"Open","Favorites");fk.classList.add("cat","c-red","favkey");bs.appendChild(fk);}
+    groups.forEach(g=>{const n=banks.filter(b=>b.group===g).length;const kk=key(g,n+(n===1?" bank":" banks"),!favView&&cb&&cb.group===g,()=>{openCat=g;curGroup=g;$("banks").scrollTop=0;draw();},"Open","Category "+g);kk.classList.add("cat",GC[g]||"c-teal");bs.appendChild(kk);});
     if(!groups.length&&canWrite&&col){const gk=key("New Bank","0/32",false,()=>{mode="new";drawEdit();},"Select","Create new bank");gk.classList.add("ghost");bs.appendChild(gk);}
   }
   requestAnimationFrame(fitBanks);
   const bb=$("bankbar");bb.textContent="";const b=bank();
   if(canWrite&&col){const ib=(cls,svg,lab,fn,dis)=>{const x=mk("button","mini ico"+cls);x.type="button";x.innerHTML=svg;x.title=lab;x.setAttribute("aria-label",lab);x.disabled=!!dis;x.onclick=fn;bb.appendChild(x);};
     ib("",ICO.plus,"New bank",()=>{mode="new";drawEdit();});
-    ib("",ICO.pen,"Bank umbenennen",()=>{mode="rename";drawEdit();},!b);
+    ib("",ICO.pen,"Rename bank",()=>{mode="rename";drawEdit();},!b);
     ib(" danger",ICO.bin,"Delete bank",()=>{mode="delete";drawEdit();},!b);}
   {const x=mk("button","mini ico");x.type="button";x.innerHTML=ICO.send;const lab=b&&SYX[b.id]?"Send bank to the DX7":"There is no patch data for this bank";x.title=lab;x.setAttribute("aria-label",lab);x.disabled=!(b&&SYX[b.id]);x.onclick=()=>{mode="send";drawEdit();};bb.appendChild(x);}
   const p=$("prog");p.textContent="";const q=$("q").value.trim().toLowerCase();
@@ -356,6 +368,8 @@ function draw(){keepTop=$("prog").scrollTop;
     let any=false;banks.forEach(bk=>{const hits=Object.keys(bk.slots||{}).filter(k=>(k+" "+bk.slots[k].name+" "+(bk.slots[k].note||"")+" "+bk.name).toLowerCase().includes(q)).sort();
       if(!hits.length)return;any=true;p.appendChild(mk("div","sk",bk.name)).style.margin="6px 0 8px";const gr=mk("div","prog");hits.forEach(k=>gr.appendChild(cell(bk,+k)));p.appendChild(gr);});
     if(!any)p.appendChild(mk("div","empty","No matches."));drawEdit();showDisp();fitRows();return;}
+  if(favView){const l=[...FAV];$("proglab").textContent="Favorites · "+l.length;let any=false;banks.forEach(bk=>{const hits=l.filter(k=>k.split(":")[0]===bk.id).map(k=>+k.split(":")[1]).filter(n=>n>=0&&n<SLOTS).sort((a,b)=>a-b);if(!hits.length)return;any=true;p.appendChild(mk("div","sk",bk.name)).style.margin="6px 0 8px";const gr=mk("div","prog");hits.forEach(n=>gr.appendChild(cell(bk,n)));p.appendChild(gr);});
+    if(!any)p.appendChild(mk("div","empty","No favorites yet. Hold a voice for a moment to add it."));drawEdit();showDisp();fitRows();return;}
   if(!b){$("proglab").textContent="Voices";p.appendChild(mk("div","empty",banks.length?"Pick a bank above.":"No banks yet. Create your first bank with “+” above."));drawEdit();showDisp();return;}
   $("proglab").textContent=b.name+(b.desc?" – "+b.desc:"")+" · 01–32";
   const gr=mk("div","prog");for(let n=0;n<SLOTS;n++)gr.appendChild(cell(b,n));p.appendChild(gr);
@@ -378,29 +392,29 @@ async function sendBank(b,say){
       if(r.code===0){say("“"+name+"” is open in SysEx Librarian. Choose the DX7 as destination and press “Play”.");return;}
       if(desktop.shell)await desktop.shell.showItemInFolder(path);
       say("SysEx Librarian wasn't found. “"+name+"” is selected in Finder. Drag it into your SysEx app and send it to the DX7.");return;}
-    catch(e){if(!/EPERM/.test(e.message||""))throw new Error("Das hat nicht geklappt: "+e.message);}
+    catch(e){if(!/EPERM/.test(e.message||""))throw new Error("That didn't work: "+e.message);}
   }
   say("Sending doesn't work here. The file is in "+rel.replace(/\//g," › ")+". Open it in SysEx Librarian and press “Play”, or use the installed desktop app.");}
 function drawEdit(){
   const e=$("edit");e.textContent="";const b=bank();
   if(mode==="new"||mode==="rename"){const f=mk("form","dlg");const fl=mk("label","fld");fl.appendChild(mk("span","sk",mode==="new"?"Name of the new bank":"New name"));const i=mk("input","inp");i.value=mode==="rename"&&b?b.name:"";i.placeholder="e.g. Memphis Basses";fl.appendChild(i);f.appendChild(fl);
-    const ok=mk("button","k",mode==="new"?"Create":"Umbenennen");ok.type="submit";const cc=mk("button","mini","Cancel");cc.type="button";cc.onclick=()=>{mode=null;drawEdit();};f.appendChild(ok);f.appendChild(cc);
+    const ok=mk("button","k",mode==="new"?"Create":"Rename");ok.type="submit";const cc=mk("button","mini","Cancel");cc.type="button";cc.onclick=()=>{mode=null;drawEdit();};f.appendChild(ok);f.appendChild(cc);
     f.onsubmit=async ev=>{ev.preventDefault();const name=i.value.trim();if(!name){i.focus();return;}ok.disabled=true;
       try{if(mode==="new"){const id="b"+Date.now().toString(36);await col.doc(id).set({name,order:Date.now(),slots:{},group:curGroup||"My Library",desc:""});cur=id;grp=0;sel=null;}else{await putBank(b,{name});}mode=null;draw();}catch(err){status("That didn't work, please try again.");ok.disabled=false;}};
     e.appendChild(f);setTimeout(()=>i.focus(),0);return;}
   if(mode==="send"&&b&&SYX[b.id]){const d=mk("div","dlg");const h=mk("div","hint","Send bank “"+b.name+"” to the DX7? The .syx file will open in SysEx Librarian. Careful: this overwrites all 32 voices in internal memory. Set Memory Protect to OFF on the DX7 first.");d.appendChild(h);
     const y=mk("button","k","Open in SysEx Librarian");y.type="button";const n=mk("button","mini","Cancel");n.type="button";n.onclick=()=>{mode=null;drawEdit();};
-    y.onclick=async()=>{y.disabled=true;n.disabled=true;try{await sendBank(b,t=>{h.textContent=t;});y.remove();n.disabled=false;n.textContent="Fertig";}catch(err){h.textContent=String(err&&err.message||err);y.disabled=false;n.disabled=false;}};
+    y.onclick=async()=>{y.disabled=true;n.disabled=true;try{await sendBank(b,t=>{h.textContent=t;});y.remove();n.disabled=false;n.textContent="Done";}catch(err){h.textContent=String(err&&err.message||err);y.disabled=false;n.disabled=false;}};
     d.appendChild(y);d.appendChild(n);e.appendChild(d);return;}
   if(mode==="delete"&&b){const used=Object.keys(b.slots||{}).length;const d=mk("div","dlg");d.appendChild(mk("div","hint","Really delete bank “"+b.name+"” with "+used+" patches? This can't be undone."));
-    const y=mk("button","k","Delete");y.type="button";y.style.color="#ff8f86";const n=mk("button","mini","Behalten");n.type="button";n.onclick=()=>{mode=null;drawEdit();};
+    const y=mk("button","k","Delete");y.type="button";y.style.color="#ff8f86";const n=mk("button","mini","Keep");n.type="button";n.onclick=()=>{mode=null;drawEdit();};
     y.onclick=async()=>{y.disabled=true;try{await col.doc(b.id).delete();cur=null;sel=null;mode=null;draw();}catch(err){status("Deleting failed.");y.disabled=false;}};d.appendChild(y);d.appendChild(n);e.appendChild(d);return;}
   if(sel==null||!b){e.appendChild(mk("div","hint","Pick a voice above to see its note and name it."));return;}
   const s=slot(b,sel);
   if(!col||!canWrite){const r=mk("div","hint",(s&&s.note)?s.note:"No note");e.appendChild(r);return;}
   const f=mk("form","wstrip");
-  const f1=mk("label","fld");f1.appendChild(mk("span","sk","Name · "+b.name+" "+pad(sel)));const a=mk("input","inp");a.value=s?s.name:"";a.placeholder="z. B. Memphis Sub";f1.appendChild(a);
-  const f2=mk("label","fld");f2.appendChild(mk("span","sk","Note"));const nt=mk("input","inp");nt.value=s?(s.note||""):"";nt.placeholder="z. B. tiefer Sub mit Glide";f2.appendChild(nt);
+  const f1=mk("label","fld");f1.appendChild(mk("span","sk","Name · "+b.name+" "+pad(sel)));const a=mk("input","inp");a.value=s?s.name:"";a.placeholder="e.g. Memphis Sub";f1.appendChild(a);
+  const f2=mk("label","fld");f2.appendChild(mk("span","sk","Note"));const nt=mk("input","inp");nt.value=s?(s.note||""):"";nt.placeholder="e.g. deep sub with glide";f2.appendChild(nt);
   const w=mk("div","kw");w.appendChild(mk("span","sk","Save"));const sv=mk("button","k","Save");sv.type="submit";w.appendChild(sv);
   const c=mk("div","kw");c.appendChild(mk("span","sk","Clear"));const cl=mk("button","k","Clear");cl.type="button";cl.disabled=!s;cl.style.opacity=s?1:.45;c.appendChild(cl);
   [f1,f2,w,c].forEach(x=>f.appendChild(x));a.oninput=nt.oninput=()=>{editing=true;};
@@ -431,7 +445,7 @@ async function runSeeds(db){if(seeding||metaIds==null||!canWrite)return;seeding=
   const t=setTimeout(()=>status("Your banks can't be reached right now. Still trying."),10000);
   col.onSnapshot(snap=>{banks=snap.docs.map(d=>{const x=d.data()||{};const sl={};const raw=x.slots&&typeof x.slots==="object"?x.slots:{};
       Object.keys(raw).forEach(k=>{const v=raw[k];if(v&&v.name)sl[k]={name:String(v.name),note:v.note?String(v.note):""};});
-      return {id:d.id,name:String(x.name||"Bank"),order:+x.order||0,slots:sl,desc:x.desc?String(x.desc):"",group:x.group?(String(x.group)==="Meine Library"?"My Library":String(x.group)):"My Library"};}).sort((a,b)=>a.order-b.order);
+      return {id:d.id,name:String(x.name||"Bank"),order:+x.order||0,slots:sl,desc:x.desc?String(x.desc):"",group:x.group?(String(x.group)==="My Library"?"My Library":String(x.group)):"My Library"};}).sort((a,b)=>a.order-b.order);
     if(cur&&!banks.find(b=>b.id===cur))cur=null;if(!cur&&banks.length)cur=banks[0].id;
     if(!snap.metadata.fromCache){window.__banksReady=true;runSeeds(db);}
     if(!snap.metadata.fromCache){clearTimeout(t);status(canWrite?"":"read only");}
@@ -487,6 +501,12 @@ html,body{overflow-x:hidden!important}
 </style>
 <style id="dx7sel">.cell.sel{border-color:transparent!important;box-shadow:none!important;background:inherit}
 .cell.sel .win{box-shadow:0 0 0 2px #f1ede6,0 0 12px rgba(241,237,230,.55),inset 0 1px 0 rgba(255,255,255,.3)!important}</style>
+<style id="fav-css">
+.cell{position:relative;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.cell .heart{position:absolute;top:4px;right:7px;font:700 13px/1 -apple-system,Arial,sans-serif;color:#ff4d6d;text-shadow:0 0 6px rgba(255,77,109,.75);pointer-events:none}
+.cell.pressing{transform:scale(.97);transition:transform .45s ease}
+.kw.favkey .sub,.kw.favkey .sk{color:#ff6d86}
+</style>
 <style id="logo-home">
 .logo{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .logo:active{opacity:.7}
