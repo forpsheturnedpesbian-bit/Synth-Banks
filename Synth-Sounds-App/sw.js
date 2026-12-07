@@ -1,5 +1,5 @@
-const V="synths-v1";
-const CORE=["./","index.html","prophet.html","dx7.html","bs2.html","shim.js","seed.json","seed2.json","manifest-prophet.json","manifest-dx7.json","manifest-bs2.json",
+const V="synths-v3";
+const CORE=["./","index.html","prophet.html","dx7.html","bs2.html","shim.js","seed.json","seed2.json","manifest-prophet.json","manifest-dx7.json","manifest-bs2.json","manifest-synths.json","icons/synths-180.png","icons/synths-192.png","icons/synths-512.png",
 "icons/prophet-180.png","icons/prophet-192.png","icons/prophet-512.png","icons/dx7-180.png","icons/dx7-192.png","icons/dx7-512.png","icons/bs2-180.png","icons/bs2-192.png","icons/bs2-512.png"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()));});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
