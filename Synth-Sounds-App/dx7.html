@@ -348,7 +348,7 @@ function draw(){keepTop=$("prog").scrollTop;
   const PAL=["c-red","c-blue","c-violet","c-tan","c-teal"];const hc=id=>{let h=0;for(const ch of id)h=(h*31+ch.charCodeAt(0))>>>0;return PAL[h%PAL.length];};
   $("bmainbar").textContent=openCat?("Bank · "+openCat):"Bank";
   if(openCat&&groups.includes(openCat)){
-    const back=key("Back","All categories",false,()=>{openCat=null;$("banks").scrollTop=0;draw();},"◀ Back","Back to categories");back.classList.add("cat","c-back");bs.appendChild(back);
+    const back=key("Back","All categories",false,()=>{openCat=null;$("banks").scrollTop=0;draw();},"","Back to categories");back.classList.add("cat","c-back");{const bt=back.querySelector("button");bt.innerHTML='<svg viewBox="0 0 12 14" width="12" height="14" aria-hidden="true"><path d="M11 1 1 7l10 6z" fill="#fff"/></svg>';}bs.appendChild(back);
     banks.filter(b=>b.group===openCat).forEach(b=>{const kk=key(b.name,b.desc||DESC[b.id]||"",b.id===cur,()=>{favView=false;cur=b.id;sel=null;editing=false;mode=null;$("q").value="";keepTop=0;$("prog").scrollTop=0;draw();keepTop=0;},"Select","Bank "+b.name);kk.classList.add("cat",GC[openCat]||"c-teal");bs.appendChild(kk);});
     if(canWrite&&col){const g=key("New Bank","New bank",false,()=>{curGroup=openCat;mode="new";drawEdit();},"Select","Create new bank");g.classList.add("ghost");bs.appendChild(g);}
   }else{
@@ -511,6 +511,8 @@ html,body{overflow-x:hidden!important}
 </style>
 <style id="dx7-catview">#banks.catview{overflow:hidden!important;row-gap:16px!important;align-content:center!important}
 #banks .filler .k{cursor:default}</style>
+<style id="dx7-nobar">#banks .kw .k[aria-pressed=true],#ovbanks .kw .k[aria-pressed=true]{box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 0 0 1px rgba(0,0,0,.55)!important}
+#banks .c-back .k svg{display:block;margin:0 auto}</style>
 <style id="logo-home">
 .logo{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .logo:active{opacity:.7}

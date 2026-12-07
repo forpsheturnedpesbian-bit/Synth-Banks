@@ -288,6 +288,7 @@ function range(a,b){const r=[];for(let n=a;n<=b;n++)r.push(n);return r;}
 function cell(nr){const i=info(nr);const c=mk("button","cell"+(i?"":" free")+(sel===pad(nr)?" sel":""));c.type="button";
   const w=mk("span","win");w.appendChild(mk("span","seg",pad(nr)));c.appendChild(w);c.appendChild(mk("span","t",i?i.name:"empty"));c.appendChild(mk("span","o",i?i.note:""));c.onclick=()=>pick(nr);favDecor(c,pad(nr));return c;}
 function ghostKey(lbl,aria){const g=key(lbl,null,false,()=>{},"ghost",aria);const bt=g.querySelector("button");bt.disabled=true;bt.tabIndex=-1;return g;}
+function fillCats(el){[...el.children].slice(10).forEach(k=>k.remove());while(el.children.length<10)el.appendChild(ghostKey("Empty","Empty slot"));}
 function fillGhost(el){const n=Math.max(10,Math.ceil(el.children.length/10)*10);while(el.children.length<n)el.appendChild(ghostKey("Empty","Empty slot"));}
 function grid(list){const g=mk("div","prog");list.forEach(n=>g.appendChild(cell(n)));return g;}
 
@@ -301,10 +302,10 @@ function draw(){
   const t1=key("Tens",null,false,()=>cycle(1),"","Next group");t1.appendChild(mk("span","sk","Select"));tk.replaceWith(t1);t1.id="tenskey";
   const bs=$("banks");bs.textContent="";BANKS.forEach(b=>bs.appendChild(key(b[1],b[2],bank===b[0],()=>{bank=b[0];jg=-1;facg=-1;cat=-1;cg=-1;sel=null;newBank=null;editBank=false;editing=false;$("q").value="";draw();},"big")));{const fk=key("Favorites","",bank==="fav",()=>{bank="fav";sel=null;newBank=null;editBank=false;editing=false;$("q").value="";draw();},"big favkey","Favorites");fk.classList.add("favkey");bs.appendChild(fk);}if(canWrite&&col){const g=key("Empty",null,false,()=>{const fr=freeRange();newBank=fr?{start:fr[0],end:fr[1]}:{start:300,end:399};newCat=null;sel=null;editing=true;drawEdit();},"ghost new","Empty slot: create a new bank");bs.appendChild(g);}fillGhost(bs);{const kids=[...bs.children],real=kids.filter(k=>!k.classList.contains("ghost")).length,lim=Math.ceil((real+1)/5)*5;kids.forEach((k,i)=>k.classList.toggle("over5",i>=lim));}
   const q=$("q").value.trim().toLowerCase();const cs=$("cats"),p=$("prog");cs.textContent="";p.textContent="";
-  if(bank==="user"&&!q){$("catsec").hidden=false;CATS.forEach((c,k)=>{cs.appendChild(key(c[0],pad(c[1])+"–"+pad(c[1]+19),cat===k,()=>{cat=cat===k?-1:k;sel=null;editing=false;draw();}));});if(canWrite&&col){const used=CATS.map(c=>c[1]);const nx=FREE_STARTS.find(x=>!used.includes(x));if(nx!=null){const g=key("Empty",null,false,()=>{newCat=nx;sel=null;editing=true;drawEdit();},"ghost new","Empty slot: create a new program group");cs.appendChild(g);}}fillGhost(cs);}
-  else if(isCustom()&&!q){$("catsec").hidden=false;const b=cbOf(bank);let g=0;for(let a=b.start;a<=b.end;a+=10,g++){const e=Math.min(a+9,b.end),gg=g;cs.appendChild(key(pad(a)+"–"+pad(e),pad(a)+"–"+pad(e),cg===gg,()=>{cg=cg===gg?-1:gg;sel=null;editing=false;draw();}));}fillGhost(cs);}
+  if(bank==="user"&&!q){$("catsec").hidden=false;CATS.forEach((c,k)=>{cs.appendChild(key(c[0],pad(c[1])+"–"+pad(c[1]+19),cat===k,()=>{cat=cat===k?-1:k;sel=null;editing=false;draw();}));});if(canWrite&&col){const used=CATS.map(c=>c[1]);const nx=FREE_STARTS.find(x=>!used.includes(x));if(nx!=null&&CATS.length<10){const g=key("Empty",null,false,()=>{newCat=nx;sel=null;editing=true;drawEdit();},"ghost new","Empty slot: create a new program group");cs.appendChild(g);}}fillCats(cs);}
+  else if(isCustom()&&!q){$("catsec").hidden=false;const b=cbOf(bank);let g=0;for(let a=b.start;a<=b.end&&g<10;a+=10,g++){const e=Math.min(a+9,b.end),gg=g;cs.appendChild(key(pad(a)+"–"+pad(e),pad(a)+"–"+pad(e),cg===gg,()=>{cg=cg===gg?-1:gg;sel=null;editing=false;draw();}));}fillCats(cs);}
   else if(bank==="fac"&&!q){$("catsec").hidden=false;for(let g=0;g<10;g++){const a=500+g*50;cs.appendChild(key("Group "+(g+1),a+"–"+(a+49),facg===g,()=>{facg=facg===g?-1:g;sel=null;editing=false;draw();}));}}
-  else if((bank==="j1"||bank==="j2")&&!q){$("catsec").hidden=false;const a0=bank==="j1"?200:250;for(let g=0;g<5;g++){const a=a0+g*10;cs.appendChild(key(bank==="j1"?V1T[a/10]:"Group "+(g+1),a+"–"+(a+9),jg===g,()=>{jg=jg===g?-1:g;sel=null;editing=false;draw();}));}fillGhost(cs);}
+  else if((bank==="j1"||bank==="j2")&&!q){$("catsec").hidden=false;const a0=bank==="j1"?200:250;for(let g=0;g<5;g++){const a=a0+g*10;cs.appendChild(key(bank==="j1"?V1T[a/10]:"Group "+(g+1),a+"–"+(a+9),jg===g,()=>{jg=jg===g?-1:g;sel=null;editing=false;draw();}));}fillCats(cs);}
   else $("catsec").hidden=true;
   if(q){$("proglab").textContent="Search";
     const cn=k=>{const c=CATS.find(c=>+k>=c[1]&&+k<c[1]+20);return c?c[0]:"";};
@@ -335,6 +336,7 @@ function bankForm(e,mode){const b=mode==="edit"?cbOf(bank):null;const st=mode===
   cl.onclick=async()=>{if(mode==="new"){newBank=null;editing=false;draw();return;}if(!cl.dataset.armed){cl.dataset.armed="1";c.querySelector(".sub").textContent="Again = delete";status("Press Clear again to delete “"+b.name+"”. The sounds stay saved.");return;}cl.disabled=true;try{await save(customBanks.filter(x=>x.id!==b.id));bank="user";editBank=false;editing=false;draw();}catch(err){status("Deleting failed.");cl.disabled=false;}};
   f.onsubmit=async ev=>{ev.preventDefault();const name=a.value.trim();if(!name){a.focus();return;}const s1=Math.round(+i1.value),s2=Math.round(+i2.value);
     if(!(s1>=0&&s2<=999&&s1<=s2)){status("Range must be within 000–999, From lower than To.");return;}
+    if(s2-s1+1>100){status("A bank can hold at most 100 sounds (10 program groups).");return;}
     const hit=usedRanges(b?b.id:null).find(x=>s1<=x[1]&&s2>=x[0]);if(hit){status("The range overlaps with "+pad(hit[0])+"–"+pad(hit[1])+".");return;}
     sv.disabled=true;try{const id=b?b.id:"c"+Date.now().toString(36);const list=customBanks.filter(x=>x.id!==id).concat([{id,name,start:s1,end:s2}]);await save(list);bank=id;cg=-1;newBank=null;editBank=false;editing=false;status("");draw();}catch(err){status("Saving failed.");sv.disabled=false;}};}
 function drawEdit(){
