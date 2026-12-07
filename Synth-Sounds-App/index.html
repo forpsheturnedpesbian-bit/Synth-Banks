@@ -61,7 +61,11 @@ const keybed=(y,col)=>{g.fillStyle=col;g.fillRect(40,y,W-80,H-y-12);};
 
 if(kind==="prophet"){panel("#202123","#18191a");g.__bg="#202123";
   g.save();rr(4,4,W-8,H-8,30);g.clip();const wd=(x0,x1,flip)=>{const w=g.createLinearGradient(x0,0,x1,0);w.addColorStop(0,flip?"#4a2818":"#3f2214");w.addColorStop(.5,"#8a5333");w.addColorStop(1,flip?"#3f2214":"#4a2818");g.fillStyle=w;g.fillRect(x0,0,x1-x0,H);g.fillStyle="rgba(0,0,0,.18)";for(let k=12;k<H;k+=19)g.fillRect(x0,k,x1-x0,2);};wd(0,42);wd(W-42,W,1);g.restore();
-  txt("SEQUENTIAL",64,50,"#d9d9d5",15,5);outl("prophet~6","400 50px 'Uncial Antiqua',Georgia,serif",60,100,"#ecece9","#202123",.9);
+  txt("SEQUENTIAL",64,46,"#d9d9d5",14,5);
+  (()=>{const px=60,py=58,pw=252,ph=62;rr(px,py,pw,ph,6);const pg=g.createLinearGradient(0,py,0,py+ph);pg.addColorStop(0,"#e2e3e1");pg.addColorStop(.55,"#c4c5c3");pg.addColorStop(1,"#b3b4b2");g.fillStyle=pg;g.fill();
+    g.save();rr(px,py,pw,ph,6);g.clip();g.globalAlpha=.08;g.fillStyle="#fff";for(let k=px;k<px+pw;k+=2)g.fillRect(k,py,1,ph);g.restore();
+    g.lineWidth=1.5;g.strokeStyle="#0d0d0d";rr(px,py,pw,ph,6);g.stroke();g.strokeStyle="rgba(255,255,255,.6)";g.beginPath();g.moveTo(px+6,py+1.5);g.lineTo(px+pw-6,py+1.5);g.stroke();
+    let fs=46;g.font="400 "+fs+"px 'Uncial Antiqua',Georgia,serif";const w0=g.measureText("prophet~6").width;fs=Math.min(46,fs*(pw-30)/w0);g.font="400 "+fs.toFixed(1)+"px 'Uncial Antiqua',Georgia,serif";g.textAlign="center";g.textBaseline="alphabetic";g.fillStyle="rgba(255,255,255,.45)";g.fillText("prophet~6",px+pw/2,py+ph/2+fs*.32+1);g.fillStyle="#1a1a1a";g.fillText("prophet~6",px+pw/2,py+ph/2+fs*.32);})();
   const L="#6a6b6d",T="#d9d9d5";const secs=[["OSCILLATORS",4],["MIXER",2],["FILTERS",3],["ENVELOPES",4]];let x=330;const sp=40;
   secs.forEach(([lab,n],si)=>{const w=n*sp+10;sect(x,30,w,92,lab,L,T);for(let r=0;r<2;r++)for(let i=0;i<n;i++)knob(x+5+sp/2+i*sp,58+r*40,13,"#121212","#55565a","#f0f0ec",ang(si*9+r*4+i));x+=w+12;});
   // program row
