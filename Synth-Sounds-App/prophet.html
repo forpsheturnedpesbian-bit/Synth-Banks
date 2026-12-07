@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html data-app="prophet" lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="P-6"><meta name="theme-color" content="#1d1e20"><link rel="manifest" href="manifest-prophet.json"><link rel="apple-touch-icon" href="icons/prophet-180.png"><script>window.__SEED={"sounds": {"000": {"nr": "000", "name": "Slide Keys", "note": "distorted slide keys"}, "001": {"nr": "001", "name": "Retro Slide Keys", "note": "Retro Sounding slide keys"}, "060": {"nr": "060", "name": "Retro Arp", "note": "retro sounding arp fx, lots of texture"}, "080": {"nr": "080", "name": "Retro Organ", "note": "mellotron like retro organ"}, "081": {"nr": "081", "name": "Retro Strings", "note": "mellotron like retro strings"}, "100": {"nr": "100", "name": "Nudy Arp 01", "note": "one note repeat arp"}, "101": {"nr": "101", "name": "Nudy Pluck", "note": "Nudy Pluck - high resonance"}, "102": {"nr": "102", "name": "Nudy Keys", "note": "Nudy Keys high Resonance"}, "103": {"nr": "103", "name": "Nudy Lead", "note": "Lead kinda normal"}, "104": {"nr": "104", "name": "Hi Resonance Brass", "note": "Brass with Hi Resonance sounds cool"}, "105": {"nr": "105", "name": "weird nudy brass", "note": "weird hi resonance nudy brass"}, "106": {"nr": "106", "name": "Distorted Brass", "note": "Distorted Brass with Chorus"}, "107": {"nr": "107", "name": "Hi Resonance Lead", "note": "Hi Resonance Lead Sound"}, "108": {"nr": "108", "name": "Simple Pluck", "note": "SImple Pluck with a little Resonance"}, "109": {"nr": "109", "name": "Arp FX", "note": "Hi Resonance Arp FX"}, "110": {"nr": "110", "name": "Nudy Keys 02", "note": "Hi Res Keys"}}};</script><script src="shim.js"></script>
+<style id="pwa">.homebtn{position:fixed;left:8px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:50;font:700 12px/1 Archivo,Helvetica,sans-serif;letter-spacing:.08em;color:#ddd;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:8px 12px;text-decoration:none;backdrop-filter:blur(6px)}
+.bankbar{grid-template-columns:repeat(3,minmax(0,1fr))!important}.bankbar .mini:nth-child(4){display:none!important}
+body{padding-bottom:env(safe-area-inset-bottom)}</style>
+
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prophet-6 Sounds</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&family=Archivo+Narrow:wght@500;600;700&family=Comfortaa:wght@600;700&family=Uncial+Antiqua&display=swap" rel="stylesheet">
+<style>
+/* VOICE: the player's own patch book, built like the instrument itself.
+   IDEA: a Prophet-6 front panel: walnut cheeks, charcoal panel, white silkscreen, outlined sections with title tabs, grey square keys, red 7-segment LEDs.
+   PICTURE: the BANK / PROGRAM display block with grey SELECT keys, then the program cells as small LED windows.
+   COLOUR and TYPE: panel #1f1f1f, silkscreen #f2f2ee, key grey #c9c9c6, LED #ff2a1a, WRITE red #d8261c; Archivo uppercase silkscreen, DSEG7 digits.
+   LAYOUT: sections in rows like the panel: display + banks, categories, programs, write strip. */
+@font-face{font-family:Seg;src:url(https://cdn.jsdelivr.net/npm/dseg@0.46.0/fonts/DSEG7-Classic/DSEG7Classic-Bold.woff2) format("woff2");font-display:swap}
+:root{color-scheme:dark;--bg:#0b0b0b;--panel:#1f1f1f;--silk:#f2f2ee;--mute:#a8a8a2;--frame:#cfcfca;--led:#ff2a1a;--ledoff:#3b0d09;--wood:#7a4529;--wood2:#3f2214}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--silk);font:15px/1.45 Archivo,Helvetica,Arial,sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+button:focus-visible,input:focus-visible{outline:2px solid var(--led);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:14px max(1.5vw,6px) 36px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.rig{display:grid;grid-template-columns:28px minmax(0,1fr) 28px;border-radius:6px;overflow:hidden;box-shadow:0 24px 50px rgba(0,0,0,.6)}
+.cheek{background:linear-gradient(90deg,rgba(0,0,0,.45),rgba(0,0,0,0) 28%,rgba(255,220,180,.06) 50%,rgba(0,0,0,0) 72%,rgba(0,0,0,.5)),url(wood.jpg) center top/160px auto repeat-y,var(--wood)}
+.cheek+.face{box-shadow:inset 6px 0 8px -4px rgba(0,0,0,.7),inset -6px 0 8px -4px rgba(0,0,0,.7)}
+.face{background:radial-gradient(120% 80% at 50% 0,#262626,var(--panel) 60%);padding:22px clamp(10px,2.4vw,26px) 26px}
+.box{position:relative;border:1.5px solid var(--frame);border-radius:7px;padding:22px 14px 14px;margin-top:18px}
+.box>.ttl{position:absolute;top:-9px;left:50%;transform:translateX(-50%);background:var(--panel);padding:0 10px;font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;line-height:16px}
+.sk{font-family:"Archivo Narrow",Archivo,sans-serif;font-weight:600;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--silk);line-height:1.2;text-align:center}
+.seg{font-family:Seg,"Courier New",monospace;color:var(--led);text-shadow:0 0 6px rgba(255,42,26,.7);letter-spacing:.04em}
+.win{background:#090202;border:2px solid #000;border-radius:3px;box-shadow:inset 0 0 10px rgba(255,42,26,.08),0 0 0 1px #3a3a3a}
+.top{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(12px,3vw,28px);align-items:center}
+.dispblk{display:grid;grid-template-columns:auto auto auto;gap:12px;align-items:end}
+.dwin{padding:6px 12px 4px;text-align:center}
+.dwin .seg{font-size:clamp(38px,5.4vw,54px);line-height:1.05;display:block}
+.dlab{display:flex;justify-content:space-between;gap:14px;margin-top:6px}
+.nameplate{font-weight:600;font-size:15px;color:var(--silk);min-height:22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nameplate small{display:block;color:var(--mute);font-weight:400;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.plate{justify-self:end;position:relative;background:repeating-linear-gradient(90deg,rgba(255,255,255,.06) 0 1px,rgba(0,0,0,.04) 1px 3px),linear-gradient(180deg,#cfd0cd,#a8a9a6 55%,#9a9b98);border:2px solid #101010;border-radius:5px;padding:6px 22px 8px;color:#3b3b3b;box-shadow:inset 0 0 0 1px #6b6b69,inset 0 2px 0 rgba(255,255,255,.55),0 3px 6px rgba(0,0,0,.55)}
+.plate b{display:block;font-family:Comfortaa,Archivo,sans-serif;font-weight:700;font-size:clamp(26px,3.4vw,38px);letter-spacing:-.01em;line-height:1.05;text-transform:lowercase;text-shadow:0 1px 0 rgba(255,255,255,.55),0 -1px 0 rgba(0,0,0,.25)}
+.plate b i{font-style:normal;font-weight:600;margin:0 .02em}
+.plate span{display:block;font-family:Comfortaa,sans-serif;font-weight:700;font-size:11px;letter-spacing:.08em;text-transform:lowercase;margin-top:2px;text-align:right;color:#4a4a4a}
+@media(max-width:760px){.top{grid-template-columns:1fr}.plate{justify-self:start}}
+</style>
+<div class="wrap">
+<div class="rig"><div class="cheek"></div>
+<div class="face">
+<div class="xhead"><span class="xmk">Sequential</span><svg class="xlogo" viewBox="0 0 300 84" role="img" aria-label="Prophet-6"><g font-family="Uncial Antiqua,Georgia,serif" font-weight="400" font-style="normal" font-size="72" letter-spacing="1" stroke-linejoin="round"><text x="6" y="66" textLength="286" lengthAdjust="spacingAndGlyphs" fill="none" stroke="#d9d9d5" stroke-width="10">prophet~6</text><text x="6" y="66" textLength="286" lengthAdjust="spacingAndGlyphs" fill="none" stroke="#232426" stroke-width="6.5">prophet~6</text><text x="6" y="66" textLength="286" lengthAdjust="spacingAndGlyphs" fill="#232426" stroke="#d9d9d5" stroke-width="2.2">prophet~6</text></g></svg><span class="xtag">Polyphonic Analog Synthesizer</span><span class="xsub">Sound Library</span></div>
+<div class="top">
+<div class="dispblk">
+<div class="kw" id="bankkey"></div>
+<div><div class="win dwin"><span class="seg" id="dig">---</span></div><div class="dlab sk"><span>Bank</span><span>Program</span></div></div>
+<div class="kw" id="tenskey"></div>
+</div>
+<div class="nameplate" aria-live="polite"><span id="dnm">Kein Sound gewählt</span><small id="dnt">Bank wählen, Sound antippen, Nummer am Prophet eintippen</small></div>
+</div>
+
+<style>
+.keys{display:flex;flex-wrap:wrap;gap:14px 16px;justify-content:center}
+.kw{display:flex;flex-direction:column;align-items:center;gap:8px;width:80px}
+.kw .sk{min-height:13px}
+.k{position:relative;width:46px;height:44px;border-radius:4px;border:1px solid #050505;cursor:pointer;background:linear-gradient(180deg,#d9d9d6 0%,#cbcbc8 50%,#9e9e9b 52%,#b9b9b6 56%,#cdcdca 100%);box-shadow:0 0 0 3px #121212,0 5px 7px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.75),inset 1px 0 0 rgba(255,255,255,.25),inset -1px 0 0 rgba(0,0,0,.15);transition:transform .07s,box-shadow .07s}
+.k::after{content:"";position:absolute;left:50%;top:8px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:radial-gradient(circle at 38% 32%,#b0574c,#6e1a12 55%,#3a0906);box-shadow:inset 0 0 0 1px rgba(0,0,0,.45),0 1px 0 rgba(255,255,255,.4)}
+.k.on::after{background:radial-gradient(circle at 40% 34%,#fff,#ff8270 30%,#ff2a1a 70%,#c81408);box-shadow:0 0 6px 2px rgba(255,60,40,.85),0 0 16px 4px rgba(255,42,26,.45)}
+.k:active{transform:translateY(2px);box-shadow:0 0 0 3px #121212,0 2px 3px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.6)}
+.k.red{background:linear-gradient(180deg,#b13a40 0%,#9c2a31 50%,#5e1318 52%,#7f1d23 56%,#94252b 100%);box-shadow:0 0 0 3px #121212,0 5px 7px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,170,170,.55),inset 1px 0 0 rgba(255,150,150,.2),inset -1px 0 0 rgba(0,0,0,.2)}
+.k.red::after{background:radial-gradient(circle at 38% 32%,#d06a60,#7a1a14 55%,#3a0906)}
+.k.red:hover::after,.k.red:focus-visible::after{background:radial-gradient(circle at 40% 34%,#fff,#ff8270 30%,#ff2a1a 70%,#c81408);box-shadow:0 0 6px 2px rgba(255,60,40,.85)}
+.k.wide{width:64px}
+.kw>.sk{text-transform:none;font-family:Archivo,Helvetica,sans-serif;font-weight:500;font-size:12px;letter-spacing:0}
+.kw .num{font-family:Archivo,sans-serif;font-weight:700;font-size:13px}
+.kw .sub{font-family:Archivo,Helvetica,sans-serif;font-weight:700;font-size:12.5px;color:var(--silk)}
+.kw.big{width:96px}
+.row2{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:860px){.row2{grid-template-columns:1fr}}
+@media(max-width:520px){.kw{width:64px}.keys{gap:12px 8px}}
+</style>
+<div class="row2">
+<div class="box"><span class="ttl" id="banklab">Bank</span><div class="keys" id="banks"></div></div>
+<div class="box" id="catsec"><span class="ttl" id="catlab">Program Group</span><div class="keys" id="cats"></div></div>
+</div>
+
+<style>
+.prog{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.cell{text-align:left;background:#151515;border:1px solid #3c3c3c;border-radius:4px;padding:8px;cursor:pointer;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;align-items:center;min-height:74px;box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}
+.cell:hover{border-color:#777}
+.cell .win{padding:4px 6px 2px;grid-row:1/3}
+.cell .seg{font-size:22px;line-height:1.05;display:block}
+.cell .t{font-weight:700;font-size:12.5px;letter-spacing:.03em;text-transform:uppercase;line-height:1.2;overflow-wrap:anywhere;align-self:end}
+.cell .o{font-size:12px;line-height:1.25;color:var(--mute);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;align-self:start}
+.cell .o{display:none}
+.cell .t{grid-row:1/3;align-self:center;text-align:center}.cell .o{text-align:center}
+#cats{display:grid;grid-template-columns:repeat(5,minmax(0,80px));justify-content:center;gap:16px 18px}
+#cats .kw{width:auto}
+.cell.free .seg{color:#4a130e;text-shadow:none}.cell.free .t{color:#6a6a66;font-weight:600}
+.cell.sel{border-color:var(--led);box-shadow:0 0 0 1px var(--led),0 0 14px rgba(255,42,26,.25)}
+.grp+.grp{margin-top:16px}
+.glab{display:flex;align-items:center;gap:10px;margin:0 0 8px}
+.glab::after{content:"";flex:1;height:1px;background:#4a4a4a}
+.empty{color:var(--mute);font-size:13px;text-align:center;padding:8px}
+@media(max-width:900px){.prog{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.prog{grid-template-columns:repeat(2,minmax(0,1fr))}.cell .seg{font-size:18px}}
+</style>
+<div class="box"><span class="ttl" id="proglab">Program</span><div id="prog"></div></div>
+
+<style>
+.wstrip{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) auto auto;gap:12px;align-items:end}
+.fld{display:flex;flex-direction:column;gap:6px}.fld .sk{text-align:left}
+.inp{background:#0e0e0e;border:1px solid #4a4a4a;border-radius:3px;padding:9px 11px;font-size:16px;width:100%;box-shadow:inset 0 1px 3px rgba(0,0,0,.7)}
+.hint{color:var(--mute);font-size:13px;text-align:center}
+.ro{display:grid;gap:6px;text-align:center}.ro .sk{text-align:center}.rnote{font-size:15px;color:var(--silk)}
+.tools{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:end}
+.status{font-size:12px;color:var(--mute);margin-top:12px;text-align:center}
+@media(max-width:700px){.wstrip{grid-template-columns:1fr 1fr}.wstrip .fld{grid-column:1/-1}}
+</style>
+<div class="box"><span class="ttl">Write</span><div id="edit"><div class="hint">Wähl oben einen Platz in der User Bank, um ihn zu benennen.</div></div></div>
+<div class="box"><span class="ttl">Search</span>
+<div class="tools"><div class="fld"><span class="sk">Name, Notiz oder Nummer</span><input id="q" class="inp" type="search" aria-label="Sounds durchsuchen"></div></div>
+</div>
+<div class="status" id="st">Lade deine Sounds …</div>
+</div><div class="cheek"></div></div>
+</div>
+
+
+<style>
+/* ===== compact + closer to the real Prophet-6 ===== */
+:root{--panel:#1d1e20;--frame:#e9e9e6}
+html,body{overflow-x:hidden!important;background:#0c0c0c}
+.wrap{width:720px!important;max-width:720px!important;min-width:720px;margin:0 auto!important;padding:8px 0 10px!important}
+.rig{grid-template-columns:22px minmax(0,1fr) 22px!important}
+.face{background:linear-gradient(180deg,#232426,#1d1e20 30%)!important;padding:12px 16px 14px!important}
+.box{border:1.6px solid var(--frame)!important;border-radius:8px!important;padding:16px 12px 10px!important;margin-top:14px!important}
+.box>.ttl{background:#1e1f21!important;font:700 12.5px/16px "Archivo Narrow",Archivo,sans-serif!important;letter-spacing:.05em!important;top:-9px!important}
+.top{display:grid!important;grid-template-columns:auto minmax(0,1fr)!important;grid-template-areas:"disp plate" "name name";gap:10px 18px!important;align-items:center!important}
+.dispblk{grid-area:disp;gap:10px!important}
+.plate{grid-area:plate;justify-self:end!important}
+.nameplate{grid-area:name;border-top:1px solid #3a3b3d;padding-top:8px;font-size:15px}
+.nameplate small{display:inline!important;margin-left:10px}
+.dwin{padding:4px 12px 2px!important}
+.dwin .seg{font-size:44px!important}
+.dlab{margin-top:4px!important}
+.dlab span{font:700 10.5px/1 "Archivo Narrow",sans-serif;letter-spacing:.06em}
+/* logo plate: brushed silver, dark uncial lettering */
+.plate{background:repeating-linear-gradient(90deg,rgba(255,255,255,.07) 0 1px,rgba(0,0,0,.035) 1px 2px),linear-gradient(180deg,#dcdddb,#c3c4c2 55%,#b7b8b6)!important;border:0!important;border-radius:6px!important;padding:4px 18px 6px!important;box-shadow:0 0 0 1px #0d0d0d,0 2px 4px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.7)!important}
+.plate b{font-family:"Uncial Antiqua",Georgia,serif!important;font-weight:400!important;font-size:32px!important;color:#1a1a1a!important;letter-spacing:.01em!important;text-transform:lowercase;text-shadow:0 1px 0 rgba(255,255,255,.45)!important;line-height:1.05}
+.plate span{font:700 9.5px/1 Archivo,sans-serif!important;letter-spacing:.18em!important;text-transform:uppercase!important;color:#4a4a4a!important;text-align:center!important;margin-top:1px!important}
+/* keys like the real light-grey Prophet keys */
+.k{width:40px!important;height:38px!important;border-radius:3px!important;background:linear-gradient(180deg,#e4e4e1 0%,#d3d3d0 62%,#b9b9b6 63%,#c7c7c4 100%)!important;box-shadow:0 0 0 2px #0e0e0e,0 4px 6px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.8)!important}
+.k::after{top:7px!important;width:9px!important;height:9px!important;margin-left:-4.5px!important}
+.k.red{background:linear-gradient(180deg,#f0573a 0%,#e2452a 62%,#b9331d 63%,#cf3e25 100%)!important}
+.kw{width:70px!important;gap:6px!important}
+.kw>.sk{font:700 11px/1.1 "Archivo Narrow",sans-serif!important;letter-spacing:.05em!important;text-transform:uppercase!important}
+.kw .sub,.kw .num{font:700 10.5px/1 "Archivo Narrow",sans-serif!important;letter-spacing:.04em;color:#d9d9d5!important}
+.kw.big{width:76px!important}
+.row2{grid-template-columns:auto minmax(0,1fr)!important;gap:12px!important}
+#banks{display:grid!important;grid-template-columns:repeat(2,76px);gap:10px 10px!important}
+#cats{grid-template-columns:repeat(5,70px)!important;gap:10px 14px!important}
+.keys{gap:10px 12px!important}
+/* programs: LED number on top, name below */
+.prog{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:8px!important}
+.cell{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center;gap:4px!important;padding:6px!important;min-height:0!important;background:#141516!important;border-color:#3a3b3d!important}
+.cell .win{grid-row:auto!important;padding:2px 6px 1px!important}
+.cell .seg{font-size:19px!important}
+.cell .t{grid-row:auto!important;font:700 10.5px/1.15 "Archivo Narrow",sans-serif!important;letter-spacing:.05em;text-align:center!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.cell .o{display:none!important}
+#prog{overflow-y:auto;scrollbar-color:#8a8a86 #141516;padding-right:4px}
+.grp+.grp{margin-top:10px!important}.glab{margin:0 0 6px!important}
+.wstrip{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) auto auto!important;gap:10px!important}
+.inp{padding:7px 10px!important;font-size:15px!important}
+.status:empty{display:none!important}
+.status{margin-top:6px!important}
+#edit{min-height:62px}
+
+.kw>.sk{white-space:nowrap}
+#cats .kw>.sk{font-size:10.5px!important;letter-spacing:.03em!important}
+
+/* roomier layout, banks in one row, program group fixed below */
+.face{padding:18px 20px 20px!important}
+.box{padding:20px 14px 14px!important;margin-top:20px!important}
+.top{gap:14px 18px!important}
+.row2{display:block!important}
+.row2>.box{margin-top:20px!important}
+#banks{display:flex!important;justify-content:space-around!important;gap:12px!important}
+#banks .kw{width:90px!important}
+#catsec{min-height:196px}
+#catsec[hidden]{display:block!important;visibility:hidden}
+#cats{grid-template-columns:repeat(5,90px)!important;justify-content:space-around!important;gap:14px 12px!important}
+#cats .kw>.sk{font-size:11px!important}
+.k{width:44px!important;height:42px!important}
+.prog{gap:10px!important}
+.cell{padding:9px 6px!important;gap:6px!important}
+.cell .seg{font-size:21px!important}
+.cell .t{font-size:11px!important}
+.wstrip{gap:12px!important}
+.inp{padding:9px 11px!important}
+#edit{min-height:72px}
+
+/* matte grey plastic keys with a raised square block at the bottom */
+.k{background:#8f908e!important;border:1px solid #0b0b0b!important;border-radius:3px!important;box-shadow:0 0 0 2px #121212,0 3px 5px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.18)!important;overflow:hidden}
+.k::before{content:"";position:absolute;left:3px;right:3px;bottom:3px;height:52%;border-radius:2px;background:#9d9e9c;box-shadow:0 -1px 0 rgba(255,255,255,.22),0 -2px 3px rgba(0,0,0,.35),inset 0 -1px 0 rgba(0,0,0,.25)}
+.k.red{background:#c63d27!important}
+.k.red::before{background:#d4472f}
+.k:active::before{background:#959694}
+
+/* bigger top part, LED centred in it; no range numbers under keys */
+.k{height:46px!important}
+.k::before{height:38%!important}
+.k::after{top:calc(31% - 4.5px)!important}
+#banks .kw .sub,#cats .kw .sub{display:none!important}
+#catsec{min-height:170px}
+
+/* program group: one row, keys close together */
+#cats{display:grid!important;grid-template-columns:repeat(10,58px)!important;justify-content:space-between!important;gap:8px 4px!important}
+#cats .kw{width:58px!important;gap:6px!important}
+#cats .kw>.sk{white-space:normal!important;min-height:2.3em;display:flex;align-items:flex-end;justify-content:center;text-align:center;line-height:1.1!important;font-size:10px!important}
+#catsec{min-height:0!important}
+#cats .ghost .k{background:none!important;border:1.5px dashed #8b8b88!important;box-shadow:none!important}
+#cats .ghost .k::before,#cats .ghost .k::after{display:none}
+#cats .ghost>.sk{color:#8b8b88!important}
+
+#banks{display:grid!important;grid-template-columns:repeat(10,58px)!important;justify-content:space-between!important;gap:8px 4px!important}
+#banks .kw{width:58px!important;gap:6px!important}
+#banks .kw>.sk{white-space:normal!important;min-height:2.3em;display:flex;align-items:flex-end;justify-content:center;text-align:center;line-height:1.1!important;font-size:10px!important}
+#banks .ghost .k{background:none!important;border:1.5px dashed #8b8b88!important;box-shadow:none!important;cursor:default}
+#banks .ghost .k::before,#banks .ghost .k::after{display:none}
+#banks .ghost>.sk{color:#8b8b88!important}
+
+/* all keys equal: bigger & squarer, range printed on the raised block */
+.k{width:50px!important;height:54px!important}
+.k::before{height:48%!important;display:flex;align-items:center;justify-content:center;content:attr(data-r)!important;font:700 7.5px/1 "Archivo Narrow",sans-serif;letter-spacing:.02em;color:#3b3c3a;white-space:nowrap;overflow:hidden}
+.k::after{top:calc(26% - 4.5px)!important}
+#banks .kw,#cats .kw{width:58px!important}
+#banks .ghost .k,#cats .ghost .k{background:rgba(255,255,255,.025)!important;border:1.5px dashed #7d7d7a!important;box-shadow:none!important;cursor:default}
+#banks .ghost .k::before,#cats .ghost .k::before{display:flex!important;background:none!important;border:1.5px dashed #6c6c69;box-shadow:none!important;left:4px;right:4px;bottom:4px;color:#7d7d7a}
+#banks .ghost .k::after,#cats .ghost .k::after{display:block!important;background:none!important;border:1.5px dashed #6c6c69;box-shadow:none!important;width:8px!important;height:8px!important;margin-left:-5.5px!important}
+#cats .ghost.new .k{cursor:pointer}
+#cats .ghost.new .k::before{font-size:13px;color:#a5a5a2;border-color:#8b8b88}
+#cats .ghost.new .k:hover{border-color:#b5b5b2!important}
+#banks .ghost>.sk,#cats .ghost>.sk{color:#7d7d7a!important}
+
+/* LED centred in the upper part; one-line labels sit on the top line */
+.k::after{top:7.5px!important}
+#banks .ghost .k::after,#cats .ghost .k::after{top:5.75px!important}
+#banks .kw>.sk,#cats .kw>.sk{align-items:flex-start!important}
+</style>
+<script>
+const WINH=1150;
+{
+const BASECATS=[["Keys",0],["Plucks",20],["Brass",40],["Arps",60],["Retro",80],["Nudy",100],["Leads",120],["Pads",140],["FX",160]];
+let CATS=BASECATS.slice(),extraCats=[];
+const FREE_STARTS=[180,300,320,340,360,380,400,420,440,460,480];
+const V1T={20:"Bass",21:"Lead",22:"Pad",23:"Brass & Pluck",24:"Arp & Movement"};
+const J3=[[200,"J3's Sub Bass","Tiefer, runder Sub-Bass"],[201,"Ow Bass","Funky Bass mit Filterhüllkurve"],[202,"Ladder Bass 1","Moog-artiger Ladder-Filter-Bass"],[203,"Funk Pluck Bass","Kurzer, gezupfter Funk-Bass"],[204,"Thrill Bass","Synth-Bass"],[205,"Ladder Bass 2","Zweite Ladder-Filter-Variante"],[206,"Dirty Wide Pluck Bass","Breiter, angezerrter Pluck-Bass"],[207,"Detroit Pluck Bass","Gezupfter Bass, Detroit-Style"],[208,"2020 808 Bass","808-artiger Bass mit Ausklang"],[209,"Dirty Distorted Bass","Verzerrter Bass"],[210,"Weekend Bender","Lead mit Pitch-Bends"],[211,"Bruno","Funk-/Pop-Lead"],[212,"Aught's Lead","Lead im 2000er-Stil"],[213,"SVR","Lead"],[214,"J106 Lead","Juno-106-artiger Lead"],[215,"Efa's Delight","Lead"],[216,"500 Ways","Lead"],[217,"J3's Saw Lead","Saw-Lead"],[218,"Sine Lead","Weicher Sinus-Lead"],[219,"George's Square","Square-Lead, Funk-Vibe"],[220,"J3PO Pad","J3POs Signature-Pad"],[221,"J3 Pad Brass","Pad mit Brass-Charakter"],[222,"Lofi Flutes","Lofi-Flöten-Fläche"],[223,"Ambient Pad","Ruhiges Ambient-Pad"],[224,"Lofi Detuned Pad","Verstimmtes Lofi-Pad"],[225,"Huge 80s Pad","Großes 80er-Pad"],[226,"Background Pad","Dezentes Hintergrund-Pad"],[227,"Synth Strings Pad","Synth-Strings"],[228,"Lofi Organ Pad","Lofi-Orgel, spielbar wie Keys"],[229,"You're a Square","Square-Wave-Pad"],[230,"Soulful Woodwinds","Soulige Holzbläser"],[231,"Byow","Kurzer Synth mit Filter-Blip"],[232,"Phat Saw Brass","Fetter Saw-Brass"],[233,"Wide 80s Brass","Breiter 80er-Brass"],[234,"Analog Dip","Analoger Pluck"],[235,"Maxwell's Delight","Neo-Soul-Pluck"],[236,"Another World","Pluck"],[237,"Bright n High","Heller, hoher Pluck"],[238,"Mario 59 Fifty","Verspielter Pluck"],[239,"Double Take","Pluck"],[240,"Builder","Aufbauender Arp"],[241,"Ambient Movement","Ruhige Ambient-Bewegung"],[242,"J3's Arper","Arpeggio"],[243,"Spaz Arp","Schneller, wilder Arp"],[244,"Background Arp","Dezenter Hintergrund-Arp"],[245,"The Future Is Now","Bewegter Synth"],[246,"Where's My Kick","Rhythmische Sequenz"],[247,"Uprise","Riser"],[248,"Downfall","Downlifter"],[249,"Analog Bass Blower","Bewegter Bass-Sound"],[250,"P6 French Horns","Waldhorn-artiger Brass"],[251,"Tommy Boy","80er-Electro/Hip-Hop-Synth"],[252,"80s Soul Brass","80er-Soul-Brass"],[253,"Middletown Pluck","Pluck"],[254,"Sunburnt Lead","Warmer Lead"],[255,"Angelino's Delight","Weiche Keys/Chords"],[256,"VHS Pad","Leierndes VHS-Pad"],[257,"Synthwave Bass","Synthwave-Bass"],[258,"Freeway Arper","Synthwave-Arp"],[259,"Gooey Brass","Weicher, schmieriger Brass"],[260,"P6 Phase Clav","Clav mit Phaser, kurz und funky"],[261,"P6 Wah Clav","Wah-Clav, kurz und resonant"],[262,"Vintage Soul Brass","Vintage-Soul-Brass"],[263,"Prince Synth","Minneapolis-Funk-Synth"],[264,"Herbie Bass","Fusion-/Funk-Bass"],[265,"Roger Bass","Funk-Bass"],[266,"Herbie Lead","Fusion-Lead"],[267,"Roger Pad","Pad"],[268,"Dirty Funk Bass","Dreckiger Funk-Bass"],[269,"Chick Lead","Fusion-Lead"],[270,"Anagram Poly","Poly-Synth"],[271,"The Portal","Cineastische Fläche"],[272,"Tired Monster","Dunkler FX-Sound"],[273,"Hallelujah Ostinato","Wiederholtes Ostinato-Pattern"],[274,"Corn Field Pad","Offenes Pad"],[275,"No One's Home","Leere, atmosphärische Fläche"],[276,"P6 Arp Oboes","Oboen-artiger Arp"],[277,"Conspiracy","Düstere Atmo"],[278,"Bandpass Lead","Bandpass-gefilterter Lead"],[279,"Frigid Pad","Kaltes Pad"],[280,"Phat Bass","Fetter Bass"],[281,"1981 Poly Synth","Frühe-80er-Poly-Synth"],[282,"On My Way Arp","Arp"],[283,"Vintage Hi Strings","Hohe Vintage-Strings"],[284,"J3 Click Bass","Bass mit Klick-Attack"],[285,"Start Sumpthin Up","Kurzer Funk-Synth"],[286,"OB Vibez","Oberheim-artiger Synth"],[287,"Lead Me There","Lead"],[288,"100 Degrees Plucker","Pluck"],[289,"100 Degrees Bass","Bass"],[290,"P6 EP","E-Piano"],[291,"Bedroom Chordz","Weiche Chord-Keys"],[292,"Stanky Bass","Dreckiger Bass"],[293,"Soulful Steel","Soulige Keys, nur mit Mod-Wheel hörbar"],[294,"Shakey Bakey Pad","Wackelndes Pad"],[295,"70s Saw Lead","70er-Saw-Lead"],[296,"Lefty Lucy","Noch anhören"],[297,"Hard '08","Harter, kurzer Synth"],[298,"Mountain View Arp","Arp"],[299,"Slick Sawz","Saw-Synth, nur mit Mod-Wheel hörbar"]];
+const FAC=["Brassed Off", "Pas//Tense//Strings", "Thick Low Brass", "Bass on the Windscreen", "Dark Octave Bass", "Evoque Pad", "HollowWords", "DeepSyncLead", "Organic", "Harpsichord", "Tempani", "ScumSlinger", "Glide Belly", "Thick Low Strings", "DustyPloinky", "Electrosynthetic Pno", "Lost Coast", "Slow S&H Pad", "Future 4ths Synth", "Dynamic Phase", "Ragged Lead", "Simple Low Brass", "Old School House Org", "TwinCity Kitty", "Solid Bass", "There’s Still Hope", "Old Record Pad", "Soft key", "GreeseBeese", "Chumf-Orch", "Random Arp Orch", "Hi Hat", "PulseWitlessMod", "RubberPans", "Jupiter Bass", "SimpleZow", "Dowowowowow", "Aria51Choir", "Fluttering Bell", "Subtle Movement", "Poly Pulse", "60s Cheese Organ", "Quivering Touch", "Brassy Pad", "Moist Bass", "4 Notes 2 Octaves", "Were Litz", "Modern Steel", "ClarinetOverdrive", "Gow", "Zoidz", "ReedyArpeggio", "Shimmertrill", "90’s Industry", "SpaceKittensShooting", "String Synth", "Prof Pluck", "Musing Prophetic", "Portage Plucks", "Housey Stab", "Ascension", "Air Bells", "PhazeDrizzle", "Sharpeggio", "AiryPhazepluk", "Baila Italo Arp", "It’s a Prophet...6!", "Carpenter Square", "Oceans Go", "Soft Brass", "Cloudy", "Flutter", "PoweredArco", "Irradiated", "TeslaTinkerToy", "Altibzz Booth Pad", "AngryElectricComb", "At the Gates", "DurrBells", "WideMetalDrone", "Fanfare5ths", "Spazoid", "Low Drone", "DustUp", "DreamsComeTru", "Voice", "Vintage Solid Bass", "Ion83 (alt 2)", "Boa Bass", "Graphite", "WideAndFurry", "NotAWurlie", "AlarmModulation", "PluckedSonar", "LunarChildren", "Sadness Pad", "Buzzie Bass", "SatanCello", "Synth Noise Drips", "PolyModster", "CatPeeple", "Bass Line Assembly", "Galloping Tap", "Terrormin", "Dream Synth", "EtherialStrings", "Dark Side Glass", "Chords of Canada", "Animator Lead", "Chalice", "Prancing With Square", "NudeDescending", "Unashamedly Superstitious", "Plucko", "Unfolding Space", "Clean Brass", "Oberheim", "BlueTube Splat", "Lost Cave Ghosts", "SequePulse", "ZizzWub", "Funklavelectro", "LizardBass", "Tech Organ", "5th Low Strings", "Phaser Bells", "Space Marimba", "JarreHead", "Atem", "Cinequence", "Silver Singer", "Mirror Ball Lead", "Bronto Bass", "Sore Throat", "Bells Of St AAAGH", "Phase Snot Strings", "Cephalic Carnage", "Entrance", "Orange Nightmare En", "DumpsterHit", "Big Room Synth", "Magnetic Lazers", "Organ on Tape", "ChooChooWoo", "Lonely Silos", "Crocketts Arp", "Talking Engine", "BomberPatrol", "FM Bass", "Royal 5ths", "ClassicTrekTension", "DampWoodblock", "HP Arp", "SyntheticRubberSnake", "Error", "Sequentializer", "Dotted Lines", "Funklavelectro", "IntergalacticSeagull", "LightStringy", "Earhammer", "Woody Pianetta", "Synth on Wheels", "FM Plunker Drums", "Interstellar Lead", "Reso Beef", "Autobarn", "Strong Pad", "Voice Blatt", "Robot Caruso", "Harsh Stone Drums", "Staccato Synth", "RingyRiseLoop", "Glitch Control", "Kalimbatron", "2020 Celtic", "Phase Doubt", "Plucky Clav", "ArcPeggio", "PerfectProphetString", "One Too Many Rhythm", "Alien Mesmer", "Slapping Pluck", "Eclectic Party", "Snappy", "Veldt-Orch", "Afterpluck", "Alien Spider Web", "Octaves Low Strings", "StruckBridgeArp", "FM Asteroids", "In Unison", "PolyEasel", "Glassy Filter Sweep", "Contemplation", "CrunchyWubbles", "PowerUpDown", "PitchyPercussion", "FlangeyBastard", "ChirpTwerp", "Saw Sync Lead", "Air Pockets", "JuicyFifthLead", "Chord Funk", "Dead String E-Bass", "Marzipan Sequencer", "Planetary Pinball", "Electrosynthetic Pno", "Synthetic Metal", "Plick-Plock", "Digital Sounding", "Polite Bite", "Warm Bells", "Vanilla ARP", "Strings and Brass", "Distorted Tri Lead", "Sort Of EWI", "Smooth Wurl", "Dark Rez Synth", "Phazed Harpsi", "Fifths Low Brass", "Dull Harp", "Crusty Circuit", "Woggle Time", "Almost Invaded", "Swell Pulse Pad", "70s 5ths Lead", "Crill Seekrs", "Tight Pluck Synth", "Swarm Bass", "Vox Felicities", "Mod-Wrapping", "Synth Dulcimer", "Murky Bass", "S&H Sync Synth", "Carnival in SF", "Bright Synth Clav", "Maybe Mizmar AT", "Mind Crushing", "Little Plucker", "Plucking Air", "Hard Synth", "Garland Bass", "Resonate 5ths Lead", "Steel Ribbons", "A Piano", "Dark Choir", "Distance Engine", "WarmDeepBrassy", "War of Worlds", "Noisy Knocking", "Painful Lead", "Synthecisms", "Pingables", "Fluttering Filters", "Swiss Sample+Hold", "Regal Brass", "Flight of the Funk", "Processed Pluck", "Amiga Chop", "EchoPluk", "Emotive Pad", "Punchy Brass", "SquareFunk", "SoStacked", "Twinkler", "Sync Stack", "Stair Steps", "Memory Pad", "Color Change", "Buchla Steam Beat", "Wub Acid", "Highly Passed String", "Reflections", "Orbital Car Wash", "OldestTrickInTheBook", "Pulsing Filter Sweep", "Racer Lead", "Augury", "Pianotron", "Tin Man", "Summer Steeel", "Mako Bass", "Tub-Plucker", "SoulSlap", "Genesis 2", "Good House Synth", "AT Bend Lead", "Cave Bells", "MeanBeeThree", "Broken IceCreamTruck", "Synthetic Concertina", "That’s What It Does", "Circus Triangles", "Deep Drum", "Random Drum Blips", "Borgan Karmonics", "ClassicBrassic", "MoodWarp", "Lost Aeris", "Sizzling Sweep", "RainCatcher", "Big Bright Lead", "A Nice Wet Pluck", "Lazy Slippy", "Panopticon Hit", "Res Comp 1", "Poppy Lead", "Plastic Tonewheel", "Warm Drops", "Just Like Bass", "PlunkoOrgan", "Warpsichord", "Poly One", "Synth 1066", "Simple Waves", "Higher Than The Sweep", "Welcome Back!", "Organic Voices", "House Arrest", "Nightdrive", "Headland", "Dirty Backwards Tape", "Tinker Factory", "Sloppy Oxy", "Pulsey Pulses", "Machine Music", "Synthetic Horrors", "Prophet Six String", "Little Sync", "Aggro Bass", "HappyCamper", "Bowen’s Arp", "Snarl", "WornWaver", "Dusk Pad", "Tesseract", "Oxidizer", "Mass Effect", "Cephalopod", "Vesuvius", "Pick Wave Bass", "NewElectricFriends", "Dream Big Kid", "Lonely", "Pinging Shuffle", "Scary HPF Pad", "Symphonical", "Deep Pocket", "Data Drum Seq", "Chirpy Tinkle Beat", "VibroTrax", "Restricted Area", "Augmented Reality", "Double Transistor", "Syncescape", "FMarp", "V Bass", "Electric Tom", "RudeSync", "PadWithMe", "Mechanical Timing", "Ridley Blast", "Overtone Bass", "Hollow Lead", "Not Quite Right", "Velorezz", "BrassPumps", "Pulsifcation", "Dream Pad", "String Ens", "What Was I Thinking?", "Purrrr Bass", "Viscosity", "Plex Stepper", "Glider Pad", "Exciter Lead", "Qknox Bass", "DataBender", "Rails", "Sing Saw", "Song Square", "Sierras", "Majesty", "Utilibass", "Bellian", "Aggro Bass", "WavyAttackSynth", "Noisy Horror", "Staccato Roboto", "Mission Improbable", "ResistanceBass", "Robotic Heart", "Electrocuted", "Spiral Winds", "Eowha Bass", "Even Rise Pad", "Air Organ", "Dream Scape", "Hisselz", "Brass Stab", "Arkos", "Harmonikles (alt)", "Droplets", "Smooth Wurl", "AutoPulsar", "Light Comp Synth", "Grunge Lead", "Melting Slowly", "Sample & Grit", "Padded Width", "Prophet-5 Preset #11", "Prophet-5 Preset #12", "Prophet-5 Preset #13", "Prophet-5 Preset #14", "Prophet-5 Preset #15", "Prophet-5 Preset #16", "Prophet-5 Preset #17", "Prophet-5 Preset #18", "Filter Sweep", "Ozone Pad", "Prophet-5 Preset #21", "Prophet-5 Preset #22", "Prophet-5 Preset #23", "Prophet-5 Preset #24", "Prophet-5 Preset #25", "Prophet-5 Preset #26", "Prophet-5 Preset #27", "Prophet-5 Preset #28", "Full Proph", "Methodical", "Prophet-5 Preset #31", "Prophet-5 Preset #32", "Prophet-5 Preset #33", "Prophet-5 Preset #34", "Prophet-5 Preset #35", "Prophet-5 Preset #36", "Prophet-5 Preset #37", "Prophet-5 Preset #38", "Love and Brass", "Walking on the Beach", "Prophet-5 Preset #41", "Prophet-5 Preset #42", "Prophet-5 Preset #43", "Prophet-5 Preset #44", "Prophet-5 Preset #45", "Prophet-5 Preset #46", "Prophet-5 Preset #47", "Prophet-5 Preset #48", "Low Budget Metal", "Thick and Heavy", "Prophet-5 Preset #51", "Prophet-5 Preset #52", "Prophet-5 Preset #53", "Prophet-5 Preset #54", "Prophet-5 Preset #55", "Prophet-5 Preset #56", "Prophet-5 Preset #57", "Prophet-5 Preset #58", "Atwater Punk", "Busted Squares", "Prophet Pianet", "Texture Pad", "Pond Drop Pad", "SuperPro", "Sonar Drums", "Mercury Poly", "Pulsar Pad", "Scientific Chatter", "Warp Speed", "ZibbleZabble", "Hawled", "Now! This is EBM...", "Compu-Clang", "HonkyPlonk", "Piston Plucks", "Majestic", "Tear Drop Bass", "Angular Wind Chimes", "Diamond Eye", "WoodPluck Bass&Lead", "Brainscanners", "Magic Flourish", "ResoBeatBox", "P-Tar Rock 5Ths", "CastleClimb", "Zapp", "T8 Piano", "House", "Boregan", "Alien Rainforest", "Thin is In", "6 String Samurai", "Marble Madness", "Shreds", "Ballpark", "Wire Dreams", "Dystopia", "Barren", "String Keez"];
+const BANKS=[["user","User","000–179"],["j1","J3PO","200–249"],["j2","J3PO 2","250–299"],["fac","Factory","500–999"]];
+const $=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(3,"0");
+const mk=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+let newCat=null,jg=-1,facg=-1,sounds={},bank="user",cat=-1,sel=null,editing=false,canWrite=false,col=null;
+
+function key(label,sub,on,fn,cls,aria){const w=mk("div","kw"+(cls?" "+cls:""));w.appendChild(mk("span","sk",label));const b=mk("button","k"+(on?" on":""));b.type="button";b.setAttribute("aria-label",aria||label);if(on)b.setAttribute("aria-pressed","true");b.onclick=fn;if(sub!=null)b.dataset.r=sub;w.appendChild(b);if(sub!=null)w.appendChild(mk("span","sub",sub));return w;}
+function info(nr){const n=+nr;if(n>=500){const nm=FAC[n-500];return nm?{name:nm,note:"Factory-Preset"}:null;}if(n>=200){const x=J3.find(x=>x[0]===n);return x?{name:x[1],note:x[2]}:null;}const s=sounds[pad(n)];return s?{name:s.name,note:s.note}:null;}
+function showDisp(){$("dig").textContent=sel||"---";const i=sel?info(sel):null;$("dnm").textContent=sel?(i?i.name:"Freier Platz"):"Kein Sound gewählt";$("dnt").textContent=sel?"":"Bank wählen, Sound antippen, Nummer am Prophet eintippen";}
+function pick(nr){sel=pad(nr);editing=false;draw();}
+function range(a,b){const r=[];for(let n=a;n<=b;n++)r.push(n);return r;}
+function cell(nr){const i=info(nr);const c=mk("button","cell"+(i?"":" free")+(sel===pad(nr)?" sel":""));c.type="button";
+  const w=mk("span","win");w.appendChild(mk("span","seg",pad(nr)));c.appendChild(w);c.appendChild(mk("span","t",i?i.name:"frei"));c.appendChild(mk("span","o",i?i.note:""));c.onclick=()=>pick(nr);return c;}
+function ghostKey(lbl,aria){const g=key(lbl,null,false,()=>{},"ghost",aria);const bt=g.querySelector("button");bt.disabled=true;bt.tabIndex=-1;return g;}
+function fillGhost(el){while(el.children.length<10)el.appendChild(ghostKey("Frei","Freier Platz"));}
+function grid(list){const g=mk("div","prog");list.forEach(n=>g.appendChild(cell(n)));return g;}
+
+function cyc(v,n,d){return ((v+1+d)%(n+1)+(n+1))%(n+1)-1;}
+function cycle(dir){if(bank==="user"){cat=cyc(cat,CATS.length,dir);}else if(bank==="fac"){facg=cyc(facg,10,dir);}else{jg=cyc(jg,5,dir);}sel=null;editing=false;draw();}
+
+function fitProg(){const p=$("prog");if(!p)return;const c=p.querySelector(".cell");if(!c)return;const g=parseFloat(getComputedStyle(c.parentElement).rowGap)||10;const h=Math.ceil(c.getBoundingClientRect().height*4+g*3+2);p.style.maxHeight="none";p.style.height=h+"px";}
+function draw(){
+  const bk=$("bankkey"),tk=$("tenskey");bk.textContent="";tk.textContent="";
+  const b1=key("Bank",null,false,()=>{const i=BANKS.findIndex(b=>b[0]===bank);bank=BANKS[(i+1)%BANKS.length][0];jg=-1;facg=-1;cat=-1;sel=null;editing=false;$("q").value="";draw();},"","Nächste Bank");b1.appendChild(mk("span","sk","Select"));bk.replaceWith(b1);b1.id="bankkey";
+  const t1=key("Tens",null,false,()=>cycle(1),"","Nächste Gruppe");t1.appendChild(mk("span","sk","Select"));tk.replaceWith(t1);t1.id="tenskey";
+  const bs=$("banks");bs.textContent="";BANKS.forEach(b=>bs.appendChild(key(b[1],b[2],bank===b[0],()=>{bank=b[0];jg=-1;facg=-1;cat=-1;sel=null;editing=false;$("q").value="";draw();},"big")));fillGhost(bs);
+  const q=$("q").value.trim().toLowerCase();const cs=$("cats"),p=$("prog");cs.textContent="";p.textContent="";
+  if(bank==="user"&&!q){$("catsec").hidden=false;CATS.forEach((c,k)=>{cs.appendChild(key(c[0],pad(c[1])+"–"+pad(c[1]+19),cat===k,()=>{cat=cat===k?-1:k;sel=null;editing=false;draw();}));});if(canWrite&&col){const used=CATS.map(c=>c[1]);const nx=FREE_STARTS.find(x=>!used.includes(x));if(nx!=null){const g=key("Frei",null,false,()=>{newCat=nx;sel=null;editing=true;drawEdit();},"ghost new","Freier Platz: neue Program Group anlegen");cs.appendChild(g);}}fillGhost(cs);}
+  else if(bank==="fac"&&!q){$("catsec").hidden=false;for(let g=0;g<10;g++){const a=500+g*50;cs.appendChild(key("Gruppe "+(g+1),a+"–"+(a+49),facg===g,()=>{facg=facg===g?-1:g;sel=null;editing=false;draw();}));}}
+  else if((bank==="j1"||bank==="j2")&&!q){$("catsec").hidden=false;const a0=bank==="j1"?200:250;for(let g=0;g<5;g++){const a=a0+g*10;cs.appendChild(key(bank==="j1"?V1T[a/10]:"Gruppe "+(g+1),a+"–"+(a+9),jg===g,()=>{jg=jg===g?-1:g;sel=null;editing=false;draw();}));}fillGhost(cs);}
+  else $("catsec").hidden=true;
+  if(q){$("proglab").textContent="Suche";
+    const cn=k=>{const c=CATS.find(c=>+k>=c[1]&&+k<c[1]+20);return c?c[0]:"";};
+    const own=Object.keys(sounds).filter(k=>(k+" "+sounds[k].name+" "+sounds[k].note+" "+cn(k)+" user bank").toLowerCase().includes(q)).sort().map(Number);
+    const jj=J3.filter(x=>(x[0]+" "+x[1]+" "+x[2]+" "+(x[0]<250?"j3po signature "+(V1T[Math.floor(x[0]/10)]||""):"j3po 2 j3po vol. 2")).toLowerCase().includes(q)).map(x=>x[0]);const ff=FAC.map((n,i)=>[500+i,n]).filter(x=>(x[0]+" "+x[1]+" factory").toLowerCase().includes(q)).map(x=>x[0]);const all=own.concat(jj).concat(ff);
+    if(!all.length)p.appendChild(mk("div","empty","Keine Treffer."));else p.appendChild(grid(all));
+  }else if(bank==="user"){if(cat<0){$("proglab").textContent="Alle Sounds · User";CATS.forEach(c=>{const g=mk("div","grp");const l=mk("div","glab");l.appendChild(mk("span","sk",c[0]+" · "+pad(c[1])+"–"+pad(c[1]+19)));g.appendChild(l);g.appendChild(grid(range(c[1],c[1]+19)));p.appendChild(g);});}else{const c=CATS[cat];$("proglab").textContent=c[0]+" · "+pad(c[1])+"–"+pad(c[1]+19);p.appendChild(grid(range(c[1],c[1]+19)));}}
+  else if(bank==="fac"){const a=facg<0?500:500+facg*50,e=facg<0?1000:a+50;$("proglab").textContent=facg<0?"Alle Sounds · Factory":"Factory · "+a+"–"+(a+49);for(let t=a;t<e;t+=10){const g=mk("div","grp");const l=mk("div","glab");l.appendChild(mk("span","sk",t+"–"+(t+9)));g.appendChild(l);g.appendChild(grid(range(t,t+9)));p.appendChild(g);}}
+  else if(jg<0){const a0=bank==="j1"?200:250;$("proglab").textContent="Alle Sounds · "+(bank==="j1"?"J3PO":"J3PO 2");for(let t=a0;t<a0+50;t+=10){const g=mk("div","grp");const l=mk("div","glab");l.appendChild(mk("span","sk",(bank==="j1"?V1T[t/10]+" · ":"")+t+"–"+(t+9)));g.appendChild(l);g.appendChild(grid(range(t,t+9)));p.appendChild(g);}}
+  else{const t=(bank==="j1"?200:250)+jg*10;$("proglab").textContent=(bank==="j1"?"J3PO Signature · "+V1T[t/10]:"J3PO Vol. 2")+" · "+t+"–"+(t+9);p.appendChild(grid(range(t,t+9)));}
+  const BR={user:"000–179",j1:"200–249",j2:"250–299",fac:"500–999"};$("banklab").textContent="Bank · "+(BANKS.find(b=>b[0]===bank)||[,""])[1]+" · "+BR[bank];
+  let cl="Program Group";const allg=bank==="user"?cat<0:bank==="fac"?facg<0:jg<0;if(allg)cl+=" · Alle";else if(bank==="user"){const c=CATS[cat];cl+=" · "+c[0]+" · "+pad(c[1])+"–"+pad(c[1]+19);}else if(bank==="fac"){const a=500+facg*50;cl+=" · Gruppe "+(facg+1)+" · "+a+"–"+(a+49);}else{const t=(bank==="j1"?200:250)+jg*10;cl+=" · "+t+"–"+(t+9);}$("catlab").textContent=cl;
+  showDisp();drawEdit();requestAnimationFrame(fitProg);
+}
+
+function drawEdit(){
+  const e=$("edit");e.textContent="";
+  if(newCat!=null){const f=mk("form","wstrip");const f1=mk("label","fld");f1.appendChild(mk("span","sk","Neue Program Group · "+pad(newCat)+"–"+pad(newCat+19)));const a=mk("input","inp");a.placeholder="z. B. Basses";f1.appendChild(a);
+    const w=mk("div","kw");w.appendChild(mk("span","sk","Write"));const sv=mk("button","k red");sv.type="submit";sv.setAttribute("aria-label","Gruppe anlegen");w.appendChild(sv);
+    const c=mk("div","kw");c.appendChild(mk("span","sk","Cancel"));const cl=mk("button","k");cl.type="button";cl.setAttribute("aria-label","Abbrechen");c.appendChild(cl);
+    f.appendChild(f1);f.appendChild(mk("div",""));f.appendChild(w);f.appendChild(c);e.appendChild(f);setTimeout(()=>a.focus(),0);
+    cl.onclick=()=>{newCat=null;editing=false;draw();};
+    f.onsubmit=async ev=>{ev.preventDefault();const name=a.value.trim();if(!name){a.focus();return;}sv.disabled=true;
+      try{const list=extraCats.map(x=>({name:x[0],start:x[1]})).concat([{name,start:newCat}]);await col.doc("_cats").set({list});cat=CATS.length;newCat=null;editing=false;}catch(err){status("Anlegen hat nicht geklappt.");sv.disabled=false;}};
+    return;}
+  if(!sel){e.appendChild(mk("div","hint","Wähl oben einen Sound. Hier siehst du dann seine Notiz, in der User Bank kannst du ihn auch benennen."));return;}
+  if(+sel>=200){const i=info(sel);const r=mk("div","ro");r.appendChild(mk("div","sk",sel+" · "+(i?i.name:"")));r.appendChild(mk("div","rnote",i&&i.note?i.note:"Keine Notiz"));e.appendChild(r);return;}
+  if(!col||!canWrite){e.appendChild(mk("div","hint","Speichern ist hier gerade nicht möglich."));return;}
+  const i=info(sel);const f=mk("form","wstrip");
+  const f1=mk("label","fld");f1.appendChild(mk("span","sk","Name · "+sel));const a=mk("input","inp");a.value=i?i.name:"";a.placeholder="z. B. Slide Keys";f1.appendChild(a);
+  const f2=mk("label","fld");f2.appendChild(mk("span","sk","Notiz"));const nt=mk("input","inp");nt.value=i?i.note:"";nt.placeholder="z. B. distorted slide keys";f2.appendChild(nt);
+  const w=mk("div","kw");w.appendChild(mk("span","sk","Write"));const sv=mk("button","k red");sv.type="submit";sv.setAttribute("aria-label","Speichern");w.appendChild(sv);w.appendChild(mk("span","sub","Speichern"));
+  const c=mk("div","kw");c.appendChild(mk("span","sk","Clear"));const cl=mk("button","k");cl.type="button";cl.setAttribute("aria-label","Platz leeren");cl.disabled=!i;cl.style.opacity=i?1:.45;c.appendChild(cl);c.appendChild(mk("span","sub","Platz leeren"));
+  [f1,f2,w,c].forEach(x=>f.appendChild(x));
+  a.oninput=nt.oninput=()=>{editing=true;};
+  cl.onclick=async()=>{if(!i)return;cl.disabled=true;try{await col.doc(sel).delete();editing=false;draw();}catch(err){status("Leeren hat nicht geklappt.");cl.disabled=false;}};
+  f.onsubmit=async ev=>{ev.preventDefault();const name=a.value.trim();if(!name){a.focus();return;}sv.disabled=true;
+    try{await col.doc(sel).set({nr:sel,name,note:nt.value.trim()});editing=false;draw();}catch(err){status("Speichern hat nicht geklappt, bitte nochmal.");sv.disabled=false;}};
+  e.appendChild(f);
+}
+function status(t){$("st").textContent=t;}
+$("q").addEventListener("input",()=>{sel=null;editing=false;draw();});
+draw();
+
+(async()=>{
+  const db=await claude.use("db");
+  if(!db){status("Speichern ist hier nicht verfügbar. Die J3PO-Bänke funktionieren trotzdem.");return;}
+  try{const u=await claude.use("user");const w=u&&u.can?await u.can("data.write"):null;canWrite=w!==false;}catch(e){canWrite=true;}
+  col=db.collection("sounds");
+  const t=setTimeout(()=>status("Deine Sounds sind gerade nicht erreichbar. Es wird weiter versucht."),10000);
+  col.onSnapshot(snap=>{const m={};extraCats=[];snap.docs.forEach(d=>{const x=d.data();if(d.id==="_cats"){extraCats=Array.isArray(x&&x.list)?x.list.filter(c=>c&&c.name&&Number.isFinite(+c.start)).map(c=>[String(c.name),+c.start]):[];return;}if(x&&x.name)m[d.id]={nr:d.id,name:String(x.name),note:x.note?String(x.note):""};});sounds=m;CATS=BASECATS.concat(extraCats);if(cat>=CATS.length)cat=0;
+    if(!snap.metadata.fromCache){clearTimeout(t);status(canWrite?"":"nur lesen");}
+    if(!editing)draw();},
+    ()=>{clearTimeout(t);status("Deine Sounds konnten nicht geladen werden.");});
+})();
+
+function drawIcon(){const c=document.createElement("canvas");c.width=c.height=256;const g=c.getContext("2d");
+  const rr=(x,y,w,h,r)=>{g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath();};
+  let gr=g.createLinearGradient(0,0,0,256);gr.addColorStop(0,"#2f3032");gr.addColorStop(1,"#111213");rr(8,8,240,240,52);g.fillStyle=gr;g.fill();
+  g.save();rr(8,8,240,240,52);g.clip();const w=g.createLinearGradient(8,0,26,0);w.addColorStop(0,"#3f2214");w.addColorStop(.5,"#8a5333");w.addColorStop(1,"#4a2818");g.fillStyle=w;g.fillRect(8,8,18,240);const w2=g.createLinearGradient(230,0,248,0);w2.addColorStop(0,"#4a2818");w2.addColorStop(.5,"#8a5333");w2.addColorStop(1,"#3f2214");g.fillStyle=w2;g.fillRect(230,8,18,240);g.restore();
+  g.lineWidth=3;g.strokeStyle="#ff4a32";rr(9.5,9.5,237,237,51);g.stroke();
+  const t="P-6",x0=36,y0=94;g.font="400 56px 'Uncial Antiqua',Georgia,serif";g.textAlign="left";g.textBaseline="alphabetic";g.lineJoin="round";g.lineWidth=7;g.strokeStyle="#ecece9";g.strokeText(t,x0,y0);g.lineWidth=4.2;g.strokeStyle="#202123";g.strokeText(t,x0,y0);g.fillStyle="#202123";g.fillText(t,x0,y0);g.lineWidth=1.6;g.strokeStyle="#ecece9";g.strokeText(t,x0,y0);
+  rr(148,54,74,38,4);g.fillStyle="#050505";g.fill();g.lineWidth=1.5;g.strokeStyle="#3a3b3d";g.stroke();g.fillStyle="#ff2a1a";g.shadowColor="rgba(255,42,26,.85)";g.shadowBlur=8;for(let i=0;i<3;i++)g.fillRect(160+i*19,71,13,4);g.shadowBlur=0;
+  for(let i=0;i<7;i++){const cx=44+i*28,cy=116;g.beginPath();g.arc(cx,cy,8.5,0,7);g.fillStyle="#141414";g.fill();g.lineWidth=1.5;g.strokeStyle="#4a4a4a";g.stroke();g.strokeStyle="#e8e8e4";g.lineWidth=2;const a=-2.2+i*0.55;g.beginPath();g.moveTo(cx,cy);g.lineTo(cx+Math.cos(a)*7,cy+Math.sin(a)*7);g.stroke();}
+  for(let i=0;i<8;i++){const x=36+i*23.5;rr(x,132,18,18,2);g.fillStyle="#8f908e";g.fill();rr(x+2,141,14,7,1.5);g.fillStyle="#a6a7a5";g.fill();g.beginPath();g.arc(x+9,136.5,2.2,0,7);g.fillStyle=i===0?"#ff3a24":"#5a150e";if(i===0){g.shadowColor="#ff2a1a";g.shadowBlur=6;}g.fill();g.shadowBlur=0;}
+  const kx=34,ky=162,kw=188,kh=58,n=7,ww=kw/n;g.fillStyle="#f3f3f0";rr(kx,ky,kw,kh,5);g.fill();
+  g.strokeStyle="#111213";g.lineWidth=2;for(let i=1;i<n;i++){g.beginPath();g.moveTo(kx+i*ww,ky);g.lineTo(kx+i*ww,ky+kh);g.stroke();}
+  g.fillStyle="#111213";[1,2,4,5,6].forEach(i=>g.fillRect(kx+i*ww-ww*0.3,ky,ww*0.6,kh*0.58));
+  return c.toDataURL("image/png");}
+(async()=>{
+  let d=null;try{d=await claude.use("desktop");}catch(e){}
+  try{if(d&&d.window&&d.window.setOptions){const o={width:760,height:WINH,minWidth:760,maxWidth:760,minHeight:WINH,maxHeight:WINH,resizable:false,maximizable:false,fullscreenable:false};const cur=await d.window.getOptions().catch(()=>null);const same=cur&&cur.applied&&cur.applied.maxHeight===WINH&&cur.applied.resizable===false;if(!same)d.window.setOptions(o).catch(()=>{});}}catch(e){}
+  
+  try{await Promise.race([Promise.all(["60px \"Uncial Antiqua\"","500 60px Orbitron","italic 900 80px Archivo","800 15px Archivo","700 13px \"Archivo Narrow\""].map(f=>document.fonts.load(f).catch(()=>{}))),new Promise(r=>setTimeout(r,2500))]);}catch(e){}try{const ico=drawIcon();let l=document.querySelector('link[rel="icon"]');if(!l){l=document.createElement("link");l.rel="icon";document.head.appendChild(l);}l.href=ico;if(d&&d.app&&d.app.dock)d.app.dock.setIcon(ico).catch(()=>{});}catch(e){}
+})();
+}
+</script>
+<style id="mobile">
+/* phone view only (Mac window stays 760 wide, untouched) */
+@media (max-width:600px){
+html,body{overflow-x:hidden!important}
+.wrap{width:auto!important;min-width:0!important;max-width:100%!important;padding:6px 6px 16px!important}
+.face{padding:14px 10px 16px!important}
+.box{padding:18px 10px 12px!important}
+#banks,#cats{grid-template-columns:repeat(5,minmax(0,1fr))!important;justify-content:stretch!important;gap:12px 6px!important}
+#banks .kw,#cats .kw{width:auto!important}
+#banks .kw:nth-child(n+6){display:none!important}
+.prog{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+.cell .t{font-size:11.5px!important}
+.nameplate small{display:block!important;margin:4px 0 0!important;white-space:normal!important;overflow:visible!important}
+.top{grid-template-columns:1fr!important;grid-template-areas:"plate" "disp" "name"!important;justify-items:center}
+.plate{justify-self:center!important}
+.dispblk{grid-area:disp;justify-self:center}
+.nameplate{justify-self:stretch}
+}
+</style>
+<style id="logo-css">
+.xhead{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;border-bottom:1px solid #3a3b3d;padding:0 0 12px;margin:0 0 14px}
+.xhead .xmk{font:800 13px/1 Archivo,sans-serif;letter-spacing:.18em;color:#d9d9d5;text-transform:uppercase}
+.xhead .xlogo{height:49px;width:auto;display:block;align-self:center}
+.xhead .xtag{margin-left:auto;font:700 10.5px/1 "Archivo Narrow",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#a9a49d}
+.xhead .xsub{flex-basis:100%;font:700 11px/1 "Archivo Narrow",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#ff4a32}
+@media (max-width:600px){.xhead .xtag{margin-left:0;flex-basis:100%;line-height:1.3}.xhead .xlogo{height:42px}}
+.top{grid-template-columns:1fr!important;grid-template-areas:"disp" "name"!important}
+@media (max-width:600px){.top{grid-template-areas:"disp" "name"!important}}
+.xhead{display:grid!important;grid-template-columns:auto auto minmax(0,1fr);align-items:center;column-gap:14px}
+.xhead .xmk{align-self:start;padding-top:4px;grid-row:1/3}
+.xhead .xtag,.xhead .xsub{grid-column:3;justify-self:end;text-align:right;margin:0!important;flex-basis:auto}
+.xhead .xtag{grid-row:1;align-self:end;margin-bottom:5px!important}
+.xhead .xsub{grid-row:2;align-self:start}
+.xhead .xlogo{grid-row:1/3}
+@media (max-width:600px){.xhead{grid-template-columns:minmax(0,1fr)}.xhead .xmk{grid-row:1;grid-column:1}.xhead .xlogo{grid-row:2;grid-column:1}.xhead .xtag{grid-row:3;grid-column:1;justify-self:start;text-align:left}.xhead .xsub{grid-row:4;grid-column:1;justify-self:start;text-align:left}}
+.dispblk{justify-self:start!important}
+.top{grid-template-columns:auto minmax(0,1fr)!important;grid-template-areas:"disp name"!important;align-items:center!important;gap:10px 22px!important}
+.nameplate{border-top:0!important;padding-top:0!important;border-left:1px solid #3a3b3d;padding-left:18px!important;align-self:stretch;display:flex;flex-direction:column;justify-content:center}
+.nameplate small{display:block!important;margin:5px 0 0!important;white-space:normal!important}
+@media (max-width:600px){.top{grid-template-columns:1fr!important;grid-template-areas:"disp" "name"!important}.dispblk{justify-self:center!important}.nameplate{border-left:0;padding-left:0!important;border-top:1px solid #3a3b3d!important;padding-top:8px!important}}
+</style>
+<a class="homebtn" href="index.html">‹ Synths</a>
+</body>
+</html>

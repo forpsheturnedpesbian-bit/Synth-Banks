@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Synths">
+<meta name="theme-color" content="#151515">
+<link rel="apple-touch-icon" href="icons/prophet-180.png">
+<title>Synth Sounds</title>
+<script src="shim.js"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#151515;color:#eee;font:15px/1.45 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;padding:calc(28px + env(safe-area-inset-top)) 20px calc(28px + env(safe-area-inset-bottom))}
+h1{font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:#9a9a9a;margin:0 0 22px;text-align:center;font-weight:700}
+.apps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;max-width:420px;margin:0 auto}
+.apps a{display:flex;flex-direction:column;align-items:center;gap:9px;color:#eee;text-decoration:none;font-weight:600;font-size:13px}
+.apps img{width:100%;max-width:110px;aspect-ratio:1;border-radius:22%;box-shadow:0 6px 18px rgba(0,0,0,.55)}
+.how{max-width:420px;margin:34px auto 0;background:#1f1f1f;border:1px solid #2c2c2c;border-radius:14px;padding:16px 18px;color:#bdbdbd;font-size:14px}
+.how b{color:#eee}
+.how ol{margin:8px 0 0;padding-left:20px}
+.how li{margin:5px 0}
+.ok{color:#7fd18b}
+</style>
+</head>
+<body>
+<h1>Synth Sound Library</h1>
+<div class="apps">
+<a href="prophet.html"><img src="icons/prophet-180.png" alt="">P-6</a>
+<a href="dx7.html"><img src="icons/dx7-180.png" alt="">DX7</a>
+<a href="bs2.html"><img src="icons/bs2-180.png" alt="">BS II</a>
+</div>
+<div class="how">
+<b>So kommt eine App auf den Home-Bildschirm</b>
+<ol>
+<li>Synth oben antippen.</li>
+<li>In Safari unten auf <b>Teilen</b> tippen (Viereck mit Pfeil).</li>
+<li><b>Zum Home-Bildschirm</b> wählen, dann <b>Hinzufügen</b>.</li>
+</ol>
+Für jeden Synth einmal machen. Danach laufen sie auch ohne Internet.
+<div id="off" class="ok" style="margin-top:10px"></div>
+</div>
+<script>
+if("serviceWorker" in navigator){navigator.serviceWorker.ready.then(()=>{document.getElementById("off").textContent="✓ Offline bereit";}).catch(()=>{});}
+</script>
+</body>
+</html>

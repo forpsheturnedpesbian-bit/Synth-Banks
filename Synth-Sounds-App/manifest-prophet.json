@@ -1,0 +1,21 @@
+{
+ "name": "Prophet-6 Sounds",
+ "short_name": "P-6",
+ "start_url": "prophet.html",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#1d1e20",
+ "theme_color": "#1d1e20",
+ "icons": [
+  {
+   "src": "icons/prophet-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icons/prophet-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}
