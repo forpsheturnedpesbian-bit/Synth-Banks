@@ -340,7 +340,7 @@ function fitOv(){const ob=$("ovbanks");ob.style.maxHeight="none";const ks=[...ob
 function openGroup(g){if(curGroup===g&&!$("catwrap").hidden){closeGroup();return;}curGroup=g;$("catwrap").hidden=false;draw();setTimeout(()=>{const f=$("ovbanks").querySelector("button");if(f)f.focus();},0);}
 function closeGroup(){$("catwrap").hidden=true;openCat=null;draw();}
 const DESC={"bristow": "David Bristow Selection", "bristowyeat": "David Bristow (Yeat Ed.)", "leuenberger": "Gary Leuenberger Selection", "synth1": "Synthesizer", "synth2": "Synthesizer", "orchestra": "Orchestral & Percussive", "voices": "Sustain · Choir & Organ", "winds": "Wind Instrument", "fx1": "Synth, Complex & Effects", "fx2": "Synth, Complex & Effects", "fx3": "Sound Effect", "fx4": "Sound Effect", "bank0009": "Mixed Voices", "dexed01": "Mixed Voices", "synprez01": "Mixed Voices", "singles": "Single voices"};
-function fitBanks(){return;const ob=$("banks");ob.style.maxHeight="none";const ks=[...ob.children].filter(k=>k.classList.contains("kw"));const tops=[...new Set(ks.map(k=>k.offsetTop))].sort((a,b)=>a-b);if(tops.length>2){const r2=ks.filter(k=>k.offsetTop===tops[1]);ob.style.maxHeight=(Math.max(...r2.map(k=>k.offsetTop+k.offsetHeight))+8)+"px";}}
+function fitBanks(){const bz=$("banks");const kz=[...bz.children].filter(k=>k.classList.contains("kw"));kz.forEach(k=>{const l=k.querySelector(".lbl");if(l)l.style.minHeight="";});const rows={};kz.forEach(k=>{(rows[k.offsetTop]=rows[k.offsetTop]||[]).push(k);});Object.values(rows).forEach(r=>{const ls=r.map(k=>k.querySelector(".lbl")).filter(Boolean);const h=Math.max(...ls.map(l=>l.offsetHeight));ls.forEach(l=>{l.style.minHeight=h+"px";l.style.alignItems="flex-end";});});return;const ob=$("banks");ob.style.maxHeight="none";const ks=[...ob.children].filter(k=>k.classList.contains("kw"));const tops=[...new Set(ks.map(k=>k.offsetTop))].sort((a,b)=>a-b);if(tops.length>2){const r2=ks.filter(k=>k.offsetTop===tops[1]);ob.style.maxHeight=(Math.max(...r2.map(k=>k.offsetTop+k.offsetHeight))+8)+"px";}}
 function draw(){keepTop=$("prog").scrollTop;
   const bs=$("banks");bs.textContent="";
   const groups=["My Library","Factory ROM","VRC","GreyMatter"].filter(g=>banks.some(b=>b.group===g));banks.forEach(b=>{if(!groups.includes(b.group))groups.push(b.group);});
@@ -498,7 +498,7 @@ html,body{overflow-x:hidden!important}
 }
 </style>
 <style id="glowfix">
-#prog{padding:9px 14px 12px 9px!important;margin:-9px -9px -12px -9px!important}
+#prog{padding:12px 12px 14px 12px!important;margin:-12px 0 -14px -12px!important;scrollbar-gutter:stable!important;scrollbar-width:thin}
 </style>
 <style id="dx7sel">.cell.sel{border-color:transparent!important;box-shadow:none!important;background:inherit}
 .cell.sel .win{box-shadow:0 0 0 2px #f1ede6,0 0 12px rgba(241,237,230,.55),inset 0 1px 0 rgba(255,255,255,.3)!important}</style>
@@ -513,6 +513,7 @@ html,body{overflow-x:hidden!important}
 #banks .filler .k{cursor:default}</style>
 <style id="dx7-nobar">#banks .kw .k[aria-pressed=true],#ovbanks .kw .k[aria-pressed=true]{box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 0 0 1px rgba(0,0,0,.55)!important}
 #banks .c-back .k svg{display:block;margin:0 auto}</style>
+<style id="dx7-align2">#banks{align-items:start!important}#banks .lbl .sk{white-space:normal!important}#banks>.kw>.lbl{display:flex;justify-content:center}#banks>.kw>.lbl .sk{overflow-wrap:normal!important;word-break:normal!important}</style>
 <style id="logo-home">
 .logo{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .logo:active{opacity:.7}
