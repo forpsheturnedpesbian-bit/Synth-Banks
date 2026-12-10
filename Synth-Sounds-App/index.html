@@ -24,6 +24,12 @@ h1{font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:#9a9a9a;ma
 .how ol{margin:8px 0 0;padding-left:20px}
 .how li{margin:5px 0}
 .ok{color:#7fd18b}
+.bk{max-width:420px;margin:22px auto 0;text-align:center}
+.bk .row{display:flex;gap:10px;justify-content:center}
+.bk button{flex:1;max-width:190px;height:44px;border-radius:22px;border:1px solid #333;background:#232323;color:#e8e8e5;font:600 14px -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;-webkit-tap-highlight-color:transparent}
+.bk button:active{background:#2e2e2e}
+.bk .msg{min-height:20px;margin-top:10px;font-size:13px;color:#9a9a9a}
+.bk .msg.err{color:#ff7a6a}.bk .msg.good{color:#7fd18b}
 </style>
 </head>
 <body>
@@ -33,6 +39,46 @@ h1{font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:#9a9a9a;ma
 <a href="dx7.html" aria-label="Open DX7" data-k="dx7"></a>
 <a href="bs2.html" aria-label="Open Bass Station II" data-k="bs2"></a>
 </div>
+<div class="bk" id="bk">
+<div class="row"><button id="bkSave" type="button">Back up library</button><button id="bkLoad" type="button">Restore backup</button></div>
+<input id="bkFile" type="file" accept=".json,application/json,text/plain" hidden>
+<div class="msg" id="bkMsg">Saves your presets, banks and favorites as a file.</div>
+</div>
+<script>
+(function(){
+var PRE="syn:",msg=document.getElementById("bkMsg");
+function say(t,c){msg.textContent=t;msg.className="msg"+(c?" "+c:"");}
+function collect(){var d={},n=0;for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf(PRE)===0){d[k]=localStorage.getItem(k);n++;}}return {d:d,n:n};}
+document.getElementById("bkSave").addEventListener("click",async function(){
+  var c=collect();if(!c.n){say("Nothing saved on this phone yet.","err");return;}
+  var now=new Date(),stamp=now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0")+"-"+String(now.getDate()).padStart(2,"0");
+  var body=JSON.stringify({app:"synths",version:1,saved:now.toISOString(),data:c.d});
+  var name="Synths Backup "+stamp+".json";
+  try{var f=new File([body],name,{type:"application/json"});
+    if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:name});say("Backup ready. Keep it in Files or iCloud Drive.","good");return;}}
+  catch(e){if(e&&e.name==="AbortError"){say("Backup cancelled.");return;}}
+  var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([body],{type:"application/json"}));a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},4000);
+  say("Backup saved: "+name,"good");
+});
+var inp=document.getElementById("bkFile");
+document.getElementById("bkLoad").addEventListener("click",function(){inp.value="";inp.click();});
+inp.addEventListener("change",function(){
+  var f=inp.files&&inp.files[0];if(!f)return;var r=new FileReader();
+  r.onload=function(){
+    var j;try{j=JSON.parse(r.result);}catch(e){say("That file is not a Synths backup.","err");return;}
+    if(!j||j.app!=="synths"||!j.data||typeof j.data!=="object"){say("That file is not a Synths backup.","err");return;}
+    var keys=Object.keys(j.data).filter(function(k){return k.indexOf(PRE)===0&&typeof j.data[k]==="string";});
+    if(!keys.length){say("This backup is empty.","err");return;}
+    if(!confirm("Replace the library on this phone with the backup from "+(j.saved?new Date(j.saved).toLocaleString():"this file")+"?"))return;
+    try{var old=collect().d;Object.keys(old).forEach(function(k){localStorage.removeItem(k);});keys.forEach(function(k){localStorage.setItem(k,j.data[k]);});}
+    catch(e){say("Could not restore: "+(e&&e.message||e),"err");return;}
+    say("Library restored.","good");
+  };
+  r.onerror=function(){say("Could not read that file.","err");};
+  r.readAsText(f);
+});
+})();
+</script>
 <div class="how" id="how">
 <b>Add to your Home Screen once</b>
 <ol>
