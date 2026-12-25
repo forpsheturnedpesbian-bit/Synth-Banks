@@ -95,6 +95,42 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--led);outline-of
 </div></div>
 <a class="homebtn" href="index.html" onclick="event.preventDefault();if(/(prophet|dx7|bs2|sv2)\.html$/.test(location.pathname))location.href='index.html';else location.reload();">‹ Synths</a>
 <script>
+const TUBE_SVG=(()=>{let v='';
+for(let i=0;i<14;i++){const x=39+i*1.75;v+=`<line x1="${x}" y1="20.5" x2="${x}" y2="43.5" stroke="#ffd08a" stroke-width=".35" opacity=".75"/>`;}
+for(let j=0;j<9;j++){const y=21.5+j*2.6;v+=`<line x1="38.5" y1="${y}" x2="62" y2="${y}" stroke="#ff9d3a" stroke-width=".3" opacity=".55"/>`;}
+for(let i=0;i<7;i++){const x=65+i*3.4;v+=`<line x1="${x}" y1="22" x2="${x}" y2="42" stroke="#25211e" stroke-width=".5"/>`;}
+const screw=(x,y)=>`<circle cx="${x}" cy="${y}" r="3.6" fill="url(#tbScrew)" stroke="#111" stroke-width=".4"/><path d="M${x-2} ${y}h4M${x} ${y-2}v4" stroke="#3a3a3a" stroke-width=".9" stroke-linecap="round"/>`;
+return `<defs>
+<linearGradient id="tbPlate" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#262626"/><stop offset="1" stop-color="#0d0d0d"/></linearGradient>
+<radialGradient id="tbScrew" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#b9b7b2"/><stop offset="1" stop-color="#4c4a46"/></radialGradient>
+<linearGradient id="tbRim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f4f2"/><stop offset=".35" stop-color="#8e8c88"/><stop offset=".6" stop-color="#3b3a38"/><stop offset="1" stop-color="#dcdbd7"/></linearGradient>
+<radialGradient id="tbBack" cx="48%" cy="52%" r="62%"><stop offset="0" stop-color="#ffb24a"/><stop offset=".45" stop-color="#d9670f"/><stop offset=".8" stop-color="#7a2f06"/><stop offset="1" stop-color="#2a1004"/></radialGradient>
+<radialGradient id="tbHeat" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff3c8"/><stop offset=".35" stop-color="#ffc35c" stop-opacity=".9"/><stop offset="1" stop-color="#ff8a1f" stop-opacity="0"/></radialGradient>
+<linearGradient id="tbAnode" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b625a"/><stop offset=".25" stop-color="#3d3732"/><stop offset=".7" stop-color="#2a2521"/><stop offset="1" stop-color="#5a4535"/></linearGradient>
+<linearGradient id="tbMica" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff6ea" stop-opacity=".95"/><stop offset="1" stop-color="#e8c9a4" stop-opacity=".7"/></linearGradient>
+<clipPath id="tbWin"><rect x="15.5" y="11.5" width="89" height="41" rx="20.5"/></clipPath>
+</defs>
+<rect x="0" y="0" width="120" height="64" rx="3" fill="url(#tbPlate)" stroke="#333" stroke-width=".6"/>
+${screw(6.5,6.5)}${screw(113.5,6.5)}${screw(6.5,57.5)}${screw(113.5,57.5)}
+<rect x="13" y="9" width="94" height="46" rx="23" fill="url(#tbRim)"/>
+<rect x="15.5" y="11.5" width="89" height="41" rx="20.5" fill="url(#tbBack)"/>
+<g clip-path="url(#tbWin)">
+<rect x="19" y="16.5" width="84" height="31" rx="15.5" fill="rgba(255,225,180,.10)" stroke="rgba(255,236,210,.55)" stroke-width=".7"/>
+<ellipse cx="25" cy="32" rx="5" ry="12" fill="rgba(40,18,6,.55)"/>
+<rect x="30" y="19" width="5.5" height="26" rx="2.7" fill="url(#tbMica)"/>
+<rect x="35.5" y="23" width="3" height="18" fill="#e9d2b4" opacity=".7"/>
+<ellipse cx="50" cy="32" rx="16" ry="14" fill="url(#tbHeat)"/>
+${v}
+<rect x="48.6" y="23" width="2.8" height="18" rx="1.4" fill="#fff0c4" opacity=".95"/>
+<rect x="62.5" y="20.5" width="26" height="23" rx="1.5" fill="url(#tbAnode)" stroke="#1b1816" stroke-width=".6"/>
+<rect x="88.5" y="23" width="3" height="18" fill="#d9b48a" opacity=".55"/>
+<rect x="91.5" y="20" width="9" height="24" rx="4" fill="#3a2414" opacity=".85"/>
+<ellipse cx="96" cy="32" rx="8" ry="13" fill="#ff9a3a" opacity=".25"/>
+<path d="M30 18.6 Q60 15.8 94 18.6" stroke="#fff" stroke-width="1.6" stroke-linecap="round" fill="none" opacity=".55"/>
+<path d="M34 45.8 Q60 47.6 88 45.8" stroke="#ffe2b8" stroke-width=".8" stroke-linecap="round" fill="none" opacity=".45"/>
+</g>
+<rect x="15.5" y="11.5" width="89" height="41" rx="20.5" fill="none" stroke="#1a1a1a" stroke-width=".8"/>`;})();
+
 (function(){
 const BANKS=[["A","Demo Shop"],["B","Piano"],["C","Electric Pno"],["D","Claviers"],["E","Layer"],["F","Split"],["G","Other"],["H","Legacy SV1"]];
 const FAVF=["German Grand","Italian Grand","EP MK II","Wurly","Clav","FM Piano","Piano & Strings","Bass/EP",
@@ -162,11 +198,7 @@ function panel(){const s=sv("svg",{viewBox:"0 0 700 816",class:"panel",role:"gro
   s.appendChild(sv("rect",{x:0,y:0,width:700,height:816,rx:8,fill:"#101010"}));
   // --- row 1: logo, tube, korg ---
   const svl=T(s,14,30,"SV2","svlogo","start");
-  s.appendChild(sv("rect",{x:10,y:40,width:100,height:52,rx:9,fill:"url(#chrome)",stroke:"#000","stroke-width":.8}));
-  [[16,46],[104,46],[16,86],[104,86]].forEach(([a,b])=>s.appendChild(sv("circle",{cx:a,cy:b,r:1.8,fill:"#5d5b57",stroke:"#2a2a2a","stroke-width":.4})));
-  s.appendChild(sv("rect",{x:20,y:47,width:80,height:38,rx:6,fill:"url(#tube)",stroke:"#1a1a1a","stroke-width":1.4}));
-  s.appendChild(sv("rect",{x:56,y:53,width:8,height:26,rx:4,fill:"#ffe8b0",filter:"url(#glow)",class:"fil"}));
-  s.appendChild(sv("rect",{x:44,y:51,width:32,height:30,rx:3,fill:"none",stroke:"rgba(255,225,170,.35)","stroke-width":.7}));
+  {const tg=sv("g",{transform:"translate(10,40) scale(.8333,.8125)"});tg.innerHTML=TUBE_SVG;s.appendChild(tg);}
   T(s,60,104,"Audio Solution by","tiny","end",{x:"58"});T(s,61,104,"K-ARRAY","tinyb","start");
   T(s,668,56,"KORG","korg");s.appendChild(sv("rect",{x:658,y:72,width:20,height:20,rx:2.5,fill:"url(#btn)",stroke:"#000","stroke-width":.7}));led(s,668,82,true);
   s.appendChild(sv("path",{d:"M668 99v4M664.6 101a4.5 4.5 0 1 0 6.8 0",fill:"none",stroke:"#ecebe6","stroke-width":1,"stroke-linecap":"round"}));
