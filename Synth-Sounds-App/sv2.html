@@ -157,8 +157,8 @@ function typeKnob(p,x,y,r,R,labels,cur,fs,onPick,name){const ang=[...LEFTS,...RI
 function sqBtn(p,x,y,w,h,label,ledOn,above){if(ledOn!==undefined)led(p,x,y-5,ledOn);p.appendChild(sv("rect",{x:x-w/2,y,width:w,height:h,rx:1.6,fill:"url(#btn)",stroke:"#000","stroke-width":.7}));p.appendChild(sv("rect",{x:x-w/2+1,y:y+.8,width:w-2,height:1,fill:"rgba(255,255,255,.12)"}));
   if(label)label.split("\n").forEach((l,k)=>T(p,x,above?y-5-k*7:y+h+8+k*7,l,"tl",null,{"font-size":above?5.6:6.4}));}
 function onOff(p,x,y,on){sqBtn(p,x,y,11,11,"On/Off",on);}
-function panel(){const s=sv("svg",{viewBox:"0 0 700 344",class:"panel",role:"group","aria-label":"SV-2 control panel"});defs(s);
-  s.appendChild(sv("rect",{x:0,y:0,width:700,height:344,rx:8,fill:"#101010"}));
+function panel(){const s=sv("svg",{viewBox:"0 0 700 926",class:"panel",role:"group","aria-label":"SV-2 control panel"});defs(s);
+  s.appendChild(sv("rect",{x:0,y:0,width:700,height:926,rx:8,fill:"#101010"}));
   // --- row 1: logo, tube, korg ---
   const svl=T(s,14,30,"SV2","svlogo","start");
   s.appendChild(sv("rect",{x:10,y:40,width:100,height:52,rx:9,fill:"url(#chrome)",stroke:"#000","stroke-width":.8}));
@@ -171,12 +171,13 @@ function panel(){const s=sv("svg",{viewBox:"0 0 700 344",class:"panel",role:"gro
   s.appendChild(sv("path",{d:"M668 99v4M664.6 101a4.5 4.5 0 1 0 6.8 0",fill:"none",stroke:"#ecebe6","stroke-width":1,"stroke-linecap":"round"}));
   s.appendChild(sv("line",{x1:6,y1:132,x2:694,y2:132,stroke:"#222","stroke-width":1}));
   // --- row 2: favorites + sound (interactive) ---
-  const fx=8,fw=326,fy=146;s.appendChild(sv("rect",{x:fx,y:fy,width:fw,height:186,rx:2,fill:"#141414",stroke:"#a7a49d","stroke-width":1.2}));
-  s.appendChild(sv("rect",{x:fx,y:fy,width:fw,height:12,fill:"#ecebe6"}));T(s,fx+fw/2,fy+9,"FAVORITES","lbk",null,{"font-size":8,"letter-spacing":"2"});
+  const fs=sv("g",{transform:"translate(-0.55,-155.30) scale(2.05)"});s.appendChild(fs);
+  const fx=8,fw=326,fy=146;fs.appendChild(sv("rect",{x:fx,y:fy,width:fw,height:186,rx:2,fill:"#141414",stroke:"#a7a49d","stroke-width":1.2}));
+  fs.appendChild(sv("rect",{x:fx,y:fy,width:fw,height:12,fill:"#ecebe6"}));T(fs,fx+fw/2,fy+9,"FAVORITES","lbk",null,{"font-size":8,"letter-spacing":"2"});
   for(let row=0;row<2;row++)for(let j=0;j<4;j++){const i=row*4+j,b=i,cx=fx+fw/8*(2*j+1),ly=fy+26+row*86,by=ly+8;
     const lg=sv("g",{class:"hit",tabindex:0,role:"button","aria-label":"Favorites bank "+BANKS[b][0]+" "+BANKS[b][1],"aria-pressed":String(b===bank)});
     led(lg,cx-15,ly-2.6,b===bank);T(lg,cx-9,ly,BANKS[b][0],"blet","start");T(lg,cx-1,ly,BANKS[b][1],"bname"+(b===bank?" on":""),"start");lg.appendChild(sv("rect",{x:cx-20,y:ly-9,width:62,height:12,fill:"transparent"}));
-    const gob=()=>{bank=b;draw();};lg.addEventListener("click",gob);lg.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();gob();}});s.appendChild(lg);
+    const gob=()=>{bank=b;draw();};lg.addEventListener("click",gob);lg.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();gob();}});fs.appendChild(lg);
     const f=fav(bank,i),on=sel&&sel.k==="fav"&&sel.b===bank&&sel.i===i;
     const g=sv("g",{class:"hit",tabindex:0,role:"button","aria-label":f.id+" "+(f.free?"empty":f.name),"aria-pressed":String(!!on)});
     g.appendChild(sv("rect",{x:cx-20,y:by+1.6,width:40,height:40,rx:3,fill:"rgba(0,0,0,.8)"}));
@@ -185,15 +186,16 @@ function panel(){const s=sv("svg",{viewBox:"0 0 700 344",class:"panel",role:"gro
     T(g,cx,by+27,String(i+1),on?"fnum on":"fnum",null,on?{filter:"url(#glow)"}:{});
     const nm=f.free?"Empty":f.name;T(g,cx,by+52,nm.length>17?nm.slice(0,16)+"…":nm,"fnm"+(f.free?" free":f.mod?" mod":""));
     T(g,cx,by+61,f.id+" · PC "+f.pc+(f.note?" · ✎":""),"fsub");
-    const go=()=>{sel={k:"fav",b:bank,i};draw();};g.addEventListener("click",go);g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go();}});s.appendChild(g);}
-  bracket(s,346,694,146,"SOUND");
-  typeKnob(s,438,228,22,36,TYPES.map(t=>t[1]),type,8,i=>{type=i;sel={k:"fac",t:type,s:set,v:vari};draw();},"Type");T(s,438,182,"TYPE","tl",null,{"font-size":8});
-  {const kg=sv("g",{class:"hit",tabindex:0,role:"button","aria-label":"Type knob, next position"});kg.appendChild(sv("circle",{cx:438,cy:228,r:22,fill:"transparent"}));const go=()=>{type=(type+1)%6;sel={k:"fac",t:type,s:set,v:vari};draw();};kg.addEventListener("click",go);kg.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go();}});s.appendChild(kg);}
-  typeKnob(s,588,228,22,36,["1","2","3","4","5","6"],vari,8,i=>{vari=i;sel={k:"fac",t:type,s:set,v:vari};draw();},"Variation");T(s,588,182,"VARIATION","tl",null,{"font-size":8});
-  {const kg=sv("g",{class:"hit",tabindex:0,role:"button","aria-label":"Variation knob, press to switch to set "+(set?"A":"B")});kg.appendChild(sv("circle",{cx:588,cy:228,r:22,fill:"transparent"}));const go=()=>{set=1-set;sel={k:"fac",t:type,s:set,v:vari};draw();};kg.addEventListener("click",go);kg.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go();}});s.appendChild(kg);}
-  led(s,588,262,true,set?"#43d870":"#ff8a1f");T(s,588,272,"push: set "+(set?"B":"A"),"tiny");
-  [["TRANSPOSE",460],["LOCAL OFF",500],["TOUCH",540],["FUNCTION",580]].forEach(([n,x])=>sqBtn(s,x,300,13,10,n,undefined,true));
-  s.appendChild(sv("path",{d:"M454 316v4H506v-4",fill:"none",stroke:"#9c9a94","stroke-width":.7}));T(s,480,327,"DEMO","tl",null,{"font-size":6.4});
+    const go=()=>{sel={k:"fav",b:bank,i};draw();};g.addEventListener("click",go);g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go();}});fs.appendChild(g);}
+  const ss=sv("g",{transform:"translate(-638.00,281.30) scale(1.9)"});s.appendChild(ss);
+  bracket(ss,346,694,146,"SOUND");
+  typeKnob(ss,438,228,22,36,TYPES.map(t=>t[1]),type,8,i=>{type=i;sel={k:"fac",t:type,s:set,v:vari};draw();},"Type");T(ss,438,182,"TYPE","tl",null,{"font-size":8});
+  {const kg=sv("g",{class:"hit",tabindex:0,role:"button","aria-label":"Type knob, next position"});kg.appendChild(sv("circle",{cx:438,cy:228,r:22,fill:"transparent"}));const go=()=>{type=(type+1)%6;sel={k:"fac",t:type,s:set,v:vari};draw();};kg.addEventListener("click",go);kg.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go();}});ss.appendChild(kg);}
+  typeKnob(ss,588,228,22,36,["1","2","3","4","5","6"],vari,8,i=>{vari=i;sel={k:"fac",t:type,s:set,v:vari};draw();},"Variation");T(ss,588,182,"VARIATION","tl",null,{"font-size":8});
+  {const kg=sv("g",{class:"hit",tabindex:0,role:"button","aria-label":"Variation knob, press to switch to set "+(set?"A":"B")});kg.appendChild(sv("circle",{cx:588,cy:228,r:22,fill:"transparent"}));const go=()=>{set=1-set;sel={k:"fac",t:type,s:set,v:vari};draw();};kg.addEventListener("click",go);kg.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go();}});ss.appendChild(kg);}
+  led(ss,588,262,true,set?"#43d870":"#ff8a1f");T(ss,588,272,"push: set "+(set?"B":"A"),"tiny");
+  [["TRANSPOSE",460],["LOCAL OFF",500],["TOUCH",540],["FUNCTION",580]].forEach(([n,x])=>sqBtn(ss,x,300,13,10,n,undefined,true));
+  ss.appendChild(sv("path",{d:"M454 316v4H506v-4",fill:"none",stroke:"#9c9a94","stroke-width":.7}));T(ss,480,327,"DEMO","tl",null,{"font-size":6.4});
   return s;}
 function draw(){const h=$("panel");h.textContent="";h.appendChild(panel());
   const vg=$("vars");vg.textContent="";for(let v=0;v<6;v++){const f=fac(type,set,v);const c=mk("button","cell"+(sel&&sel.k==="fac"&&sel.t===type&&sel.s===set&&sel.v===v?" sel":""));c.type="button";c.appendChild(mk("span","n",String(v+1)));const tx=mk("span");const t=mk("span","t",f.name);if(f.note)t.appendChild(mk("span","has","✎"));tx.appendChild(t);tx.appendChild(mk("span","s",TYPES[type][1]+" · "+(set?"B":"A")+(v+1)+" · PC "+f.pc));c.appendChild(tx);c.onclick=()=>{vari=v;sel={k:"fac",t:type,s:set,v};draw();};vg.appendChild(c);}
