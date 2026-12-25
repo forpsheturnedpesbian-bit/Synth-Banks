@@ -10,9 +10,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,900&family=Archivo+Narrow:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-/* KORG SV-2S as on the photo. The long control panel is drawn as three stacked rows:
-   1 logo, tube, master volume, EQUALIZER, PRE FX, KORG + power;  2 FAVORITES + SOUND (these work);
-   3 AMPLIFIER, MODULATION, AMBIENT. White silkscreen, bracket titles, knurled black knobs with
+/* KORG SV-2S as on the photo, only the parts needed for presets:
+   1 logo, tube, KORG + power;  2 FAVORITES + SOUND (these work). White silkscreen, bracket titles, knurled black knobs with
    white pointers and scales, small square On/Off keys with orange LEDs, red-lit favorite numeral. */
 :root{color-scheme:dark;--cream:#ebe5d6;--cream2:#d8d0bd;--silk:#ecebe6;--mute:#9a988f;--rule:#8e8c86;--led:#ff8a1f}
 *{box-sizing:border-box;min-width:0}
@@ -158,9 +157,9 @@ function typeKnob(p,x,y,r,R,labels,cur,fs,onPick,name){const ang=[...LEFTS,...RI
 function sqBtn(p,x,y,w,h,label,ledOn,above){if(ledOn!==undefined)led(p,x,y-5,ledOn);p.appendChild(sv("rect",{x:x-w/2,y,width:w,height:h,rx:1.6,fill:"url(#btn)",stroke:"#000","stroke-width":.7}));p.appendChild(sv("rect",{x:x-w/2+1,y:y+.8,width:w-2,height:1,fill:"rgba(255,255,255,.12)"}));
   if(label)label.split("\n").forEach((l,k)=>T(p,x,above?y-5-k*7:y+h+8+k*7,l,"tl",null,{"font-size":above?5.6:6.4}));}
 function onOff(p,x,y,on){sqBtn(p,x,y,11,11,"On/Off",on);}
-function panel(){const s=sv("svg",{viewBox:"0 0 700 478",class:"panel",role:"group","aria-label":"SV-2 control panel"});defs(s);
-  s.appendChild(sv("rect",{x:0,y:0,width:700,height:478,rx:8,fill:"#101010"}));
-  // --- row 1: logo, tube, master, equalizer, pre fx, korg ---
+function panel(){const s=sv("svg",{viewBox:"0 0 700 344",class:"panel",role:"group","aria-label":"SV-2 control panel"});defs(s);
+  s.appendChild(sv("rect",{x:0,y:0,width:700,height:344,rx:8,fill:"#101010"}));
+  // --- row 1: logo, tube, korg ---
   const svl=T(s,14,30,"SV2","svlogo","start");
   s.appendChild(sv("rect",{x:10,y:40,width:100,height:52,rx:9,fill:"url(#chrome)",stroke:"#000","stroke-width":.8}));
   [[16,46],[104,46],[16,86],[104,86]].forEach(([a,b])=>s.appendChild(sv("circle",{cx:a,cy:b,r:1.8,fill:"#5d5b57",stroke:"#2a2a2a","stroke-width":.4})));
@@ -168,14 +167,6 @@ function panel(){const s=sv("svg",{viewBox:"0 0 700 478",class:"panel",role:"gro
   s.appendChild(sv("rect",{x:56,y:53,width:8,height:26,rx:4,fill:"#ffe8b0",filter:"url(#glow)",class:"fil"}));
   s.appendChild(sv("rect",{x:44,y:51,width:32,height:30,rx:3,fill:"none",stroke:"rgba(255,225,170,.35)","stroke-width":.7}));
   T(s,60,104,"Audio Solution by","tiny","end",{x:"58"});T(s,61,104,"K-ARRAY","tinyb","start");
-  s.appendChild(sv("rect",{x:128,y:18,width:44,height:16,fill:"#ecebe6"}));T(s,150,25,"MASTER","lbk");T(s,150,32,"VOLUME","lbk");knobArt(s,150,66,13,40,"num");
-  bracket(s,184,380,10,"EQUALIZER");onOff(s,198,60,true);
-  [["BASS",244,-30],["MID",294,10],["TREBLE",344,-10]].forEach(([n,x,d])=>{knobArt(s,x,60,14,d,"pm");T(s,x,94,n,"tl",null,{"font-size":7});});
-  bracket(s,390,632,10,"PRE FX");onOff(s,404,60,true);
-  typeKnob(s,470,56,13,24,["Red\nComp","Treble\nBoost","U-Vibe","Vibrato","Tremolo","Wah Wah"],4,6.4,null);T(s,470,92,"TYPE","tl",null,{"font-size":7});
-  sqBtn(s,470,104,11,11,"Auto/Pedal",undefined,false);
-  knobArt(s,554,60,14,-20,"num");T(s,554,94,"SPEED","tl",null,{"font-size":7});
-  knobArt(s,606,60,14,50,"num");T(s,606,94,"INTENSITY","tl",null,{"font-size":7});
   T(s,668,56,"KORG","korg");s.appendChild(sv("rect",{x:658,y:72,width:20,height:20,rx:2.5,fill:"url(#btn)",stroke:"#000","stroke-width":.7}));led(s,668,82,true);
   s.appendChild(sv("path",{d:"M668 99v4M664.6 101a4.5 4.5 0 1 0 6.8 0",fill:"none",stroke:"#ecebe6","stroke-width":1,"stroke-linecap":"round"}));
   s.appendChild(sv("line",{x1:6,y1:132,x2:694,y2:132,stroke:"#222","stroke-width":1}));
@@ -203,20 +194,6 @@ function panel(){const s=sv("svg",{viewBox:"0 0 700 478",class:"panel",role:"gro
   led(s,588,262,true,set?"#43d870":"#ff8a1f");T(s,588,272,"push: set "+(set?"B":"A"),"tiny");
   [["TRANSPOSE",460],["LOCAL OFF",500],["TOUCH",540],["FUNCTION",580]].forEach(([n,x])=>sqBtn(s,x,300,13,10,n,undefined,true));
   s.appendChild(sv("path",{d:"M454 316v4H506v-4",fill:"none",stroke:"#9c9a94","stroke-width":.7}));T(s,480,327,"DEMO","tl",null,{"font-size":6.4});
-  s.appendChild(sv("line",{x1:6,y1:344,x2:694,y2:344,stroke:"#222","stroke-width":1}));
-  // --- row 3: amplifier, modulation, ambient ---
-  bracket(s,8,206,356,"AMPLIFIER");onOff(s,22,404,true);
-  typeKnob(s,92,402,13,24,["Clean","Twin","Tweed","AC 30","Boutique","Organ"],2,6.4,null);T(s,92,438,"TYPE","tl",null,{"font-size":7});
-  knobArt(s,176,404,14,30,"num");T(s,176,438,"DRIVE","tl",null,{"font-size":7});
-  bracket(s,216,462,356,"MODULATION");onOff(s,230,404,true);
-  typeKnob(s,306,402,13,24,["Classic\nChorus","Black\nChorus","Orange\nPhaser","Small\nPhaser","MX\nFlanger","Rotary"],3,6.4,null);T(s,306,438,"TYPE","tl",null,{"font-size":7});
-  sqBtn(s,306,448,11,11,"Slow/Fast",undefined,false);
-  knobArt(s,390,404,14,-40,"num");T(s,390,438,"SPEED","tl",null,{"font-size":7});
-  knobArt(s,438,404,14,20,"num");T(s,438,438,"INTENSITY","tl",null,{"font-size":7});
-  bracket(s,472,694,356,"AMBIENT");onOff(s,486,404,true);
-  typeKnob(s,556,402,13,24,["Room","Plate","Hall","Spring","Tape\nEcho","Stereo\nDelay"],2,6.4,null);T(s,556,438,"TYPE","tl",null,{"font-size":7});
-  sqBtn(s,556,448,11,11,"Tap",undefined,false);
-  knobArt(s,650,404,14,-10,"num");T(s,650,438,"DEPTH","tl",null,{"font-size":7});
   return s;}
 function draw(){const h=$("panel");h.textContent="";h.appendChild(panel());
   const vg=$("vars");vg.textContent="";for(let v=0;v<6;v++){const f=fac(type,set,v);const c=mk("button","cell"+(sel&&sel.k==="fac"&&sel.t===type&&sel.s===set&&sel.v===v?" sel":""));c.type="button";c.appendChild(mk("span","n",String(v+1)));const tx=mk("span");const t=mk("span","t",f.name);if(f.note)t.appendChild(mk("span","has","✎"));tx.appendChild(t);tx.appendChild(mk("span","s",TYPES[type][1]+" · "+(set?"B":"A")+(v+1)+" · PC "+f.pc));c.appendChild(tx);c.onclick=()=>{vari=v;sel={k:"fac",t:type,s:set,v};draw();};vg.appendChild(c);}

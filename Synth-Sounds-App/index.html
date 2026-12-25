@@ -151,19 +151,51 @@ if(kind==="bs2"){panel("#26272b","#1c1d20");g.__bg="#26272b";
   sect(676,30,170,150,"ENVELOPES",L,T);for(let i=0;i<8;i++){const sx=692+i*19;rr(sx,52,5,112,2);g.fillStyle="#0b0b0c";g.fill();const ky=60+((i*29)%80);rr(sx-6,ky,17,11,2);g.fillStyle="#d6d8dc";g.fill();}
   sect(858,30,90,150,"LFO · FX",L,T);for(let r=0;r<3;r++)for(let i=0;i<2;i++)knob(884+i*38,62+r*44,12,"#0c0c0d","#505257","#e8e8e4",ang(50+r+i));
   keybed(196,"#121214");wheels(56,214,140,"#080809","#3a3b3f");kb(142,202,798,182,15,0,"#f2f3f4","#0f0f11","#1a1a1c");border("#5ab4e5");}
-if(kind==="sv2"){R=30;panel("#efe9dc","#d5cebc");
-  g.fillStyle="#b9b2a0";for(const cx0 of [250,750])for(let r=0;r<2;r++)for(let i=0;i<9;i++){g.beginPath();g.arc(cx0-80+i*20+(r?10:0),16+r*9,3.4,0,7);g.fill();}
-  rr(30,34,940,166,16);g.fillStyle="#151515";g.fill();g.__bg="#151515";
-  (()=>{const x=56,y=70,w=104,h=62;rr(x-6,y-6,w+12,h+12,14);g.fillStyle="#8d8a83";g.fill();rr(x,y,w,h,11);const tg=g.createRadialGradient(x+w/2,y+h/2,4,x+w/2,y+h/2,w*.6);tg.addColorStop(0,"#ffc46a");tg.addColorStop(.45,"#d4661a");tg.addColorStop(1,"#2e1406");g.fillStyle=tg;g.fill();g.fillStyle="#ffe7b0";g.shadowColor="rgba(255,150,40,.9)";g.shadowBlur=16;rr(x+w/2-5,y+10,10,h-20,5);g.fill();g.shadowBlur=0;})();
-  g.font="400 62px Yellowtail,cursive";g.fillStyle="#ece6d8";g.textAlign="left";g.textBaseline="alphabetic";g.fillText("SV2",184,122);
-  txt("STAGE VINTAGE PIANO",186,150,"#9b978d",10,2.4);
-  const L="#6e6b64",T="#e8e3d6";
-  sect(360,62,150,108,"EQUALIZER",L,T);for(let i=0;i<3;i++)knob(392+i*44,108,14,"#151515","#77746c","#ff8a1f",ang(i));
-  sect(522,62,150,108,"FAVORITES",L,T);for(let r=0;r<2;r++)for(let i=0;i<4;i++){const bx=538+i*31,by=80+r*42;rr(bx,by,26,30,3);g.fillStyle=(r===0&&i===2)?"#e8580f":"#2a2a2a";if(r===0&&i===2){g.shadowColor="rgba(255,120,30,.9)";g.shadowBlur=12;}g.fill();g.shadowBlur=0;g.lineWidth=1;g.strokeStyle="#000";g.stroke();txt(String(r*4+i+1),bx+13,by+20,"#eee",13,0,"center");}
-  sect(684,62,150,108,"SOUND",L,T);knob(724,108,19,"#151515","#77746c","#e8e3d6",ang(4));knob(794,108,19,"#151515","#77746c","#e8e3d6",ang(7));
-  txt("KORG",896,124,"#e8e3d6",30,3,"center");
-  for(let i=0;i<5;i++){g.beginPath();g.arc(372+i*112,186,3.2,0,7);g.fillStyle=i===1?"#ff8a1f":"#3a2410";if(i===1){g.shadowColor="#ff8a1f";g.shadowBlur=8;}g.fill();g.shadowBlur=0;}
-  keybed(206,"#e2dccd");kb(40,214,920,168,30,0,"#f6f3ec","#141414","#c9c2b2");border("#ff8a1f");}
+if(kind==="sv2"){R=30;panel("#efeee8","#d8d5cb");
+  /* black rounded end cheeks */
+  for(const [x,flip] of [[4,0],[W-58,1]]){g.save();rr(x,4,54,H-8,flip?R:R);const cg=g.createLinearGradient(x,0,x+54,0);cg.addColorStop(flip?1:0,"#050505");cg.addColorStop(flip?0:1,"#262626");g.fillStyle=cg;g.fill();g.restore();}
+  /* cream lid with the two round speaker-hole clusters */
+  const lid=g.createLinearGradient(0,4,0,96);lid.addColorStop(0,"#f4f3ee");lid.addColorStop(1,"#e1ded4");g.fillStyle=lid;g.fillRect(58,4,W-116,92);
+  for(const cx0 of [300,700]){const rows=[5,7,9,7,5];rows.forEach((n,r)=>{for(let i=0;i<n;i++){const x=cx0+(i-(n-1)/2)*15,y=20+r*13;g.beginPath();g.arc(x,y,5,0,7);g.fillStyle="#1d1d1b";g.fill();g.beginPath();g.arc(x,y+1.2,5,0,Math.PI);g.strokeStyle="rgba(255,255,255,.55)";g.lineWidth=1;g.stroke();}});}
+  /* the long black control panel */
+  rr(50,94,W-100,100,9);const pg=g.createLinearGradient(0,94,0,194);pg.addColorStop(0,"#1c1c1c");pg.addColorStop(1,"#0b0b0b");g.fillStyle=pg;g.fill();g.__bg="#141414";
+  g.fillStyle="rgba(255,255,255,.08)";g.fillRect(60,96,W-120,1.5);
+  const S="#e9e6dc",L="#6f6c65";
+  const lab=(t,x,y,sz)=>txt(t,x,y,S,sz||7,1,"center");
+  const head=(x0,x1,t)=>{g.strokeStyle=L;g.lineWidth=1.2;g.beginPath();g.moveTo(x0,111);g.lineTo(x0,107);g.lineTo(x1,107);g.lineTo(x1,111);g.stroke();g.font="800 7px Archivo,Arial,sans-serif";try{g.letterSpacing="1.4px";}catch(e){}const tw=g.measureText(t).width+8;g.fillStyle="#161616";g.fillRect((x0+x1)/2-tw/2,102,tw,10);lab(t,(x0+x1)/2,110,7);};
+  const kn=(x,y,r,i)=>{knob(x,y,r,"#121212","#55534e",S,ang(i));for(let k=0;k<11;k++){const a=2.35+k*(4.7/10);g.fillStyle="#9c998f";g.fillRect(x+Math.cos(a)*(r+4)-.7,y+Math.sin(a)*(r+4)-.7,1.4,1.4);}};
+  const sw=(x,y,on)=>{rr(x-6,y-5,12,10,2);g.fillStyle="#2b2b2b";g.fill();g.strokeStyle="#000";g.lineWidth=1;g.stroke();g.beginPath();g.arc(x,y-11,2.2,0,7);g.fillStyle=on?"#ff8a1f":"#3a2410";if(on){g.shadowColor="#ff8a1f";g.shadowBlur=6;}g.fill();g.shadowBlur=0;};
+  /* SV2 logo + tube */
+  g.font="400 30px Yellowtail,cursive";g.textAlign="center";g.fillStyle="#141414";g.strokeStyle=S;g.lineWidth=1.4;g.strokeText("SV2",104,124);
+  (()=>{const x=72,y=132,w=66,h=36;rr(x-4,y-4,w+8,h+8,8);const cg=g.createLinearGradient(0,y-4,0,y+h+4);cg.addColorStop(0,"#d9d8d4");cg.addColorStop(.5,"#8d8b86");cg.addColorStop(1,"#cfcdc8");g.fillStyle=cg;g.fill();rr(x,y,w,h,6);const tg=g.createRadialGradient(x+w/2,y+h/2,3,x+w/2,y+h/2,w*.6);tg.addColorStop(0,"#ffc46a");tg.addColorStop(.45,"#d4661a");tg.addColorStop(1,"#2e1406");g.fillStyle=tg;g.fill();g.fillStyle="#ffe7b0";g.shadowColor="rgba(255,150,40,.95)";g.shadowBlur=12;rr(x+w/2-3.5,y+6,7,h-12,3.5);g.fill();g.shadowBlur=0;})();
+  txt("Audio Solution by K-ARRAY",105,184,"#9b978d",6,.4,"center");
+  /* master volume */
+  g.fillStyle="#ecebe6";g.fillRect(150,104,34,15);txt("MASTER",167,111,"#111",5.5,.5,"center");txt("VOLUME",167,117.5,"#111",5.5,.5,"center");kn(167,146,10,1);
+  /* equalizer */
+  head(196,300,"EQUALIZER");sw(210,154,true);[0,1,2].forEach(i=>{kn(236+i*26,140,9,i+2);lab(["BASS","MID","TREBLE"][i],236+i*26,172,6);});
+  /* pre fx */
+  head(310,416,"PRE FX");sw(322,154,true);kn(350,140,9,5);lab("TYPE",350,172,6);kn(378,140,9,6);lab("SPEED",378,172,6);kn(404,140,9,7);lab("INT.",404,172,6);
+  /* amplifier */
+  head(426,488,"AMPLIFIER");sw(436,154,true);kn(458,140,9,8);lab("TYPE",458,172,6);kn(480,140,8,9);
+  /* favorites: white title strip, 2×4 buttons, 3 lit red */
+  rr(496,102,104,84,2);g.fillStyle="#151515";g.fill();g.strokeStyle="#bdbab2";g.lineWidth=1.2;g.stroke();g.fillStyle="#ecebe6";g.fillRect(496,102,104,10);txt("FAVORITES",548,109.5,"#111",6.5,1.2,"center");
+  for(let r=0;r<2;r++)for(let i=0;i<4;i++){const bx=503+i*24,by=118+r*33,n=r*4+i+1;rr(bx,by,19,26,2.5);const bg=g.createLinearGradient(0,by,0,by+26);bg.addColorStop(0,"#3a3a3a");bg.addColorStop(1,"#1a1a1a");g.fillStyle=bg;g.fill();g.strokeStyle="#000";g.lineWidth=1;g.stroke();
+    if(n===3){g.shadowColor="rgba(255,40,20,.95)";g.shadowBlur=8;}txt(String(n),bx+9.5,by+18,n===3?"#ff3b24":"#f2f0ea",13,0,"center");g.shadowBlur=0;}
+  /* sound */
+  head(610,712,"SOUND");kn(636,138,11,4);lab("TYPE",636,165,6);kn(686,138,11,9);lab("VARIATION",686,165,6);
+  for(let i=0;i<4;i++){rr(622+i*22,172,14,9,1.5);g.fillStyle="#2b2b2b";g.fill();g.strokeStyle="#000";g.stroke();}
+  /* modulation */
+  head(722,826,"MODULATION");sw(734,154,true);kn(762,140,9,3);lab("TYPE",762,172,6);kn(788,140,9,10);lab("SPEED",788,172,6);kn(812,140,9,1);lab("INT.",812,172,6);
+  /* ambient */
+  head(836,896,"AMBIENT");sw(846,154,true);kn(868,140,9,2);lab("TYPE",868,172,6);kn(888,140,7,5);
+  /* power + KORG */
+  rr(907,110,20,20,3);g.fillStyle="#2b2b2b";g.fill();g.strokeStyle="#000";g.stroke();g.beginPath();g.arc(917,120,2.6,0,7);g.fillStyle="#ff8a1f";g.shadowColor="#ff8a1f";g.shadowBlur=7;g.fill();g.shadowBlur=0;
+  g.font="900 italic 17px Archivo,Arial,sans-serif";g.textAlign="center";g.fillStyle=S;g.fillText("KORG",917,172);
+  /* 88 keys from A0, cream front rail */
+  g.fillStyle="#1a1a1a";g.fillRect(58,194,W-116,10);
+  kb(58,202,W-116,168,52,5,"#f7f5ef","#111","#c9c4b6");
+  const rail=g.createLinearGradient(0,370,0,396);rail.addColorStop(0,"#e9e6dd");rail.addColorStop(1,"#c9c5b9");g.fillStyle=rail;g.fillRect(58,370,W-116,26);
+  border("#ff8a1f");}
 return c;}
 (async()=>{try{await Promise.race([Promise.all(["50px \"Uncial Antiqua\"","500 34px Orbitron","italic 900 78px Archivo","800 15px Archivo","62px Yellowtail"].map(f=>document.fonts.load(f).catch(()=>{}))),new Promise(r=>setTimeout(r,2500))]);}catch(e){}
 document.querySelectorAll(".apps a").forEach(a=>{a.textContent="";a.appendChild(drawSynth(a.dataset.k));});})();
