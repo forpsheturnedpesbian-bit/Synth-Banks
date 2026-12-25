@@ -8,14 +8,14 @@
 <meta name="apple-mobile-web-app-title" content="Synths">
 <meta name="theme-color" content="#151515">
 <link rel="apple-touch-icon" href="icons/synths-180.png"><link rel="manifest" href="manifest-synths.json">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500&family=Archivo:ital,wght@0,800;1,900&family=Uncial+Antiqua&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500&family=Archivo:ital,wght@0,800;1,900&family=Uncial+Antiqua&family=Yellowtail&display=swap" rel="stylesheet">
 <title>Synth Sounds</title>
 <script src="shim.js"></script>
 <style>
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;background:#151515;color:#eee;font:15px/1.45 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;padding:calc(28px + env(safe-area-inset-top)) 20px calc(28px + env(safe-area-inset-bottom))}
 h1{font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:#9a9a9a;margin:0 0 22px;text-align:center;font-weight:700}
-.apps{display:flex;flex-direction:column;gap:16px;max-width:520px;margin:0 auto}
+.apps{display:flex;flex-direction:column;gap:16px;max-width:620px;margin:0 auto}
 .apps a{display:block;-webkit-tap-highlight-color:transparent;transition:transform .08s}
 .apps a:active{transform:scale(.97)}
 .apps canvas{display:block;width:100%;height:auto;aspect-ratio:1000/400;filter:drop-shadow(0 8px 14px rgba(0,0,0,.55))}
@@ -38,6 +38,7 @@ h1{font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:#9a9a9a;ma
 <a href="prophet.html" aria-label="Open Prophet-6" data-k="prophet"></a>
 <a href="dx7.html" aria-label="Open DX7" data-k="dx7"></a>
 <a href="bs2.html" aria-label="Open Bass Station II" data-k="bs2"></a>
+<a href="sv2.html" aria-label="Open Korg SV-2" data-k="sv2"></a>
 </div>
 <div class="bk" id="bk">
 <div class="row"><button id="bkSave" type="button">Back up library</button><button id="bkLoad" type="button">Restore backup</button></div>
@@ -150,8 +151,21 @@ if(kind==="bs2"){panel("#26272b","#1c1d20");g.__bg="#26272b";
   sect(676,30,170,150,"ENVELOPES",L,T);for(let i=0;i<8;i++){const sx=692+i*19;rr(sx,52,5,112,2);g.fillStyle="#0b0b0c";g.fill();const ky=60+((i*29)%80);rr(sx-6,ky,17,11,2);g.fillStyle="#d6d8dc";g.fill();}
   sect(858,30,90,150,"LFO · FX",L,T);for(let r=0;r<3;r++)for(let i=0;i<2;i++)knob(884+i*38,62+r*44,12,"#0c0c0d","#505257","#e8e8e4",ang(50+r+i));
   keybed(196,"#121214");wheels(56,214,140,"#080809","#3a3b3f");kb(142,202,798,182,15,0,"#f2f3f4","#0f0f11","#1a1a1c");border("#5ab4e5");}
+if(kind==="sv2"){R=30;panel("#efe9dc","#d5cebc");
+  g.fillStyle="#b9b2a0";for(const cx0 of [250,750])for(let r=0;r<2;r++)for(let i=0;i<9;i++){g.beginPath();g.arc(cx0-80+i*20+(r?10:0),16+r*9,3.4,0,7);g.fill();}
+  rr(30,34,940,166,16);g.fillStyle="#151515";g.fill();g.__bg="#151515";
+  (()=>{const x=56,y=70,w=104,h=62;rr(x-6,y-6,w+12,h+12,14);g.fillStyle="#8d8a83";g.fill();rr(x,y,w,h,11);const tg=g.createRadialGradient(x+w/2,y+h/2,4,x+w/2,y+h/2,w*.6);tg.addColorStop(0,"#ffc46a");tg.addColorStop(.45,"#d4661a");tg.addColorStop(1,"#2e1406");g.fillStyle=tg;g.fill();g.fillStyle="#ffe7b0";g.shadowColor="rgba(255,150,40,.9)";g.shadowBlur=16;rr(x+w/2-5,y+10,10,h-20,5);g.fill();g.shadowBlur=0;})();
+  g.font="400 62px Yellowtail,cursive";g.fillStyle="#ece6d8";g.textAlign="left";g.textBaseline="alphabetic";g.fillText("SV2",184,122);
+  txt("STAGE VINTAGE PIANO",186,150,"#9b978d",10,2.4);
+  const L="#6e6b64",T="#e8e3d6";
+  sect(360,62,150,108,"EQUALIZER",L,T);for(let i=0;i<3;i++)knob(392+i*44,108,14,"#151515","#77746c","#ff8a1f",ang(i));
+  sect(522,62,150,108,"FAVORITES",L,T);for(let r=0;r<2;r++)for(let i=0;i<4;i++){const bx=538+i*31,by=80+r*42;rr(bx,by,26,30,3);g.fillStyle=(r===0&&i===2)?"#e8580f":"#2a2a2a";if(r===0&&i===2){g.shadowColor="rgba(255,120,30,.9)";g.shadowBlur=12;}g.fill();g.shadowBlur=0;g.lineWidth=1;g.strokeStyle="#000";g.stroke();txt(String(r*4+i+1),bx+13,by+20,"#eee",13,0,"center");}
+  sect(684,62,150,108,"SOUND",L,T);knob(724,108,19,"#151515","#77746c","#e8e3d6",ang(4));knob(794,108,19,"#151515","#77746c","#e8e3d6",ang(7));
+  txt("KORG",896,124,"#e8e3d6",30,3,"center");
+  for(let i=0;i<5;i++){g.beginPath();g.arc(372+i*112,186,3.2,0,7);g.fillStyle=i===1?"#ff8a1f":"#3a2410";if(i===1){g.shadowColor="#ff8a1f";g.shadowBlur=8;}g.fill();g.shadowBlur=0;}
+  keybed(206,"#e2dccd");kb(40,214,920,168,30,0,"#f6f3ec","#141414","#c9c2b2");border("#ff8a1f");}
 return c;}
-(async()=>{try{await Promise.race([Promise.all(["50px \"Uncial Antiqua\"","500 34px Orbitron","italic 900 78px Archivo","800 15px Archivo"].map(f=>document.fonts.load(f).catch(()=>{}))),new Promise(r=>setTimeout(r,2500))]);}catch(e){}
+(async()=>{try{await Promise.race([Promise.all(["50px \"Uncial Antiqua\"","500 34px Orbitron","italic 900 78px Archivo","800 15px Archivo","62px Yellowtail"].map(f=>document.fonts.load(f).catch(()=>{}))),new Promise(r=>setTimeout(r,2500))]);}catch(e){}
 document.querySelectorAll(".apps a").forEach(a=>{a.textContent="";a.appendChild(drawSynth(a.dataset.k));});})();
 if(navigator.standalone||matchMedia("(display-mode: standalone)").matches){document.getElementById("how").style.display="none";}
 if("serviceWorker" in navigator){navigator.serviceWorker.ready.then(()=>{document.getElementById("off").textContent="✓ Ready offline";}).catch(()=>{});}
