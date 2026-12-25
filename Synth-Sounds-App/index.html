@@ -193,7 +193,15 @@ if(kind==="sv2"){R=30;panel("#efeee8","#d8d5cb");
   g.font="900 italic 17px Archivo,Arial,sans-serif";g.textAlign="center";g.fillStyle=S;g.fillText("KORG",917,172);
   /* 88 keys from A0, cream front rail */
   g.fillStyle="#1a1a1a";g.fillRect(58,194,W-116,10);
-  kb(58,202,W-116,168,52,5,"#f7f5ef","#111","#c9c4b6");
+  /* 61 keys C1–C6, real layout: black keys narrower and shifted like on a real keyboard */
+  (()=>{const x0=58,y0=202,w=W-116,h=168,nW=36,ww=w/nW;
+    for(let i=0;i<nW;i++){const x=x0+i*ww;const wg=g.createLinearGradient(0,y0,0,y0+h);wg.addColorStop(0,"#eeebe3");wg.addColorStop(.85,"#fbfaf6");wg.addColorStop(1,"#e3dfd4");g.fillStyle=wg;rr(x+.6,y0,ww-1.2,h,3);g.fill();g.strokeStyle="#bdb8aa";g.lineWidth=1;g.stroke();}
+    const off={0:-.12,1:.12,3:-.14,4:0,5:.14};const bw=ww*.56,bh=h*.63;
+    for(let i=0;i<nW-1;i++){const n=i%7;if(!(n in off))continue;const cx=x0+(i+1)*ww+off[n]*ww;const bx=cx-bw/2;
+      g.fillStyle="rgba(0,0,0,.35)";g.fillRect(bx+1.5,y0,bw,bh+3);
+      const bg=g.createLinearGradient(bx,0,bx+bw,0);bg.addColorStop(0,"#050505");bg.addColorStop(.5,"#2a2a2a");bg.addColorStop(1,"#070707");g.fillStyle=bg;rr(bx,y0-2,bw,bh+2,2.5);g.fill();
+      g.fillStyle="#3c3c3c";g.fillRect(bx+2,y0+bh-12,bw-4,10);g.fillStyle="#161616";g.fillRect(bx+2,y0+bh-3,bw-4,2);}
+    const sh=g.createLinearGradient(0,y0,0,y0+14);sh.addColorStop(0,"rgba(0,0,0,.45)");sh.addColorStop(1,"rgba(0,0,0,0)");g.fillStyle=sh;g.fillRect(x0,y0,w,14);})();
   const rail=g.createLinearGradient(0,370,0,396);rail.addColorStop(0,"#e9e6dd");rail.addColorStop(1,"#c9c5b9");g.fillStyle=rail;g.fillRect(58,370,W-116,26);
   border("#ff8a1f");}
 return c;}
