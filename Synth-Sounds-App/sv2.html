@@ -37,10 +37,10 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--led);outline-of
 .lbk{fill:#111;font-size:5.8px;font-weight:800;letter-spacing:.05em}
 .svlogo{font-size:27px;font-style:italic;font-weight:900;fill:none;stroke:#f1efe9;stroke-width:1.1;letter-spacing:-.5px}
 .korg{fill:var(--silk);font-size:19px;font-weight:900;letter-spacing:.3px}
-.blet{fill:var(--silk);font-size:8.5px;font-weight:800}
-.bname{fill:var(--mute);font-size:6.6px;font-weight:600}.bname.on{fill:var(--silk)}
+.blet{fill:var(--silk);font-size:10px;font-weight:800}
+.bname{fill:var(--mute);font-size:8px;font-weight:600}.bname.on{fill:var(--silk)}
 .fnum{fill:#e6e5e0;font-size:17px;font-weight:700;text-anchor:middle}.fnum.on{fill:#ff3b24}
-.fnm{fill:var(--silk);font-size:7.6px;font-weight:700}.fnm.mod{fill:#ffb26b}.fnm.free{fill:#6c6a64}
+.fnm{fill:var(--silk);font-size:9.2px;font-weight:700}.fnm.mod{fill:#ffb26b}.fnm.free{fill:#6c6a64}
 .hit{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 .fsub{fill:var(--mute);font-size:5.8px;font-weight:500}
 .fil{animation:glow 3.2s ease-in-out infinite}@keyframes glow{50%{opacity:.82}}
@@ -93,7 +93,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--led);outline-of
 <body>
 <div class="wrap"><div class="cab">
   <svg class="grille g1" viewBox="0 0 120 26" aria-hidden="true"></svg><svg class="grille g2" viewBox="0 0 120 26" aria-hidden="true"></svg>
-  <div class="face"><div id="pHead"></div><div class="libs"><div class="ttl">Banks <span class="tag" id="libtag"></span></div><div class="libkeys" id="libs"></div><div id="libform"></div></div><div id="pFav"></div>
+  <div class="face"><div id="pHead"></div><div id="libs"></div><div class="sub" id="libform" hidden></div><div id="pFav"></div>
     <div class="sub" id="subFav" hidden><div class="plate" aria-live="polite"><span class="dnm"></span><span class="dnt"></span></div><div class="blk"><div class="ttl">Write</div><div class="edit"></div></div></div>
     <div id="pSnd"></div>
     <div class="sub" id="subSnd" hidden><div class="plate" aria-live="polite"><span class="dnm"></span><span class="dnt"></span></div>
@@ -165,10 +165,10 @@ const ANG=[-135,-90,-45,45,90,135];
 const $=id=>document.getElementById(id);
 const mk=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;};
 const NS="http://www.w3.org/2000/svg";const sv=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e;};
-let lib="factory",libs=[],allFav={},open=null,holdT=0,holdEat=0,facNotes={},bank=0,type=2,set=0,vari=0,sel=null,col=null,canWrite=true;
+let favOpen=false,lib="factory",libs=[],allFav={},open=null,holdT=0,holdEat=0,facNotes={},bank=0,type=2,set=0,vari=0,sel=null,col=null,canWrite=true;
 const st=t=>{$("st").textContent=t||"";};
 const slotId=(b,i)=>BANKS[b][0]+(i+1);
-const PRESETS=[{"id": "cody", "name": "Cody's Pack", "banks": {"B": "Wurlitzers", "C": "Mellotron", "D": "Uprights", "E": "Organs", "G": "Pads/Synths"}, "slots": {"B1": "Wurly Tremolo", "B2": "Wurly Amp", "B3": "200A Reed E.P.", "B4": "200B Reed E.P.", "B5": "Hard Dyno E.P.", "B6": "Soft BD Clav", "B7": "Hybrid Glass EP", "C1": "Mel-Strings", "C2": "Mel- Flute", "C3": "Mel-Voice", "C4": "Mel-Brass", "C5": "400 Strings", "D1": "Rock Piano", "D2": "Tack Piano", "D3": "Honky Tonk", "D4": "Saloon Piano", "D5": "Japan Ur. dark", "D6": "Muted Clav", "D8": "Organ 1", "E1": "Dark Organ", "E2": "Jimmy Organ", "E3": "Jazz Organ", "E4": "Organ 5", "E5": "Celeste Organ", "E6": "Organ Dual Manual", "E7": "Click Tonewheel", "E8": "PipeOrgan&Choir", "F1": "harp/nylon", "F2": "Pizzicato/Bass", "F3": "Vibraphone", "F4": "vocal layer", "F5": "3 String Layers", "F6": "Movie Stack", "F7": "toy piano", "G1": "Synths", "G2": "Mainstreet Electr", "G3": "Neverending story", "G4": "Metallic Pad", "G5": "Rythemsphere", "G6": "Triple Pad", "G7": "Movie Stack", "G8": "Standard E.P."}, "notes": {"B7": "Unused EP", "C1": "sounds like mellotron strings", "C2": "inspired by Strawberry Fields", "C3": "Gangsta's Paradise", "C4": "needs work", "C5": "from SV-2 sound pack", "F7": "based on Orgel sample", "G2": "Main Street Electrical Parade"}}, {"id": "sv1fac", "name": "SV-1 Factory", "banks": {"A": "E.Piano 1", "B": "E.Piano 2", "C": "Clav", "D": "Piano", "E": "Organ", "F": "Other", "H": "SV-1 Favs"}, "slots": {"A1": "Tine EP/Amp", "A2": "Tine EP/Phaser", "A3": "Tremolo EP", "A4": "Dyno EP", "A5": "VPM Piano", "A6": "VPM Tine", "B1": "Reed EP 1", "B2": "Reed EP 2", "B3": "Electric Grand", "B4": "SG-1D Piano", "B5": "80's Synth Piano", "B6": "MIDI Grand", "C1": "Clav AC", "C2": "Clav BC", "C3": "Clav BD", "C4": "Clav AD", "C5": "ElectroPno", "C6": "ElectraPno", "D1": "Grand Piano1", "D2": "Grand Piano2", "D3": "Mono Grand", "D4": "Upright", "D5": "Piano/Strings", "D6": "Piano/Pad", "E1": "Click Tonewheel", "E2": "Jazz Tonewheel", "E3": "Full Tonewheel", "E4": "Console Organ", "E5": "Italian Combo", "E6": "Vox Combo", "F1": "Full Strings", "F2": "Tape Strings", "F3": "70s Strings", "F4": "Choir", "F5": "Synth Brass", "F6": "Sharp Brass", "H1": "Grand Piano1", "H2": "Grand Piano2", "H3": "Tine EP/Amp", "H4": "Reed EP 1", "H5": "Clav AC", "H6": "Click Tonewheel", "H7": "Full Strings", "H8": "Sharp Brass"}, "notes": {}}, {"id": "sv1sp1", "name": "SV-1 Pack 1", "banks": {"A": "E.Piano 1", "B": "E.Piano 2", "C": "Clav", "D": "Piano", "E": "Organ", "F": "Other", "H": "SV-1 Favs"}, "slots": {"A1": "TineEP&DmpRes", "A2": "Bell Tine EP", "A3": "Tine&Pad", "A4": "Dyno&Voices", "A5": "VPM Piano 2", "A6": "VPM Tine&Pad", "B1": "Reed EP 3", "B2": "Reed EP 4", "B3": "E.Grand&Pad", "B4": "M1 Piano", "B5": "SynPiano&Pad", "B6": "MIDI Grand&Pad", "C1": "Clav AC 2", "C2": "Clav BC 2", "C3": "Clav Brilliance", "C4": "Muted Clav", "C5": "ElectroPno 2", "C6": "ElectraPno 2", "D1": "Warm Grand", "D2": "Piano&Strings", "D3": "Piano&Choir", "D4": "Honky Tonk", "D5": "G.Piano&VPM", "D6": "Grand&Tine", "E1": "Dark Jazz Org", "E2": "JazzOrg/Perc 1", "E3": "JazzOrg/Perc 2", "E4": "Rock Organ", "E5": "Full Tonewheel 2", "E6": "70's Combo", "F1": "Full Strings 2", "F2": "Tape Strings 2", "F3": "TapeStr&Choir", "F4": "Piano&Voices", "F5": "Piano&SynBrass", "F6": "Brass Pad", "H1": "Grand Piano 1", "H2": "Grand Piano 2", "H3": "Tine EP/Amp", "H4": "Reed EP 1", "H5": "Clav AC", "H6": "Click Tonewheel", "H7": "Full Strings", "H8": "Sharp Brass"}, "notes": {}}, {"id": "sv1sp2", "name": "SV-1 Pack 2", "banks": {"A": "E.Piano 1", "B": "E.Piano 2", "C": "Clav", "D": "Piano", "E": "Organ", "F": "Other", "H": "Splits/Layers"}, "slots": {"A1": "Standard E.P.", "A2": "Hard Tine E.P.", "A3": "Rockin' E.P.", "A4": "Vintage E.P.", "A5": "Hard Dyno E.P.", "A6": "Soft Dyno E.P.", "B1": "200A Reed E.P.", "B2": "200B Reed E.P.", "B3": "Euro E.P.", "B4": "E.Grand Piano", "B5": "Korg SG-1 Piano", "B6": "Classic VPM E.P.", "C1": "Soft AC Clav", "C2": "Soft BD Clav", "C3": "Soft AD Clav", "C4": "Soft BC Clav", "C5": "Treble Clav", "C6": "Brilliant Clav", "D1": "Grand Piano 1A", "D2": "Grand Piano 1B", "D3": "Grand Piano 2A", "D4": "Grand Piano 2B", "D5": "Mono Grand Piano", "D6": "Vintage Piano", "E1": "Organ 1", "E2": "Organ 2", "E3": "Organ 3", "E4": "Organ 4", "E5": "Organ 5", "E6": "Organ 6", "F1": "Small Strings", "F2": "Strings", "F3": "400 Strings", "F4": "String Ensemble", "F5": "Analog Pad", "F6": "SV-1 Choir", "H1": "A.Bass & Piano", "H2": "E.Bass & Piano", "H3": "F.Bass & E.Piano", "H4": "SynBass&E.Piano", "H5": "Piano & Organ", "H6": "Split Organ", "H7": "PipeOrgan&Choir", "H8": "Pad & Lead"}, "notes": {}}];
+const PRESETS=[{"id": "cody", "name": "Cody's Pack", "banks": {"A": "Favorites", "B": "Wurlitzers", "C": "Mellotron", "D": "Uprights", "E": "Organs", "G": "Pads/Synths"}, "slots": {"B1": "Wurly Tremolo", "B2": "Wurly Amp", "B3": "200A Reed E.P.", "B4": "200B Reed E.P.", "B5": "Hard Dyno E.P.", "B6": "Soft BD Clav", "B7": "Hybrid Glass EP", "C1": "Mel-Strings", "C2": "Mel- Flute", "C3": "Mel-Voice", "C4": "Mel-Brass", "C5": "400 Strings", "D1": "Rock Piano", "D2": "Tack Piano", "D3": "Honky Tonk", "D4": "Saloon Piano", "D5": "Japan Ur. dark", "D6": "Muted Clav", "D8": "Organ 1", "E1": "Dark Organ", "E2": "Jimmy Organ", "E3": "Jazz Organ", "E4": "Organ 5", "E5": "Celeste Organ", "E6": "Organ Dual Manual", "E7": "Click Tonewheel", "E8": "PipeOrgan&Choir", "F1": "harp/nylon", "F2": "Pizzicato/Bass", "F3": "Vibraphone", "F4": "vocal layer", "F5": "3 String Layers", "F6": "Movie Stack", "F7": "toy piano", "G1": "Synths", "G2": "Mainstreet Electr", "G3": "Neverending story", "G4": "Metallic Pad", "G5": "Rythemsphere", "G6": "Triple Pad", "G7": "Movie Stack", "G8": "Standard E.P."}, "notes": {"B7": "Unused EP", "C1": "sounds like mellotron strings", "C2": "inspired by Strawberry Fields", "C3": "Gangsta's Paradise", "C4": "needs work", "C5": "from SV-2 sound pack", "F7": "based on Orgel sample", "G2": "Main Street Electrical Parade"}}, {"id": "sv1fac", "name": "SV-1 Factory", "banks": {"A": "E.Piano 1", "B": "E.Piano 2", "C": "Clav", "D": "Piano", "E": "Organ", "F": "Other", "H": "SV-1 Favs"}, "slots": {"A1": "Tine EP/Amp", "A2": "Tine EP/Phaser", "A3": "Tremolo EP", "A4": "Dyno EP", "A5": "VPM Piano", "A6": "VPM Tine", "B1": "Reed EP 1", "B2": "Reed EP 2", "B3": "Electric Grand", "B4": "SG-1D Piano", "B5": "80's Synth Piano", "B6": "MIDI Grand", "C1": "Clav AC", "C2": "Clav BC", "C3": "Clav BD", "C4": "Clav AD", "C5": "ElectroPno", "C6": "ElectraPno", "D1": "Grand Piano1", "D2": "Grand Piano2", "D3": "Mono Grand", "D4": "Upright", "D5": "Piano/Strings", "D6": "Piano/Pad", "E1": "Click Tonewheel", "E2": "Jazz Tonewheel", "E3": "Full Tonewheel", "E4": "Console Organ", "E5": "Italian Combo", "E6": "Vox Combo", "F1": "Full Strings", "F2": "Tape Strings", "F3": "70s Strings", "F4": "Choir", "F5": "Synth Brass", "F6": "Sharp Brass", "H1": "Grand Piano1", "H2": "Grand Piano2", "H3": "Tine EP/Amp", "H4": "Reed EP 1", "H5": "Clav AC", "H6": "Click Tonewheel", "H7": "Full Strings", "H8": "Sharp Brass"}, "notes": {}}, {"id": "sv1sp1", "name": "SV-1 Pack 1", "banks": {"A": "E.Piano 1", "B": "E.Piano 2", "C": "Clav", "D": "Piano", "E": "Organ", "F": "Other", "H": "SV-1 Favs"}, "slots": {"A1": "TineEP&DmpRes", "A2": "Bell Tine EP", "A3": "Tine&Pad", "A4": "Dyno&Voices", "A5": "VPM Piano 2", "A6": "VPM Tine&Pad", "B1": "Reed EP 3", "B2": "Reed EP 4", "B3": "E.Grand&Pad", "B4": "M1 Piano", "B5": "SynPiano&Pad", "B6": "MIDI Grand&Pad", "C1": "Clav AC 2", "C2": "Clav BC 2", "C3": "Clav Brilliance", "C4": "Muted Clav", "C5": "ElectroPno 2", "C6": "ElectraPno 2", "D1": "Warm Grand", "D2": "Piano&Strings", "D3": "Piano&Choir", "D4": "Honky Tonk", "D5": "G.Piano&VPM", "D6": "Grand&Tine", "E1": "Dark Jazz Org", "E2": "JazzOrg/Perc 1", "E3": "JazzOrg/Perc 2", "E4": "Rock Organ", "E5": "Full Tonewheel 2", "E6": "70's Combo", "F1": "Full Strings 2", "F2": "Tape Strings 2", "F3": "TapeStr&Choir", "F4": "Piano&Voices", "F5": "Piano&SynBrass", "F6": "Brass Pad", "H1": "Grand Piano 1", "H2": "Grand Piano 2", "H3": "Tine EP/Amp", "H4": "Reed EP 1", "H5": "Clav AC", "H6": "Click Tonewheel", "H7": "Full Strings", "H8": "Sharp Brass"}, "notes": {}}, {"id": "sv1sp2", "name": "SV-1 Pack 2", "banks": {"A": "E.Piano 1", "B": "E.Piano 2", "C": "Clav", "D": "Piano", "E": "Organ", "F": "Other", "H": "Splits/Layers"}, "slots": {"A1": "Standard E.P.", "A2": "Hard Tine E.P.", "A3": "Rockin' E.P.", "A4": "Vintage E.P.", "A5": "Hard Dyno E.P.", "A6": "Soft Dyno E.P.", "B1": "200A Reed E.P.", "B2": "200B Reed E.P.", "B3": "Euro E.P.", "B4": "E.Grand Piano", "B5": "Korg SG-1 Piano", "B6": "Classic VPM E.P.", "C1": "Soft AC Clav", "C2": "Soft BD Clav", "C3": "Soft AD Clav", "C4": "Soft BC Clav", "C5": "Treble Clav", "C6": "Brilliant Clav", "D1": "Grand Piano 1A", "D2": "Grand Piano 1B", "D3": "Grand Piano 2A", "D4": "Grand Piano 2B", "D5": "Mono Grand Piano", "D6": "Vintage Piano", "E1": "Organ 1", "E2": "Organ 2", "E3": "Organ 3", "E4": "Organ 4", "E5": "Organ 5", "E6": "Organ 6", "F1": "Small Strings", "F2": "Strings", "F3": "400 Strings", "F4": "String Ensemble", "F5": "Analog Pad", "F6": "SV-1 Choir", "H1": "A.Bass & Piano", "H2": "E.Bass & Piano", "H3": "F.Bass & E.Piano", "H4": "SynBass&E.Piano", "H5": "Piano & Organ", "H6": "Split Organ", "H7": "PipeOrgan&Choir", "H8": "Pad & Lead"}, "notes": {}}];
 const PRE=Object.fromEntries(PRESETS.map(p=>[p.id,p]));
 function bankName(b){if(lib==="factory")return BANKS[b][1];const p=PRE[lib];return p?(p.banks[BANKS[b][0]]||""):"";}
 function favDoc(){return lib==="factory"?"favorites":"fav_"+lib;}
@@ -214,16 +214,16 @@ function sqBtn(p,x,y,w,h,label,ledOn,above){if(ledOn!==undefined)led(p,x,y-5,led
   if(label)label.split("\n").forEach((l,k)=>T(p,x,above?y-5-k*7:y+h+8+k*7,l,"tl",null,{"font-size":above?5.6:6.4}));}
 function onOff(p,x,y,on){sqBtn(p,x,y,11,11,"On/Off",on);}
 let pwr=true;
-function head(){const s=sv("svg",{viewBox:"0 0 700 92",class:"panel head",role:"group","aria-label":"SV-2"});defs(s);
-  s.appendChild(sv("rect",{x:0,y:0,width:700,height:92,rx:8,fill:"#101010"}));
+function head(){const s=sv("svg",{viewBox:"0 0 700 108",class:"panel head",role:"group","aria-label":"SV-2"});defs(s);
+  s.appendChild(sv("rect",{x:0,y:0,width:700,height:108,rx:8,fill:"#101010"}));
   const lg=sv("g",{class:"hit",tabindex:0,role:"link","aria-label":"Back to Synths main menu"});
-  const lt=T(lg,16,60,"SV2","svlogo","start",{"font-size":44});lg.appendChild(sv("rect",{x:8,y:14,width:104,height:62,fill:"transparent"}));
+  const lt=T(lg,16,90,"SV2","svlogo","start",{style:"font-size:108px;stroke-width:2.4px;letter-spacing:0",textLength:146,lengthAdjust:"spacingAndGlyphs"});lg.appendChild(sv("rect",{x:6,y:6,width:166,height:94,fill:"transparent"}));
   const home=()=>{if(/(prophet|dx7|bs2|sv2)\.html$/.test(location.pathname))location.href="index.html";else location.reload();};
   lg.addEventListener("click",home);lg.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();home();}});s.appendChild(lg);
-  {const tg=sv("g",{transform:"translate(170,12) scale(.8333,.8125)"});tg.innerHTML=TUBE_SVG;s.appendChild(tg);}
-  T(s,218,84,"Audio Solution by","tiny","end");T(s,220,84,"K-ARRAY","tinyb","start");
-  T(s,560,58,"KORG","korg",null,{style:"font-size:30px"});
-  const pg=sv("g",{class:"hit",tabindex:0,role:"switch","aria-label":"Power","aria-checked":String(pwr)});const px=652,py=8;
+  {const tg=sv("g",{transform:"translate(189,12) scale(1.219)"});tg.innerHTML=TUBE_SVG;s.appendChild(tg);}
+  T(s,260,102,"Audio Solution by","tiny","end",{style:"font-size:7px"});T(s,263,102,"K-ARRAY","tinyb","start",{style:"font-size:7.4px"});
+  T(s,362,90,"KORG","korg","start",{style:"font-size:108px;letter-spacing:0",textLength:250,lengthAdjust:"spacingAndGlyphs"});
+  const pg=sv("g",{class:"hit",tabindex:0,role:"switch","aria-label":"Power","aria-checked":String(pwr),transform:"translate(639,12) scale(1.054)"});const px=22,py=0;
   // grey plate: rounded square frame around the button + rounded tab below with the standby symbol
   pg.appendChild(sv("path",{d:`M${px-22} ${py+8}a8 8 0 0 1 8-8h28a8 8 0 0 1 8 8v48a18 18 0 0 1-18 18h-8a18 18 0 0 1-18-18z`,fill:"#7d8186",stroke:"#9ea2a6","stroke-width":.8}));
   pg.appendChild(sv("rect",{x:px-17,y:py+5,width:34,height:34,rx:4,fill:"#2a2c2e",stroke:"#5f6366","stroke-width":.8}));
@@ -242,7 +242,7 @@ function panel(){const s=sv("svg",{viewBox:"0 132 700 400",class:"panel",role:"g
   fs.appendChild(sv("rect",{x:fx,y:fy,width:fw,height:12,fill:"#ecebe6"}));T(fs,fx+fw/2,fy+9,"FAVORITES","lbk",null,{"font-size":8,"letter-spacing":"2"});T(fs,fx+fw-4,fy+8.6,"HOLD 1–8 = BANK A–H","lbk","end",{"font-size":4.6,"letter-spacing":".6"});
   for(let row=0;row<2;row++)for(let j=0;j<4;j++){const i=row*4+j,b=i,cx=fx+fw/8*(2*j+1),ly=fy+26+row*86,by=ly+8;
     const lg=sv("g",{tabindex:0,role:"button","aria-label":"Favorites bank "+BANKS[b][0]+" "+BANKS[b][1]+" (hold button "+(i+1)+" to select)","aria-pressed":String(b===bank)});
-    led(lg,cx-15,ly-2.6,b===bank);T(lg,cx-9,ly,BANKS[b][0],"blet","start");T(lg,cx-1,ly,bankName(b),"bname"+(b===bank?" on":""),"start");lg.appendChild(sv("rect",{x:cx-20,y:ly-9,width:62,height:12,fill:"transparent"}));
+    led(lg,cx-16,ly-3.2,b===bank);T(lg,cx-10,ly,BANKS[b][0],"blet","start");T(lg,cx,ly,bankName(b),"bname"+(b===bank?" on":""),"start");lg.appendChild(sv("rect",{x:cx-20,y:ly-9,width:62,height:12,fill:"transparent"}));
     const gob=()=>{bank=b;draw();};lg.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();gob();}});fs.appendChild(lg);
     const f=fav(bank,i),on=sel&&sel.k==="fav"&&sel.b===bank&&sel.i===i;
     const g=sv("g",{class:"hit",tabindex:0,role:"button","aria-label":f.id+" "+(f.free?"empty":f.name),"aria-pressed":String(!!on)});
@@ -250,46 +250,64 @@ function panel(){const s=sv("svg",{viewBox:"0 132 700 400",class:"panel",role:"g
     g.appendChild(sv("rect",{x:cx-20,y:by,width:40,height:40,rx:3,fill:on?"url(#btnon)":"url(#btn)",stroke:"#000","stroke-width":.8}));
     g.appendChild(sv("rect",{x:cx-18.5,y:by+1,width:37,height:1.2,fill:"rgba(255,255,255,.14)"}));
     T(g,cx,by+27,String(i+1),on?"fnum on":"fnum",null,on?{filter:"url(#glow)"}:{});
-    const nm=f.free?"Empty":f.name;T(g,cx,by+52,nm.length>17?nm.slice(0,16)+"…":nm,"fnm"+(f.free?" free":f.mod?" mod":""));
+    const nm=f.free?"Empty":f.name;T(g,cx,by+52,nm.length>15?nm.slice(0,14)+"…":nm,"fnm"+(f.free?" free":f.mod?" mod":""));
     const go=()=>{if(holdEat){holdEat=0;return;}if(open==="fav"&&sel&&sel.k==="fav"&&sel.b===bank&&sel.i===i){open=null;draw();return;}sel={k:"fav",b:bank,i};open="fav";draw();};g.addEventListener("click",go);
     g.addEventListener("pointerdown",()=>{clearTimeout(holdT);holdEat=0;holdT=setTimeout(()=>{holdEat=1;bank=i;open="fav";if(navigator.vibrate)navigator.vibrate(15);draw();},550);});
     ["pointerup","pointerleave","pointercancel"].forEach(ev=>g.addEventListener(ev,()=>clearTimeout(holdT)));g.addEventListener("contextmenu",e=>e.preventDefault());g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go();}});fs.appendChild(g);}
   const s2=sv("svg",{viewBox:"0 0 700 270",class:"panel",role:"group","aria-label":"SV-2 sound"});defs(s2);s2.appendChild(sv("rect",{x:0,y:0,width:700,height:270,rx:8,fill:"#101010"}));
   const ss=sv("g",{transform:"translate(-638.00,-262.00) scale(1.9)"});s2.appendChild(ss);
   bracket(ss,346,694,146,"SOUND");
-  typeKnob(ss,438,228,22,36,TYPES.map(t=>t[1]),type,8,i=>{type=i;sel={k:"fac",t:type,s:set,v:vari};open="snd";draw();},"Type");T(ss,438,182,"TYPE","tl",null,{"font-size":8});
+  typeKnob(ss,438,228,22,36,TYPES.map(t=>t[1]),type,9.6,i=>{type=i;sel={k:"fac",t:type,s:set,v:vari};open="snd";draw();},"Type");T(ss,438,182,"TYPE","tl",null,{"font-size":10});
   {const kg=sv("g",{class:"hit",tabindex:0,role:"button","aria-label":"Type knob, next position"});kg.appendChild(sv("circle",{cx:438,cy:228,r:22,fill:"transparent"}));const go=()=>{type=(type+1)%6;sel={k:"fac",t:type,s:set,v:vari};open="snd";draw();};kg.addEventListener("click",go);kg.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go();}});ss.appendChild(kg);}
-  typeKnob(ss,588,228,22,36,["1","2","3","4","5","6"],vari,8,i=>{vari=i;sel={k:"fac",t:type,s:set,v:vari};open="snd";draw();},"Variation");T(ss,588,182,"VARIATION","tl",null,{"font-size":8});
+  typeKnob(ss,588,228,22,36,["1","2","3","4","5","6"],vari,10.5,i=>{vari=i;sel={k:"fac",t:type,s:set,v:vari};open="snd";draw();},"Variation");T(ss,588,182,"VARIATION","tl",null,{"font-size":10});
   {const kg=sv("g",{class:"hit",tabindex:0,role:"button","aria-label":"Variation knob, press to switch to set "+(set?"A":"B")});kg.appendChild(sv("circle",{cx:588,cy:228,r:22,fill:"transparent"}));const go=()=>{set=1-set;sel={k:"fac",t:type,s:set,v:vari};open="snd";draw();};kg.addEventListener("click",go);kg.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go();}});ss.appendChild(kg);}
-  led(ss,588,262,true,set?"#43d870":"#ff8a1f");T(ss,588,272,"push: set "+(set?"B":"A"),"tiny");
+  led(ss,625,178.6,true,set?"#43d870":"#ff8a1f");
   return [s,s2];}
 function draw(){$("pHead").textContent="";$("pHead").appendChild(head());libsUI();const [a,b]=panel();$("pFav").textContent="";$("pFav").appendChild(a);$("pSnd").textContent="";$("pSnd").appendChild(b);
-  $("subFav").hidden=open!=="fav";$("subSnd").hidden=open!=="snd";
-  const vg=$("vars");vg.textContent="";for(let v=0;v<6;v++){const f=fac(type,set,v);const c=mk("button","cell"+(sel&&sel.k==="fac"&&sel.t===type&&sel.s===set&&sel.v===v?" sel":""));c.type="button";c.appendChild(mk("span","n",String(v+1)));const tx=mk("span");const t=mk("span","t",f.name);if(f.note)t.appendChild(mk("span","has","✎"));tx.appendChild(t);tx.appendChild(mk("span","s",TYPES[type][1]+" · "+(set?"B":"A")+(v+1)+" · PC "+f.pc));c.appendChild(tx);c.onclick=()=>{vari=v;sel={k:"fac",t:type,s:set,v};open="snd";draw();};vg.appendChild(c);}
+  $("pFav").hidden=!favOpen;$("libform").hidden=!$("libform").childElementCount;$("subFav").hidden=!favOpen||open!=="fav";$("subSnd").hidden=open!=="snd";
+  const vg=$("vars");vg.textContent="";for(let v=0;v<6;v++){const f=fac(type,set,v);const c=mk("button","cell"+(sel&&sel.k==="fac"&&sel.t===type&&sel.s===set&&sel.v===v?" sel":""));c.type="button";c.appendChild(mk("span","n",String(v+1)));const tx=mk("span");const t=mk("span","t",f.name);if(f.note)t.appendChild(mk("span","has","✎"));tx.appendChild(t);c.appendChild(tx);c.onclick=()=>{vari=v;sel={k:"fac",t:type,s:set,v};open="snd";draw();};vg.appendChild(c);}
   $("vtag").textContent=TYPES[type][1]+" · set "+(set?"B":"A");
   plate();edit();search();}
 let libMode=null,delArm=false;
 function libsUI(){const box=$("libs");box.textContent="";const all=[{id:"factory",name:"SV-2 Factory"}].concat(PRESETS.map(p=>({id:p.id,name:p.name})),libs);
-  all.forEach(L=>{const b=mk("button","lk"+(L.id===lib?" on":""));b.type="button";b.setAttribute("aria-pressed",String(L.id===lib));b.appendChild(mk("span","lb",L.name));b.appendChild(mk("span","kb"));
-    b.onclick=()=>{if(lib===L.id)return;lib=L.id;sel=null;open=null;bank=0;const P=PRE[lib];if(P){const f=Object.keys(P.slots).sort()[0];if(f)bank="ABCDEFGH".indexOf(f[0]);}libMode=null;delArm=false;draw();};box.appendChild(b);});
-  const n=mk("button","lk ghost");n.type="button";n.appendChild(mk("span","lb","New bank"));n.appendChild(mk("span","kb"));n.onclick=()=>{libMode=libMode==="new"?null:"new";delArm=false;draw();};box.appendChild(n);
-  $("libtag").textContent=(all.find(x=>x.id===lib)||{}).name||"";
+  const n=Math.max(8,Math.ceil((all.length+1)/4)*4),rows=n/4,fx=8,fw=326,fy=146,H=12+rows*74+6;
+  const s=sv("svg",{viewBox:`0 0 700 ${Math.round(H*2.05+4)}`,class:"panel",role:"group","aria-label":"Banks"});defs(s);
+  s.appendChild(sv("rect",{x:0,y:0,width:700,height:Math.round(H*2.05+4),rx:8,fill:"#101010"}));
+  const g0=sv("g",{transform:`translate(-0.55,${(2-fy*2.05).toFixed(2)}) scale(2.05)`});s.appendChild(g0);
+  g0.appendChild(sv("rect",{x:fx,y:fy,width:fw,height:H,rx:2,fill:"#141414",stroke:"#a7a49d","stroke-width":1.2}));
+  g0.appendChild(sv("rect",{x:fx,y:fy,width:fw,height:12,fill:"#ecebe6"}));T(g0,fx+fw/2,fy+9,"BANKS","lbk",null,{"font-size":8,"letter-spacing":"2"});
+  const cur=all.find(x=>x.id===lib);if(cur&&favOpen)T(g0,fx+fw-4,fy+8.6,cur.name.toUpperCase(),"lbk","end",{"font-size":4.8,"letter-spacing":".6"});
+  for(let i=0;i<n;i++){const row=Math.floor(i/4),j=i%4,cx=fx+fw/8*(2*j+1),by=fy+20+row*74,L=all[i],ghost=!L,on=!!L&&L.id===lib&&favOpen;
+    const g=sv("g",{class:"hit",tabindex:0,role:"button","aria-label":ghost?"New bank":"Bank "+L.name,"aria-pressed":String(on)});
+    if(ghost){g.appendChild(sv("rect",{x:cx-20,y:by,width:40,height:40,rx:3,fill:"none",stroke:"#6d6b66","stroke-width":1,"stroke-dasharray":"3 2.4"}));T(g,cx,by+26,"+","fnum free",null,{style:"fill:#77746d"});T(g,cx,by+52,"New bank","fnm free");}
+    else{led(g,cx,by-5,on);
+      g.appendChild(sv("rect",{x:cx-20,y:by+1.6,width:40,height:40,rx:3,fill:"rgba(0,0,0,.8)"}));
+      g.appendChild(sv("rect",{x:cx-20,y:by,width:40,height:40,rx:3,fill:on?"url(#btnon)":"url(#btn)",stroke:"#000","stroke-width":.8}));
+      g.appendChild(sv("rect",{x:cx-18.5,y:by+1,width:37,height:1.2,fill:"rgba(255,255,255,.14)"}));
+      T(g,cx,by+27,String(i+1),on?"fnum on":"fnum",null,on?{filter:"url(#glow)"}:{});
+      const nm=L.name;T(g,cx,by+52,nm.length>15?nm.slice(0,14)+"…":nm,"fnm");}
+    g.appendChild(sv("rect",{x:cx-38,y:by-9,width:76,height:66,fill:"transparent"}));
+    const go=ghost?()=>{libMode=libMode==="new"?null:"new";delArm=false;draw();}:()=>{libMode=null;delArm=false;
+      if(lib===L.id&&favOpen){favOpen=false;open=null;draw();return;}
+      favOpen=true;if(lib!==L.id){lib=L.id;sel=null;open=null;bank=0;const P=PRE[lib];if(P){const f=Object.keys(P.slots).sort()[0];if(f)bank="ABCDEFGH".indexOf(f[0]);}}draw();};
+    g.addEventListener("click",go);g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go();}});g0.appendChild(g);}
+  box.appendChild(s);
   const f=$("libform");f.textContent="";
   if(libMode){const fm=mk("form","wstrip");fm.style.gridTemplateColumns="minmax(0,1fr) auto auto";const fl=mk("label","fld");fl.appendChild(mk("span","lbl",libMode==="new"?"New bank name (e.g. SV-1 Reloaded)":"Rename bank"));const inp=mk("input","inp");inp.maxLength=22;inp.value=libMode==="new"?"":((libs.find(x=>x.id===lib)||{}).name||"");fl.appendChild(inp);
     const ok=mk("button","mini go",libMode==="new"?"Create":"Save");ok.type="submit";const cx=mk("button","mini","Cancel");cx.type="button";cx.onclick=()=>{libMode=null;draw();};fm.append(fl,ok,cx);
     fm.onsubmit=async e=>{e.preventDefault();const name=inp.value.trim();if(!name)return;if(!col||!canWrite){st("Saving isn't possible here.");return;}
-      try{let L=libs.slice();if(libMode==="new"){const id="b"+Date.now().toString(36);L.push({id,name});await col.doc("banks").set({list:L});libs=L;lib=id;sel=null;open=null;bank=0;}
+      try{let L=libs.slice();if(libMode==="new"){const id="b"+Date.now().toString(36);L.push({id,name});await col.doc("banks").set({list:L});libs=L;lib=id;sel=null;open=null;bank=0;favOpen=true;}
         else{L=L.map(x=>x.id===lib?{id:x.id,name}:x);await col.doc("banks").set({list:L});libs=L;}
         libMode=null;st("Saved.");setTimeout(()=>st(""),1500);draw();}catch(err){st("That didn't work, please try again.");}};
     f.appendChild(fm);setTimeout(()=>inp.focus(),0);return;}
-  if(lib!=="factory"&&!PRE[lib]){const r=mk("div","btns");r.style.marginTop="0";const rn=mk("button","mini","Rename");rn.type="button";rn.onclick=()=>{libMode="ren";draw();};
+  if(favOpen&&lib!=="factory"&&!PRE[lib]){const r=mk("div","btns");r.style.marginTop="0";const rn=mk("button","mini","Rename");rn.type="button";rn.onclick=()=>{libMode="ren";draw();};
     const dl=mk("button","mini",delArm?"Really delete this bank?":"Delete bank");dl.type="button";dl.onclick=async()=>{if(!delArm){delArm=true;draw();return;}
-      try{const L=libs.filter(x=>x.id!==lib);await col.doc("banks").set({list:L});try{await col.doc(favDoc()).delete();}catch(e){}delete allFav[lib];libs=L;lib="factory";sel=null;open=null;delArm=false;draw();}catch(e){st("That didn't work, please try again.");}};
+      try{const L=libs.filter(x=>x.id!==lib);await col.doc("banks").set({list:L});try{await col.doc(favDoc()).delete();}catch(e){}delete allFav[lib];libs=L;lib="factory";favOpen=false;sel=null;open=null;delArm=false;draw();}catch(e){st("That didn't work, please try again.");}};
     r.append(rn,dl);f.appendChild(r);}}
 function PL(c){const box=open==="fav"?$("subFav"):open==="snd"?$("subSnd"):null;return box?box.querySelector("."+c):document.createElement("div");}
 function plate(){if(!sel){PL("dnm").textContent="Nothing selected";PL("dnt").textContent="Pick a favorite or a factory sound";return;}
-  if(sel.k==="fav"){const f=fav(sel.b,sel.i);PL("dnm").textContent=f.id+" · "+(f.free?"Empty":f.name);PL("dnt").textContent="Favorites bank "+BANKS[sel.b][0]+" ("+BANKS[sel.b][1]+") · button "+(sel.i+1)+" · PC "+f.pc+(f.note?" · "+f.note:"");}
-  else{const f=fac(sel.t,sel.s,sel.v);PL("dnm").textContent=f.name;PL("dnt").textContent="TYPE "+TYPES[sel.t][1]+" · VARIATION "+(sel.v+1)+" · set "+(sel.s?"B (green)":"A (orange)")+" · PC "+f.pc+(f.note?" · "+f.note:"");}}
+  if(sel.k==="fav"){const f=fav(sel.b,sel.i);PL("dnm").textContent=f.id+" · "+(f.free?"Empty":f.name);PL("dnt").textContent=f.note||"";}
+  else{const f=fac(sel.t,sel.s,sel.v);PL("dnm").textContent=f.name;PL("dnt").textContent=f.note||"";}}
 function edit(){const e=PL("edit");if(!e)return;e.textContent="";
   if(!sel){e.appendChild(mk("div","hint","Tap a favorite to rename it or add a note. Factory sounds take a note."));return;}
   const isFav=sel.k==="fav";const f=isFav?fav(sel.b,sel.i):fac(sel.t,sel.s,sel.v);
